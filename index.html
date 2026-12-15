@@ -75,10 +75,28 @@ section.active{animation:fadeUp .35s ease both}@keyframes fadeUp{from{opacity:0;
 .core-sub{position:absolute;left:0;right:0;top:58%;text-align:center;letter-spacing:.34em;padding-left:.34em;font-size:12px;color:#dff6ff;text-shadow:0 0 10px #35d3ff}
 header{padding-top:14px}
 
+
+#bootSplash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 42%,#12395c,#04101d 65%);display:grid;place-content:center;text-align:center;transition:opacity .55s ease}
+#bootSplash.hide{opacity:0;pointer-events:none}.boot-title{font-size:44px;font-weight:900;letter-spacing:.3em;padding-left:.3em;color:#ff9d2e;text-shadow:0 0 24px #ff8a0066}
+.boot-sub{margin-top:10px;letter-spacing:.34em;padding-left:.34em;color:#dff6ff;font-size:12px}.boot-bar{width:210px;height:3px;background:#35d3ff2a;margin:24px auto 0;overflow:hidden}
+.boot-bar span{display:block;height:100%;width:45%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);animation:boot 1s ease-in-out infinite alternate}
+@keyframes boot{from{transform:translateX(-60%)}to{transform:translateX(190%)}}
+
+
+/* Animated J.A.R.V.I.S. ring boot screen */
+#bootSplash{background:
+ repeating-linear-gradient(0deg,#35d3ff0a 0 1px,transparent 1px 36px),
+ repeating-linear-gradient(90deg,#35d3ff0a 0 1px,transparent 1px 36px),
+ radial-gradient(circle at 50% 45%,#0d3049,#020d16 72%)}
+#bootCanvas{width:min(88vw,460px);height:auto}
+.boot-name{position:absolute;top:47%;left:0;right:0;text-align:center;font-size:clamp(30px,9vw,46px);font-weight:900;letter-spacing:.14em;color:#fff;text-shadow:0 0 22px #35d3ff}
+.boot-status{position:absolute;top:56%;left:0;right:0;text-align:center;letter-spacing:.36em;padding-left:.36em;font-size:11px;color:#9be9ff}
+
 </style>
 </head>
 <body>
-<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 5 · AI Core</p></header>
+<div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
+<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 7 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -233,8 +251,35 @@ $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeech
  frame();
 })();
 
+
+// Boot ring animation (user reference: J.A.R.V.I.S. HUD ring)
+(function(){
+ const cv=document.getElementById('bootCanvas');if(!cv)return;const x=cv.getContext('2d');
+ const C=360;let a=0;const start=performance.now();
+ function arc(r,w,color,start,end){x.beginPath();x.arc(C,C,r,start,end);x.strokeStyle=color;x.lineWidth=w;x.shadowColor=color;x.shadowBlur=14;x.stroke();x.shadowBlur=0}
+ function frame(now){
+  a+=.018;const t=(now-start)/1000;x.clearRect(0,0,720,720);
+  arc(318,5,'rgba(140,230,255,.9)',a,a+Math.PI*1.55);
+  arc(318,5,'rgba(140,230,255,.35)',a+Math.PI*1.65,a+Math.PI*2);
+  arc(286,34,'rgba(90,190,255,.34)',-a*.7,-a*.7+Math.PI*1.25);
+  arc(286,34,'rgba(160,235,255,.75)',-a*.7+Math.PI*1.32,-a*.7+Math.PI*1.72);
+  arc(238,10,'rgba(190,245,255,.95)',a*.55,a*.55+Math.PI*1.8);
+  arc(238,12,'#ffb020',a*.55+Math.PI*1.86,a*.55+Math.PI*2.08);
+  arc(205,2,'rgba(120,220,255,.55)',-a,-a+Math.PI*2);
+  for(let i=0;i<72;i++){const ang=a*.35+i*Math.PI/36;const r1=296,r2=i%6===0?326:314;
+   x.beginPath();x.moveTo(C+Math.cos(ang)*r1,C+Math.sin(ang)*r1);x.lineTo(C+Math.cos(ang)*r2,C+Math.sin(ang)*r2);
+   x.strokeStyle=i%6===0?'rgba(210,248,255,.95)':'rgba(120,220,255,.55)';x.lineWidth=i%6===0?3:2;x.stroke()}
+  for(let i=0;i<5;i++){const ang=-Math.PI/2+(i-2)*.16;x.fillStyle='#ffd23f';x.shadowColor='#ffd23f';x.shadowBlur=10;
+   x.beginPath();x.arc(C+Math.cos(ang)*252,C+Math.sin(ang)*252,5,0,Math.PI*2);x.fill();x.shadowBlur=0}
+  const pct=Math.min(100,Math.round(t/1.5*100));
+  x.fillStyle='rgba(155,233,255,.9)';x.font='700 22px monospace';x.textAlign='center';x.fillText(pct+'%',C,C+118);
+  if(t<1.9)requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+})();
+
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-render();checkAlerts();setInterval(()=>{render();checkAlerts()},60000);
+render();checkAlerts();setTimeout(()=>document.getElementById('bootSplash').classList.add('hide'),1750);setInterval(()=>{render();checkAlerts()},60000);
 </script>
 </body>
 </html>
