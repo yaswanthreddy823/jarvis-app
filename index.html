@@ -227,10 +227,36 @@ nav button:active{transform:scale(.92);background:#36CFFF22!important}
 .talk-pill .wave{color:#4FC3F7;letter-spacing:2px}
 nav button{font-size:15px}nav button svg{width:26px;height:26px}
 @media(max-width:640px){.home-card{padding:20px 18px;min-height:165px}.home-label{font-size:15px}.home-num{font-size:44px;margin:16px 0 20px}.home-sub{font-size:16px}.briefing-title{font-size:27px}.brief-line{font-size:17px;margin:20px 0}.home-title{font-size:22px}.talk-pill{font-size:20px;padding:22px}}
+
+/* ===== Screenshot theme everywhere v33 ===== */
+.card{background:linear-gradient(160deg,#0A1E33,#071728)!important;border:1px solid #2A4A66!important;border-radius:28px!important;clip-path:none!important;padding:24px!important;box-shadow:0 18px 40px #0008!important}
+.card::before,.card::after{display:none!important}
+.card h2{font-size:22px!important;letter-spacing:.06em!important;color:#fff!important;text-transform:uppercase}
+.card h2::before{content:""!important}
+.card h2::after{display:none!important}
+.item{background:#0A1E3388;border:1px solid #2A4A6655;border-radius:20px;padding:16px;margin:10px 0}
+button{border-radius:99px!important;clip-path:none!important;padding:13px 20px}
+button.secondary{background:#0E2C47;color:#BFE9FF;border:1px solid #3D7CA8}
+button.danger{border-radius:99px!important}
+input,select{border-radius:16px!important;background:#071728!important;border:1px solid #2A4A66!important;padding:14px!important;font-size:16px}
+label{font-size:13px;text-transform:none;letter-spacing:0;color:#8FB6D6}
+.page-title{font-size:30px;letter-spacing:.04em}
+.page-sub{color:#8FB6D6;letter-spacing:.14em}
+.back-btn{border-radius:50%;background:#0A1E33;border:1px solid #2A4A66;width:48px;height:48px}
+.bubble{border-radius:24px!important;padding:16px 18px;font-size:16px}
+.bubble.jarvis{background:#0A1E33;border:1px solid #2A4A66;border-bottom-left-radius:8px!important}
+.bubble.user{background:#0E2C47;border:1px solid #3D7CA8;border-bottom-right-radius:8px!important}
+.chat-form input{border-radius:99px!important;padding:16px 20px!important}
+.pill{border-radius:99px;padding:7px 14px;background:#0E2C47;color:#BFE9FF;border:1px solid #3D7CA8}
+.big{font-size:48px}
+.empty{border-radius:20px;padding:20px}
+.progress{height:10px;border-radius:99px}
+nav{border-radius:28px 28px 0 0;border-top:1px solid #2A4A66;background:#050F1CF2}
+.group-title{font-size:15px;color:#8FB6D6}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-labels"><span>CORE</span><span>MEMORY</span><span>VOICE</span><span>NETWORK</span><span>INTELLIGENCE</span></div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" style="letter-spacing:.3em;font-size:10px;color:#7896AA">PERSONAL INTELLIGENCE SYSTEM · ONE INTELLIGENCE. ONE COMMAND CENTER.</p><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 32 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-labels"><span>CORE</span><span>MEMORY</span><span>VOICE</span><span>NETWORK</span><span>INTELLIGENCE</span></div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" style="letter-spacing:.3em;font-size:10px;color:#7896AA">PERSONAL INTELLIGENCE SYSTEM · ONE INTELLIGENCE. ONE COMMAND CENTER.</p><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 33 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
