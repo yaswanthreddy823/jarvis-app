@@ -137,7 +137,7 @@ body{padding-bottom:86px}
 </head>
 <body>
 <div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
-<header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 19 · AI Core</p></header>
+<header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 20 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -145,6 +145,8 @@ body{padding-bottom:86px}
     <div class="card"><h2>Bills soon</h2><div class="big" id="billCount">0</div><p class="muted">Due within the next 3 days</p></div>
   </div>
   <div class="card"><h2>Today's briefing</h2><div id="briefing"></div></div>
+  <div class="card"><h2>Weather</h2><p class="muted" id="weather">Loading weather…</p></div>
+  <div class="card"><h2>Important dates</h2><div id="dateList"></div><form id="dateForm"><label>What?<input required name="name" placeholder="EAD expiry / Birthday"></label><label>Date<input required name="date" type="date"></label><button>Add date</button></form></div>
 </section>
 
 <section id="tab-routines"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Routines</div><div class="page-sub">Health & ideal days</div></div></div>
@@ -163,6 +165,10 @@ body{padding-bottom:86px}
 </section>
 
 
+<div class="card"><h2>Shopping list</h2><div id="shopList"></div><form id="shopForm"><label>Item<input required name="name" placeholder="Milk"></label><button>Add item</button></form></div>
+  <div class="card"><h2>Notes</h2><div id="noteList"></div><form id="noteForm"><label>Note<input required name="text" placeholder="Remember this…"></label><button>Save note</button></form></div>
+  <div class="card"><h2>Study tracker</h2><p class="muted" id="studyInfo"></p><form id="studyForm"><label>Topic<input required name="topic" placeholder="AWS MLA-C02"></label><label>Minutes today<input required name="minutes" type="number" min="1" value="30"></label><button>Log study</button></form></div>
+</section>
 <section id="tab-money"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Money</div><div class="page-sub">Your JARVIS accountant</div></div></div>
   <div class="grid">
     <div class="card"><h2>Income this month</h2><div class="big" id="moneyIn">$0</div></div>
@@ -170,6 +176,7 @@ body{padding-bottom:86px}
     <div class="card"><h2>Balance</h2><div class="big" id="moneyBal">$0</div><p class="muted" id="moneySave"></p></div>
   </div>
   <div class="card"><h2>JARVIS accountant says</h2><div id="moneyAdvice"></div></div>
+  <div class="card"><h2>Monthly budgets</h2><div id="budgetList"></div><form id="budgetForm"><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Other</option></select></label><label>Limit $<input required name="limit" type="number" min="1" placeholder="300"></label><button>Set budget</button></form></div>
   <div class="card"><h2>Add income / expense</h2>
   <form id="moneyForm"><label>Type<select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>What?<input required name="name" placeholder="Groceries / Salary"></label><label>Amount $<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Salary</option><option>Other</option></select></label><label>Date<input required name="date" type="date"></label><button>Add entry</button></form>
   <div id="moneyList"></div></div>
@@ -186,6 +193,8 @@ body{padding-bottom:86px}
   <div class="card"><h2>Sample data</h2><p class="muted">Load example routine, bill, and task to see how JARVIS works.</p><button class="secondary" id="sampleBtn">Load sample data</button></div>
   <div class="card"><h2>Settings</h2><p class="muted">Answer these once and JARVIS becomes yours. You can change everything later.</p>
   <form id="setupForm"><label>What should JARVIS call you?<input name="name" placeholder="Your name"></label><label>Morning briefing time<input name="briefingTime" type="time" value="08:00"></label><label>Quiet hours start<input name="quietStart" type="time" value="22:00"></label><label>Quiet hours end<input name="quietEnd" type="time" value="07:00"></label><button>Save setup</button></form></div>
+  <div class="card"><h2>Voice & appearance</h2><label><input type="checkbox" id="voiceToggle" style="width:auto"> JARVIS speaks replies aloud</label><label>Accent color<select id="accentSel"><option value="#35d3ff">Cyan</option><option value="#ffb020">Orange</option><option value="#7CFC98">Green</option><option value="#c792ff">Purple</option></select></label></div>
+  <div class="card"><h2>Your data</h2><p class="muted">Backup everything JARVIS knows, or restore it on a new phone.</p><div class="actions" style="justify-content:flex-start"><button id="exportBtn">Export backup</button><label class="secondary" style="display:inline-block;padding:10px 14px;border:1px solid #35d3ff66;border-radius:8px;cursor:pointer">Import backup<input type="file" id="importFile" accept=".json" style="display:none"></label></div></div>
   <div class="card"><h2>Coming modules</h2><p><span class="pill">Job search</span> <span class="pill">Study & certs</span> <span class="pill">Email alerts</span> <span class="pill">Weather</span> <span class="pill">Voice chat</span> <span class="pill">Documents & renewals</span></p><p class="muted">Each module is added one step at a time, after the core app is installed and notifications are tested.</p></div>
 </section>
 </main>
@@ -445,6 +454,46 @@ function renderMoney(){
 }
 window.delMoney=id=>{state.money=state.money.filter(m=>m.id!==id);save();render()};
 $('#moneyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.money.push({id:crypto.randomUUID(),type:f.get('type'),name:f.get('name'),amount:Number(f.get('amount')),category:f.get('category'),date:f.get('date')});save();e.target.reset();render()};
+
+
+// Group A pack v20: weather, dates, shopping, notes, study, budgets, voice, theme, backup
+state.dates=state.dates||[];state.shopping=state.shopping||[];state.notes=state.notes||[];state.study=state.study||[];state.budgets=state.budgets||{};
+function speak(text){if(state.setup.voice&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/https?:\S+/g,''));u.rate=1;speechSynthesis.speak(u)}}
+async function loadWeather(){
+ const el=$('#weather');if(!el)return;
+ const show=async(lat,lon)=>{try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto`);const d=await r.json();
+  el.textContent=`Now ${Math.round(d.current.temperature_2m)}°F · Today ${Math.round(d.daily.temperature_2m_min[0])}–${Math.round(d.daily.temperature_2m_max[0])}°F · Rain chance ${d.daily.precipitation_probability_max[0]??0}%`;}catch(e){el.textContent='Weather unavailable right now.'}};
+ if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>show(p.coords.latitude,p.coords.longitude),()=>show(38.98,-94.67),{timeout:4000});
+ else show(38.98,-94.67);
+}
+function renderA(){
+ $('#dateList').innerHTML=state.dates.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=>{const n=daysUntil(d.date);return '<div class="item"><span><strong>'+esc(d.name)+'</strong> · '+fmt(d.date)+' · '+(n<0?Math.abs(n)+' days ago':n===0?'TODAY':'in '+n+' days')+'</span><button class="danger" onclick="delA(\'dates\',\''+d.id+'\')">Delete</button></div>'}).join('')||'<p class="muted">No important dates yet.</p>';
+ $('#shopList').innerHTML=state.shopping.map(i=>'<div class="item"><span>'+(i.done?'<s>'+esc(i.name)+'</s>':esc(i.name))+'</span><div class="actions"><button onclick="toggleShop(\''+i.id+'\')">'+(i.done?'Undo':'Got it')+'</button><button class="danger" onclick="delA(\'shopping\',\''+i.id+'\')">Delete</button></div></div>').join('')||'<p class="muted">List is empty.</p>';
+ $('#noteList').innerHTML=state.notes.slice().reverse().map(n=>'<div class="item"><span>'+esc(n.text)+'<br><span class="muted">'+n.date+'</span></span><button class="danger" onclick="delA(\'notes\',\''+n.id+'\')">Delete</button></div>').join('')||'<p class="muted">No notes yet.</p>';
+ const today=new Date().toISOString().slice(0,10);
+ const mins=state.study.filter(x=>x.date===today).reduce((a,x)=>a+ +x.minutes,0);
+ const total=state.study.reduce((a,x)=>a+ +x.minutes,0);
+ $('#studyInfo').textContent=state.study.length?`Today: ${mins} min · Total logged: ${Math.floor(total/60)}h ${total%60}m`:'Log your first study session, Sir.';
+ const ym=today.slice(0,7);const cats={};
+ state.money.filter(m=>m.type==='expense'&&m.date.startsWith(ym)).forEach(m=>cats[m.category]=(cats[m.category]||0)+ +m.amount);
+ $('#budgetList').innerHTML=Object.entries(state.budgets).map(([c,lim])=>{const spent=cats[c]||0;const pct=Math.min(100,Math.round(spent/lim*100));
+  return '<div class="item"><span><strong>'+c+'</strong>: $'+spent+' / $'+lim+' ('+pct+'%)'+(spent>lim?' — OVER BUDGET, Boss':'')+'</span><button class="danger" onclick="delBudget(\''+c+'\')">Remove</button></div>'}).join('')||'<p class="muted">No budgets set. JARVIS will warn you before you overspend.</p>';
+ const vt=$('#voiceToggle');if(vt)vt.checked=!!state.setup.voice;
+ const ac=$('#accentSel');if(ac&&state.setup.accent){ac.value=state.setup.accent;document.documentElement.style.setProperty('--cyan',state.setup.accent)}
+}
+window.delA=(k,id)=>{state[k]=state[k].filter(x=>x.id!==id);save();render();renderA()};
+window.toggleShop=id=>{const i=state.shopping.find(x=>x.id===id);if(i)i.done=!i.done;save();renderA()};
+window.delBudget=c=>{delete state.budgets[c];save();renderA()};
+$('#dateForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.dates.push({id:crypto.randomUUID(),name:f.get('name'),date:f.get('date')});save();e.target.reset();renderA()};
+$('#shopForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.shopping.push({id:crypto.randomUUID(),name:f.get('name'),done:false});save();e.target.reset();renderA()};
+$('#noteForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.notes.push({id:crypto.randomUUID(),text:f.get('text'),date:new Date().toLocaleDateString()});save();e.target.reset();renderA()};
+$('#studyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.study.push({id:crypto.randomUUID(),topic:f.get('topic'),minutes:Number(f.get('minutes')),date:new Date().toISOString().slice(0,10)});save();e.target.reset();renderA()};
+$('#budgetForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.budgets[f.get('category')]=Number(f.get('limit'));save();e.target.reset();renderA()};
+$('#voiceToggle').onchange=e=>{state.setup.voice=e.target.checked;save();if(e.target.checked)speak('Voice online, Sir. I will speak my replies now.')};
+$('#accentSel').onchange=e=>{state.setup.accent=e.target.value;save();document.documentElement.style.setProperty('--cyan',e.target.value)};
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='jarvis-backup.json';a.click()};
+$('#importFile').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{state=JSON.parse(t);save();render();renderMoney();renderA();alert('Backup restored, Sir.')}catch(err){alert('That file is not a JARVIS backup.')}})};
+loadWeather();renderA();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 render();renderMoney();checkAlerts();morningBriefing();setTimeout(()=>document.getElementById('bootSplash').classList.add('hide'),1750);setInterval(()=>{render();checkAlerts()},60000);
