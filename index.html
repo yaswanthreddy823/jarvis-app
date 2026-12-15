@@ -124,11 +124,20 @@ main section.active{animation:pagein .28s ease}
 .page-title{font-size:26px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 0 14px #35d3ff88}
 .page-sub{color:#9be9ff;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
 
+
+/* Touch feedback, fixed toolbar, reload restore v19 */
+*{-webkit-tap-highlight-color:transparent}
+button{transition:transform .12s ease,background .12s ease,box-shadow .12s ease;cursor:pointer;user-select:none;-webkit-user-select:none}
+button:active{transform:scale(.93);background:#35d3ff2e!important;box-shadow:0 0 18px #35d3ff66}
+#gearBtn:active,.back-btn:active{transform:scale(.88)}
+nav{position:fixed!important;left:0;right:0;bottom:0;z-index:100}
+body{padding-bottom:86px}
+
 </style>
 </head>
 <body>
 <div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
-<header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 18 · AI Core</p></header>
+<header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 19 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -236,8 +245,7 @@ function showTab(tab,push=true){
  if(push)history.pushState({tab},'','#'+tab);
  document.body.classList.toggle('on-home',tab==='today');window.scrollTo(0,0);
 }
-document.body.classList.add('on-home');
-history.replaceState({tab:'today'},'','#today');
+const startTab=(location.hash||'#today').slice(1);const validTabs=['today','routines','bills','tasks','money','ai','setup'];const initialTab=validTabs.includes(startTab)?startTab:'today';history.replaceState({tab:initialTab},'','#'+initialTab);showTab(initialTab,false);
 window.addEventListener('popstate',e=>{showTab((e.state&&e.state.tab)||'today',false)});
 $$('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
