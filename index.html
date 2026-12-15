@@ -26,7 +26,7 @@ section{display:none}section.active{display:block}.pill{display:inline-block;pad
 </style>
 </head>
 <body>
-<header><div class="orb">◉</div><h1>JARVIS</h1><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p></header>
+<header><div class="orb">◉</div><h1>JARVIS</h1><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 3 · notifications fixed</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -119,7 +119,7 @@ $('#billForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);st
 $('#taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.tasks.push({id:crypto.randomUUID(),title:f.get('title'),date:f.get('date'),time:f.get('time'),done:false});save();e.target.reset();render()};
 $('#setupForm').onsubmit=e=>{e.preventDefault();state.setup=Object.fromEntries(new FormData(e.target));save();render();alert('Setup saved. JARVIS is now personal.')};
 $('#enableNotif').onclick=async()=>{if('Notification' in window){await Notification.requestPermission();render();checkAlerts()}};
-$('#testNotif').onclick=()=>notify('JARVIS online','Notifications are working. I will watch your routines, bills, and tasks.');
+$('#testNotif').onclick=async()=>{await notify('JARVIS online','Notifications are working. I will watch your routines, bills, and tasks.');$('#notifStatus').textContent='Test sent at '+new Date().toLocaleTimeString()+' · Permission: '+Notification.permission};
 $('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',amount:50,dueDay:Math.min(28,today.getDate()+3),warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',date:ago(0),time:'09:00',done:false});save();render()};
 
 function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
