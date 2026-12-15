@@ -101,7 +101,7 @@ header{padding-top:14px}
 </head>
 <body>
 <div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
-<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 10 · AI Core</p></header>
+<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 12 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -300,6 +300,61 @@ function morningBriefing(){
  notify(`Good morning, ${title}`,parts.length?parts.join(' · '):'All clear today. No routines, bills, or tasks need attention.');
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)morningBriefing()});
+
+
+// Internet search: DuckDuckGo instant answers + Wikipedia, with source links.
+async function webSearch(q){
+ const out=[];
+ try{
+  const r=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1');
+  const d=await r.json();
+  if(d.AbstractText)out.push(d.AbstractText+(d.AbstractURL?' Source: '+d.AbstractURL:''));
+  (d.RelatedTopics||[]).slice(0,4).forEach(t=>{if(t.Text&&t.FirstURL)out.push('• '+t.Text+' — '+t.FirstURL)});
+ }catch(e){}
+ if(!out.length){
+  try{
+   const r=await fetch('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(q)+'&format=json&origin=*');
+   const d=await r.json();
+   (d.query?.search||[]).slice(0,4).forEach(x=>out.push('• '+x.title+': '+x.snippet.replace(/<[^>]+>/g,'')+' — https://en.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_'))));
+  }catch(e){}
+ }
+ if(!out.length)return 'I could not reach the internet just now, Sir. Try again in a moment, or open: https://duckduckgo.com/?q='+encodeURIComponent(q);
+ return 'Here is what I found on "'+q+'":\n'+out.join('\n')+'\nFull results: https://duckduckgo.com/?q='+encodeURIComponent(q);
+}
+
+
+// Suggestion engine: searches several phrasings, extracts day-frequency advice,
+// ranks by how often sources agree, and presents Best / Next best / Also good.
+async function webSuggest(topic){
+ const queries=[topic+' how often days','best '+topic+' frequency dermatologist','how many times a week '+topic];
+ const texts=[];const sources=[];
+ for(const q of queries){
+  try{
+   const r=await fetch('https://api.duckduckgo.com/?q='+encodeURIComponent(q)+'&format=json&no_html=1&skip_disambig=1');
+   const d=await r.json();
+   if(d.AbstractText){texts.push(d.AbstractText);if(d.AbstractURL)sources.push(d.AbstractURL)}
+   (d.RelatedTopics||[]).forEach(t=>{if(t.Text)texts.push(t.Text);if(t.FirstURL)sources.push(t.FirstURL)});
+  }catch(e){}
+ }
+ const votes={};
+ const bump=(days,w)=>{if(days>=1&&days<=14)votes[days]=(votes[days]||0)+w};
+ texts.join(' ').toLowerCase()
+  .replace(/every (\d+)\s*(?:-|to)\s*(\d+) days/g,(m,a,b)=>{bump(+a,2);bump(+b,2);return m})
+  .replace(/every (\d+) days/g,(m,a)=>{bump(+a,3);return m})
+  .replace(/(\d+)\s*(?:-|to)\s*(\d+) times (?:a|per) week/g,(m,a,b)=>{bump(Math.round(7/+a),2);bump(Math.round(7/+b),2);return m})
+  .replace(/(\d+) times (?:a|per) week/g,(m,a)=>{bump(Math.round(7/+a),3);return m})
+  .replace(/twice (?:a|per) week/g,()=>{bump(3,2);bump(4,2);return ''})
+  .replace(/once (?:a|per) week/g,()=>{bump(7,3);return ''});
+ const ranked=Object.entries(votes).map(([d,v])=>[+d,v]).sort((a,b)=>b[1]-a[1]);
+ const labels=['Best','Next best','Also good'];
+ if(!ranked.length){
+  return 'I searched, Sir, but sources did not agree on a clear number of days for "'+topic+'". Top sources:\n'+[...new Set(sources)].slice(0,4).join('\n')+'\nFull results: https://duckduckgo.com/?q='+encodeURIComponent(topic+' how often');
+ }
+ const lines=ranked.slice(0,3).map(([d,v],i)=>`${i+1}. ${labels[i]}: every ${d} day${d>1?'s':''} (mentioned by ${v} source signals)`);
+ return 'Research complete, Boss. For "'+topic+'", top-rated sources suggest:\n'+lines.join('\n')+
+  '\nSay "add '+topic+' every '+ranked[0][0]+' days" and I will track it and notify you on the ideal day.'+
+  '\nSources:\n'+[...new Set(sources)].slice(0,4).join('\n');
+}
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 render();checkAlerts();morningBriefing();setTimeout(()=>document.getElementById('bootSplash').classList.add('hide'),1750);setInterval(()=>{render();checkAlerts()},60000);
