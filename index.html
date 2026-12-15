@@ -267,10 +267,37 @@ section:not(#tab-today) input,section:not(#tab-today) select{padding:9px 12px!im
 #tab-money .grid .card{margin:0!important}
 #tab-money .grid .card:last-child{grid-column:1/-1}
 #tab-money .big{font-size:26px!important}
+/* Homepage slimmer balance v41 */
+.home-grid{gap:12px;margin:10px 0}
+.home-card{padding:18px 20px;min-height:145px;border-radius:24px}
+.home-label{font-size:16px}
+.home-num{font-size:42px;margin:14px 0 16px}
+.home-sub{font-size:17px}
+.briefing-card{margin:12px 0}
+.briefing-title{font-size:27px}
+.ready-pill{padding:6px 14px;margin-top:4px}
+.brief-line{font-size:18px;margin:16px 0;gap:12px}
+.brief-line .bi{font-size:21px;width:26px}
+.home-title{font-size:23px}
+.talk-pill{padding:17px;font-size:21px;margin:4px 0 14px}
+#tab-today .card{padding:14px 16px!important;margin:10px 0!important}
+#tab-today .card h2{font-size:15px!important;margin:0 0 8px!important}
+#tab-today .item{padding:10px 12px!important;margin:8px 0!important}
+#tab-today button:not(.talk-pill){padding:8px 14px!important}
+#tab-today input,#tab-today select{padding:9px 12px!important}
+@media(max-width:640px){.home-card{padding:14px 16px;min-height:128px}.home-label{font-size:13px}.home-num{font-size:34px;margin:10px 0 12px}.home-sub{font-size:14px}.briefing-title{font-size:22px}.brief-line{font-size:15px;margin:12px 0}.home-title{font-size:18px}.talk-pill{font-size:17px;padding:14px}}
+</style>
+<style>
+.card{padding:13px 15px!important;margin:9px 0!important}
+.item{padding:9px 11px!important}
+nav button{padding:6px 4px!important;font-size:11px!important}
+nav svg{width:21px!important;height:21px!important}
+nav button[data-tab="ai"] svg{width:27px!important;height:27px!important;filter:drop-shadow(0 0 6px #36cfff)}
+.badge{position:absolute;top:2px;right:calc(50% - 20px);min-width:16px;height:16px;border-radius:999px;background:#f39a43;color:#1a0e02;font-size:10px;font-weight:800;font-style:normal;display:none;align-items:center;justify-content:center;padding:0 4px}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 40 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 41 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -339,7 +366,7 @@ section:not(#tab-today) input,section:not(#tab-today) select{padding:9px 12px!im
 </section>
 </main></div>
 <nav>
-<button data-tab="today" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Today</span></button><button data-tab="routines"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><span>Routines</span></button><button data-tab="bills"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Bills</span></button><button data-tab="tasks"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M13 20h7M4 20l2 2 4-4"/></svg><span>Tasks</span></button><button data-tab="money"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.3-4.3 2-5.3.8"/></svg><span>Money</span></button><button data-tab="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/></svg><span>AI</span></button>
+<button data-tab="today" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Today</span></button><button data-tab="routines" style="position:relative"><i class="badge" id="badge-routines"></i><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><span>Routines</span></button><button data-tab="bills" style="position:relative"><i class="badge" id="badge-bills"></i><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Bills</span></button><button data-tab="tasks" style="position:relative"><i class="badge" id="badge-tasks"></i><svg viewBox="0 0 24 24"><path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M13 20h7M4 20l2 2 4-4"/></svg><span>Tasks</span></button><button data-tab="money"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.3-4.3 2-5.3.8"/></svg><span>Money</span></button><button data-tab="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/></svg><span>AI</span></button>
 </nav>
 <script>
 const KEY='jarvisAppV1';
@@ -691,6 +718,9 @@ window.editMoney=id=>{const m=state.money.find(x=>x.id===id);if(!m)return;const 
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}try{checkAlerts()}catch(e){}try{morningBriefing()}catch(e){}setInterval(()=>{render();checkAlerts()},60000);
+</script>
+<script>
+setInterval(()=>{try{const set=(id,n)=>{const e=document.getElementById(id);if(e){e.textContent=n;e.style.display=n?'flex':'none'}};set('badge-routines',state.routines.filter(r=>daysUntil(routineDue(r))<=0).length);set('badge-bills',state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3)).length);set('badge-tasks',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0).length)}catch(e){}},1000);
 </script>
 </body>
 </html>
