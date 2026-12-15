@@ -81,7 +81,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function routineDue(r){const d=startOfDay(r.lastDone);d.setDate(d.getDate()+Number(r.interval));return d}
 function billDue(b){const now=new Date();let d=new Date(now.getFullYear(),now.getMonth(),Math.min(Number(b.dueDay),28));const paidKey=now.getFullYear()+'-'+now.getMonth();if(b.paidFor===paidKey||daysUntil(d)<0){d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(Number(b.dueDay),28))}return d}
 function statusText(days){if(days<0)return `<span class="over">Overdue by ${-days} day${days===-1?'':'s'}</span>`;if(days===0)return '<span class="due">Due today</span>';if(days===1)return '<span class="due">Due tomorrow</span>';return `<span class="ok">Due in ${days} days</span>`}
-function notify(title,body){if('Notification' in window&&Notification.permission==='granted'){new Notification(title,{body,icon:'icon.svg'})}}
+async function notify(title,body){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ try{
+   const reg=await navigator.serviceWorker.ready;
+   await reg.showNotification(title,{body,icon:'icon.svg',badge:'icon.svg',vibrate:[120,60,120]});
+ }catch(e){
+   try{new Notification(title,{body,icon:'icon.svg'})}catch(_){}
+ }
+}
 function checkAlerts(){state.routines.forEach(r=>{const d=daysUntil(routineDue(r));if(d<=0)notify('JARVIS: '+r.name,d===0?'Due today.':'Overdue — time to do it today.')});state.bills.forEach(b=>{const d=daysUntil(billDue(b));if(d<=Number(b.warnDays??3))notify('JARVIS: bill coming up',`${b.name} is due ${d===0?'today':'in '+d+' day(s)'}. Get ready.`)});state.tasks.filter(t=>!t.done).forEach(t=>{if(daysUntil(t.date)<=0)notify('JARVIS: task due',t.title)})}
 function render(){
  $('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
