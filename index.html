@@ -104,7 +104,7 @@ header{padding-top:14px}
 </head>
 <body>
 <div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
-<header><button id="gearBtn" aria-label="Settings" title="Settings">⚙</button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 13 · AI Core</p></header>
+<header><button id="gearBtn" aria-label="Settings" title="Settings">⚙</button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 14 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -129,6 +129,19 @@ header{padding-top:14px}
   <form id="taskForm"><label>Task<input required name="title" placeholder="Follow up with recruiter"></label><label>Date<input required name="date" type="date"></label><label>Time<input name="time" type="time" value="09:00"></label><button>Add task</button></form></div>
 </section>
 
+
+<section id="tab-money">
+  <div class="grid">
+    <div class="card"><h2>Income this month</h2><div class="big" id="moneyIn">$0</div></div>
+    <div class="card"><h2>Expenses this month</h2><div class="big" id="moneyOut">$0</div></div>
+    <div class="card"><h2>Balance</h2><div class="big" id="moneyBal">$0</div><p class="muted" id="moneySave"></p></div>
+  </div>
+  <div class="card"><h2>JARVIS accountant says</h2><div id="moneyAdvice"></div></div>
+  <div class="card"><h2>Add income / expense</h2>
+  <form id="moneyForm"><label>Type<select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>What?<input required name="name" placeholder="Groceries / Salary"></label><label>Amount $<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Salary</option><option>Other</option></select></label><label>Date<input required name="date" type="date"></label><button>Add entry</button></form>
+  <div id="moneyList"></div></div>
+</section>
+
 <section id="tab-ai">
   <div class="card chat-card"><h2>Talk to JARVIS</h2><p class="muted">Ask about your day, routines, bills, or tasks. Example: “What is due today?” or “Add head bath every 3 days”.</p>
   <div id="chatLog" class="chat-log"><div class="bubble jarvis">Good day. I am JARVIS. Ask me what is due, or tell me to add a routine, bill, or task.</div></div>
@@ -144,11 +157,11 @@ header{padding-top:14px}
 </section>
 </main>
 <nav>
-<button data-tab="today" class="active">Today</button><button data-tab="routines">Routines</button><button data-tab="bills">Bills</button><button data-tab="tasks">Tasks</button><button data-tab="ai">AI</button>
+<button data-tab="today" class="active">Today</button><button data-tab="routines">Routines</button><button data-tab="bills">Bills</button><button data-tab="tasks">Tasks</button><button data-tab="money">Money</button><button data-tab="ai">AI</button>
 </nav>
 <script>
 const KEY='jarvisAppV1';
-let state=JSON.parse(localStorage.getItem(KEY)||'{"routines":[],"bills":[],"tasks":[],"setup":{}}');
+let state=JSON.parse(localStorage.getItem(KEY)||'{"routines":[],"bills":[],"tasks":[],"setup":{},"money":[]}');
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const dayMs=86400000;
@@ -359,8 +372,38 @@ async function webSuggest(topic){
   '\nSources:\n'+[...new Set(sources)].slice(0,4).join('\n');
 }
 
+
+// Accountant module
+state.money=state.money||[];
+function renderMoney(){
+ const now=new Date(),ym=now.toISOString().slice(0,7);
+ const month=state.money.filter(m=>m.date.startsWith(ym));
+ const inc=month.filter(m=>m.type==='income').reduce((a,m)=>a+ +m.amount,0);
+ const out=month.filter(m=>m.type==='expense').reduce((a,m)=>a+ +m.amount,0);
+ const bal=inc-out,rate=inc?Math.round(bal/inc*100):0;
+ const fmt=n=>'$'+n.toLocaleString(undefined,{maximumFractionDigits:2});
+ $('#moneyIn').textContent=fmt(inc);$('#moneyOut').textContent=fmt(out);$('#moneyBal').textContent=fmt(bal);
+ $('#moneySave').textContent=inc?('You kept '+rate+'% of income'):'Add your income to see savings rate';
+ const cats={};month.filter(m=>m.type==='expense').forEach(m=>cats[m.category]=(cats[m.category]||0)+ +m.amount);
+ const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+ const billsTotal=state.bills.reduce((a,b)=>a+ +b.amount,0);
+ const adv=[];
+ if(!month.length)adv.push('Add your salary and daily expenses, Sir. I will watch the pattern and advise you.');
+ if(inc&&out>inc)adv.push('Warning, Boss: expenses are higher than income this month by '+fmt(out-inc)+'. Cut the biggest category first.');
+ if(inc&&rate>=20)adv.push('Excellent, Sir: saving '+rate+'% is strong. Consider moving '+fmt(bal*0.5)+' to savings/investment before month end.');
+ if(inc&&rate>=0&&rate<20)adv.push('You are saving '+rate+'%. Aim for 20%: that means keeping '+fmt(inc*0.2)+' this month.');
+ if(top)adv.push('Biggest expense: '+top[0]+' at '+fmt(top[1])+(out?' ('+Math.round(top[1]/out*100)+'% of spending)':'')+'. Small cuts here help most.');
+ if(billsTotal)adv.push('Your tracked monthly bills total '+fmt(billsTotal)+'. Keep that amount ready before due dates; I warn you 3 days early.');
+ const day=now.getDate(),daysInMonth=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+ if(out&&day>3)adv.push('At this pace, month-end expenses project to about '+fmt(out/day*daysInMonth)+'.');
+ $('#moneyAdvice').innerHTML=adv.map(a=>'<div class="item"><span>'+a+'</span></div>').join('')||'<p class="muted">No advice yet.</p>';
+ $('#moneyList').innerHTML=state.money.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(m=>'<div class="item"><span>'+(m.type==='income'?'＋':'－')+' '+m.name+' · '+m.category+' · '+m.date+'</span><strong>'+fmt(+m.amount)+'</strong><button class="secondary" onclick="delMoney(\''+m.id+'\')">Delete</button></div>').join('')||'<p class="muted">No entries yet.</p>';
+}
+window.delMoney=id=>{state.money=state.money.filter(m=>m.id!==id);save();render()};
+$('#moneyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.money.push({id:crypto.randomUUID(),type:f.get('type'),name:f.get('name'),amount:Number(f.get('amount')),category:f.get('category'),date:f.get('date')});save();e.target.reset();render()};
+
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-render();checkAlerts();morningBriefing();setTimeout(()=>document.getElementById('bootSplash').classList.add('hide'),1750);setInterval(()=>{render();checkAlerts()},60000);
+render();renderMoney();checkAlerts();morningBriefing();setTimeout(()=>document.getElementById('bootSplash').classList.add('hide'),1750);setInterval(()=>{render();checkAlerts()},60000);
 </script>
 </body>
 </html>
