@@ -92,11 +92,16 @@ header{padding-top:14px}
 .boot-name{position:absolute;top:47%;left:0;right:0;text-align:center;font-size:clamp(30px,9vw,46px);font-weight:900;letter-spacing:.14em;color:#fff;text-shadow:0 0 22px #35d3ff}
 .boot-status{position:absolute;top:56%;left:0;right:0;text-align:center;letter-spacing:.36em;padding-left:.36em;font-size:11px;color:#9be9ff}
 
+
+/* Boot text spacing fix v8 */
+.boot-name{top:50%;transform:translateY(-92%)}
+.boot-status{top:calc(50% + 34px)}
+
 </style>
 </head>
 <body>
 <div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
-<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 7 · AI Core</p></header>
+<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 8 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -272,7 +277,7 @@ $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeech
   for(let i=0;i<5;i++){const ang=-Math.PI/2+(i-2)*.16;x.fillStyle='#ffd23f';x.shadowColor='#ffd23f';x.shadowBlur=10;
    x.beginPath();x.arc(C+Math.cos(ang)*252,C+Math.sin(ang)*252,5,0,Math.PI*2);x.fill();x.shadowBlur=0}
   const pct=Math.min(100,Math.round(t/1.5*100));
-  x.fillStyle='rgba(155,233,255,.9)';x.font='700 22px monospace';x.textAlign='center';x.fillText(pct+'%',C,C+118);
+  x.fillStyle='rgba(155,233,255,.9)';x.font='700 22px monospace';x.textAlign='center';x.fillText(pct+'%',C,C+150);
   if(t<1.9)requestAnimationFrame(frame);
  }
  requestAnimationFrame(frame);
