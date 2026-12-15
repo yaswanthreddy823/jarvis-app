@@ -140,10 +140,13 @@ body{display:flex;flex-direction:column;padding-bottom:0!important;margin:0}
 #scrollWrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 nav{position:static!important;flex:none;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 main{padding-bottom:24px}
+:root{--bg:#050B14;--surface:#0B1725;--elevated:#102238;--cyan:#35B9FF;--ice:#77D6FF;--highlight:#A6E6FF;--text:#EAF6FF;--muted:#91AFC7;--success:#42D9A1;--warning:#FFB84D;--error:#FF5F68}
+.core-sub{transition:color .3s}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 22 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 23 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -289,20 +292,24 @@ function jarvisReply(q){
  if(text.includes('routine'))return state.routines.length?state.routines.map(r=>`${r.name}: every ${r.interval} days, next ${fmt(routineDue(r))}`).join('\n'):'You have no routines saved yet. Add one in the Routines tab.';
  return 'I can help with routines, bills, tasks, and your daily briefing. Try: “What is due today?” or “Add head bath every 3 days”. Full AI chat connects in the next step with your own API key.';
 }
-$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';setTimeout(()=>addBubble(jarvisReply(v)),250)};
-$('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addBubble('Voice input is not supported in this browser yet. Type your command instead.');return}const rec=new SR();rec.lang='en-US';rec.onresult=e=>{$('#chatInput').value=e.results[0][0].transcript;$('#chatForm').requestSubmit()};rec.start()};
+$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';setCore('thinking','THINKING');setTimeout(async()=>{const r=await jarvisReply(v);addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
+$('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addBubble('Voice input is not supported in this browser yet. Type your command instead.');return}const rec=new SR();rec.lang='en-US';setCore('listening','LISTENING');rec.onend=()=>setCore('idle','SYSTEMS ONLINE');rec.onerror=()=>setCore('idle','SYSTEMS ONLINE');rec.onresult=e=>{$('#chatInput').value=e.results[0][0].transcript;$('#chatForm').requestSubmit()};rec.start()};
 
 
+
+window.setCore=(st,label)=>{window.coreState=st;const el=document.getElementById('coreStatus');if(el){el.textContent='AI CORE · '+(label||st.toUpperCase());el.style.color=st==='warning'?'#FFB84D':st==='idle'?'':'#A6E6FF'}};
 // Animated AI-core sphere: rotating wireframe globe + orbit rings.
 (function(){
  const cv=document.getElementById('coreCanvas');if(!cv)return;const ctx=cv.getContext('2d');
  const W=cv.width,H=cv.height,CX=W/2,CY=H/2,R=128;
  const pts=[];const N=150;
  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2;const rad=Math.sqrt(Math.max(0,1-y*y));const th=i*2.399963;pts.push([Math.cos(th)*rad,y,Math.sin(th)*rad])}
- let a=0;
+ let a=0;window.coreState='idle';
  function frame(){
-  a+=0.005;ctx.clearRect(0,0,W,H);
-  const glow=ctx.createRadialGradient(CX,CY,10,CX,CY,R*1.7);glow.addColorStop(0,'rgba(53,211,255,.34)');glow.addColorStop(.55,'rgba(53,211,255,.10)');glow.addColorStop(1,'rgba(53,211,255,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  if(document.hidden){requestAnimationFrame(frame);return}
+  const st=window.coreState||'idle';const speed={idle:.005,listening:.012,thinking:.02,speaking:.009,warning:.007}[st]||.005;a+=speed;
+  const pulse=st==='idle'?1+Math.sin(a*8)*.08:st==='speaking'?1+Math.sin(a*40)*.12:st==='listening'?1+Math.sin(a*25)*.15:1;ctx.clearRect(0,0,W,H);
+  const glow=ctx.createRadialGradient(CX,CY,10,CX,CY,R*1.7*pulse);glow.addColorStop(0,st==='warning'?'rgba(255,184,77,.4)':'rgba(53,185,255,.34)');glow.addColorStop(.55,'rgba(53,211,255,.10)');glow.addColorStop(1,'rgba(53,211,255,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
   // orbit rings
   [[R*1.75,R*.34,-.18],[R*1.95,R*.42,.12],[R*1.55,R*.24,.42]].forEach(([rx,ry,rot],idx)=>{
     ctx.save();ctx.translate(CX,CY);ctx.rotate(rot);ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);
@@ -463,7 +470,7 @@ $('#moneyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);s
 
 // Group A pack v20: weather, dates, shopping, notes, study, budgets, voice, theme, backup
 state.dates=state.dates||[];state.shopping=state.shopping||[];state.notes=state.notes||[];state.study=state.study||[];state.budgets=state.budgets||{};
-function speak(text){if(state.setup.voice&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/https?:\S+/g,''));u.rate=1;speechSynthesis.speak(u)}}
+function speak(text){if(state.setup.voice&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/https?:\S+/g,''));u.rate=1;u.onstart=()=>setCore('speaking','SPEAKING');u.onend=()=>setCore('idle','SYSTEMS ONLINE');speechSynthesis.speak(u)}}
 async function loadWeather(){
  const el=$('#weather');if(!el)return;
  const show=async(lat,lon)=>{try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto`);const d=await r.json();
