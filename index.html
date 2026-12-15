@@ -143,17 +143,30 @@ main{padding-bottom:24px}
 :root{--bg:#050B14;--surface:#0B1725;--elevated:#102238;--cyan:#35B9FF;--ice:#77D6FF;--highlight:#A6E6FF;--text:#EAF6FF;--muted:#91AFC7;--success:#42D9A1;--warning:#FFB84D;--error:#FF5F68}
 .core-sub{transition:color .3s}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* Master visual spec v25 */
+:root{--bg:#03070D;--surface:#091522;--elevated:#102337;--cyan:#36CFFF;--ice:#77D6FF;--highlight:#A6E6FF;--orange:#F39A43;--text:#EAF6FF;--muted:#91AFC7;--success:#42D9A1;--warning:#FFB547;--error:#FF4D5A}
+body{background:radial-gradient(circle at 50% -10%,#0B2438 0,#03070D 58%)}
+.core-title{color:#F39A43}
+.core-labels{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:9px;letter-spacing:.28em;color:#7896AA;margin-top:2px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;padding:7px 2px;font-size:11px;letter-spacing:.04em}
+nav button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav button.active{color:#36CFFF;text-shadow:0 0 12px #36CFFF88}
+.progress{height:6px;background:#36CFFF22;border-radius:99px;overflow:hidden;margin-top:8px;min-width:160px}
+.progress span{display:block;height:100%;background:#36CFFF;border-radius:99px;transition:width .4s}
+.progress.warn span{background:#FFB547}.progress.over span{background:#FF4D5A}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#36CFFF;box-shadow:0 0 8px #36CFFF;margin-right:8px;vertical-align:middle}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 24 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-labels"><span>CORE</span><span>MEMORY</span><span>VOICE</span><span>NETWORK</span><span>INTELLIGENCE</span></div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 25 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
     <div class="card"><h2>Due today</h2><div class="big" id="dueCount">0</div><p class="muted">Routines and tasks needing attention</p></div>
     <div class="card"><h2>Bills soon</h2><div class="big" id="billCount">0</div><p class="muted">Due within the next 3 days</p></div>
   </div>
-  <div class="card"><h2>Today's briefing</h2><div id="briefing"></div></div>
+  <div class="card"><h2>Daily Intelligence Briefing</h2><div id="briefing"></div></div>
   <div class="card"><h2>Weather</h2><p class="muted" id="weather">Loading weather…</p></div>
   <div class="card"><h2>Important dates</h2><div id="dateList"></div><form id="dateForm"><label>What?<input required name="name" placeholder="EAD expiry / Birthday"></label><label>Date<input required name="date" type="date"></label><button>Add date</button></form></div>
 </section>
@@ -207,7 +220,7 @@ main{padding-bottom:24px}
 </section>
 </main></div>
 <nav>
-<button data-tab="today" class="active">Today</button><button data-tab="routines">Routines</button><button data-tab="bills">Bills</button><button data-tab="tasks">Tasks</button><button data-tab="money">Money</button><button data-tab="ai">AI</button>
+<button data-tab="today" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Today</span></button><button data-tab="routines"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><span>Routines</span></button><button data-tab="bills"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Bills</span></button><button data-tab="tasks"><svg viewBox="0 0 24 24"><path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M13 20h7M4 20l2 2 4-4"/></svg><span>Tasks</span></button><button data-tab="money"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.3-4.3 2-5.3.8"/></svg><span>Money</span></button><button data-tab="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/></svg><span>AI</span></button>
 </nav>
 <script>
 const KEY='jarvisAppV1';
@@ -494,7 +507,7 @@ function renderA(){
  const ym=today.slice(0,7);const cats={};
  state.money.filter(m=>m.type==='expense'&&m.date.startsWith(ym)).forEach(m=>cats[m.category]=(cats[m.category]||0)+ +m.amount);
  $('#budgetList').innerHTML=Object.entries(state.budgets).map(([c,lim])=>{const spent=cats[c]||0;const pct=Math.min(100,Math.round(spent/lim*100));
-  return '<div class="item"><span><strong>'+c+'</strong>: $'+spent+' / $'+lim+' ('+pct+'%)'+(spent>lim?' — OVER BUDGET, Boss':'')+'</span><button class="danger" onclick="delBudget(\''+c+'\')">Remove</button></div>'}).join('')||'<p class="muted">No budgets set. JARVIS will warn you before you overspend.</p>';
+  return '<div class="item"><span><strong>'+c+'</strong>: $'+spent+' / $'+lim+' ('+pct+'%)'+(spent>lim?' — OVER BUDGET, Boss':'')+'<div class="progress '+(spent>lim?'over':pct>=80?'warn':'')+'"><span style="width:'+pct+'%"></span></div></span><button class="danger" onclick="delBudget(\''+c+'\')">Remove</button></div>'}).join('')||'<p class="muted">No budgets set. JARVIS will warn you before you overspend.</p>';
  const vt=$('#voiceToggle');if(vt)vt.checked=!!state.setup.voice;
  const ac=$('#accentSel');if(ac&&state.setup.accent){ac.value=state.setup.accent;document.documentElement.style.setProperty('--cyan',state.setup.accent)}
 }
@@ -512,6 +525,8 @@ $('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.crea
 $('#importFile').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{state=JSON.parse(t);save();render();renderMoney();renderA();alert('Backup restored, Sir.')}catch(err){alert('That file is not a JARVIS backup.')}})};
 loadWeather();renderA();
 
+
+window.addEventListener('offline',()=>setCore('warning','OFFLINE'));window.addEventListener('online',()=>setCore('idle','SYSTEMS ONLINE'));
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 render();renderMoney();checkAlerts();morningBriefing();setInterval(()=>{render();checkAlerts()},60000);
 </script>
