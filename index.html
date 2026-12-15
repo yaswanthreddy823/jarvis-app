@@ -23,10 +23,54 @@ section{display:none}section.active{display:block}.pill{display:inline-block;pad
 
 .chat-log{display:grid;gap:10px;margin:14px 0;max-height:52vh;overflow:auto;padding-right:4px}.bubble{max-width:86%;padding:12px 14px;border-radius:16px;line-height:1.45}.bubble.jarvis{background:#35d3ff18;border:1px solid #35d3ff44;justify-self:start;border-bottom-left-radius:4px}.bubble.user{background:#ffc857;color:#241a00;justify-self:end;border-bottom-right-radius:4px;font-weight:600}.chat-form{display:grid;grid-template-columns:1fr auto auto;gap:8px}.chat-card{min-height:60vh}
 @media(max-width:640px){h1{font-size:23px}.orb{width:76px;height:76px}nav{gap:2px}nav button{padding:9px 8px;font-size:13px}.item{align-items:flex-start;flex-direction:column}.actions{justify-content:flex-start}}
+
+/* ===== J.A.R.V.I.S. HUD v4 ===== */
+body{background:
+ radial-gradient(circle at 50% -20%,#1b5f8a55,transparent 55%),
+ radial-gradient(circle at 85% 20%,#35d3ff14,transparent 40%),
+ linear-gradient(#04101d,#06121f 45%,#030b14)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:
+  repeating-linear-gradient(0deg,#35d3ff08 0 1px,transparent 1px 44px),
+  repeating-linear-gradient(90deg,#35d3ff08 0 1px,transparent 1px 44px);
+ mask-image:radial-gradient(circle at 50% 20%,#000 30%,transparent 90%)}
+header,main,nav{position:relative;z-index:1}
+header{padding-top:34px}
+.orb{width:150px;height:150px;border:0;background:transparent;box-shadow:none;position:relative}
+.orb .ring{position:absolute;border-radius:50%;inset:0}
+.orb .r1{border:2px solid #35d3ff;box-shadow:0 0 24px #35d3ff88,inset 0 0 24px #35d3ff33;animation:spin 14s linear infinite;
+ background:conic-gradient(from 0deg,transparent 0 12%,#35d3ff55 12% 14%,transparent 14% 38%,#ffc85766 38% 40%,transparent 40% 100%)}
+.orb .r2{inset:18px;border:2px dashed #35d3ffaa;animation:spinRev 22s linear infinite}
+.orb .r3{inset:38px;border:1px solid #9be9ff;box-shadow:inset 0 0 18px #35d3ff66;animation:pulse 2.6s ease-in-out infinite}
+.orb .core{position:absolute;inset:58px;border-radius:50%;background:radial-gradient(circle,#fff 0,#bffcff 28%,#35d3ff 62%,#0a5f86 100%);box-shadow:0 0 34px #35d3ff,0 0 80px #35d3ff88;animation:pulse 2.6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinRev{to{transform:rotate(-360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+h1{font-size:34px;text-shadow:0 0 18px #35d3ff99;letter-spacing:.42em;padding-left:.42em}
+#greeting{color:#cfefff;font-size:16px}
+.card{position:relative;background:linear-gradient(155deg,#0d2a44e6,#071a2ce6);border:1px solid #35d3ff55;border-radius:6px;
+ clip-path:polygon(0 14px,14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px));
+ box-shadow:0 0 0 1px #35d3ff14,0 14px 34px #0009,inset 0 0 34px #35d3ff0d;backdrop-filter:blur(8px)}
+.card::before,.card::after{content:"";position:absolute;width:18px;height:18px;border-color:var(--cyan);border-style:solid;opacity:.95}
+.card::before{top:6px;left:6px;border-width:2px 0 0 2px}
+.card::after{bottom:6px;right:6px;border-width:0 2px 2px 0}
+.card h2{letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:#bffcff}
+.card h2::after{content:"";display:block;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.big{font-size:44px;text-shadow:0 0 16px #35d3ff88}
+button{border-radius:4px;clip-path:polygon(0 8px,8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);letter-spacing:.04em;transition:.18s}
+button:active{transform:scale(.97)}button:hover{filter:brightness(1.12)}
+input,select{border-radius:4px;background:#041423cc;border-color:#35d3ff44}input:focus,select:focus{outline:1px solid var(--cyan);box-shadow:0 0 12px #35d3ff55}
+nav{background:#041423f2;border-top:1px solid #35d3ff66;box-shadow:0 -8px 30px #000a}
+nav button{clip-path:none;border-radius:4px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+nav button.active{color:#fff;background:linear-gradient(180deg,#35d3ff33,#35d3ff12);box-shadow:inset 0 2px 0 var(--cyan),0 0 16px #35d3ff44}
+.bubble.jarvis{background:linear-gradient(155deg,#0d2f4d,#071a2c);border-color:#35d3ff66;box-shadow:inset 0 0 18px #35d3ff14}
+.pill{border:1px solid #35d3ff55;background:#35d3ff14}
+section.active{animation:fadeUp .35s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.orb{width:124px;height:124px}.orb .core{inset:47px}.orb .r3{inset:31px}.orb .r2{inset:15px}h1{font-size:27px}}
+
 </style>
 </head>
 <body>
-<header><div class="orb">◉</div><h1>JARVIS</h1><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 3 · notifications fixed</p></header>
+<header><div class="orb"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="core"></span></div><h1>JARVIS</h1><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 4 · J.A.R.V.I.S. HUD</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
