@@ -1,4 +1,4 @@
-const CACHE = 'jarvis-v17';
+const CACHE = 'jarvis-v18';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {

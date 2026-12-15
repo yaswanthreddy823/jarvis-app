@@ -114,11 +114,21 @@ header{padding-top:14px}
 /* Gear border removed v16 */
 #gearBtn{background:transparent;border:none;box-shadow:none}
 
+
+/* Separate full pages v18 */
+body:not(.on-home) header{display:none}
+main section.active{animation:pagein .28s ease}
+@keyframes pagein{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:center;gap:12px;padding:18px 4px 10px}
+.back-btn{background:transparent;border:1px solid #35d3ff66;color:#9be9ff;width:42px;height:42px;border-radius:50%;font-size:28px;line-height:1;padding:0 0 4px}
+.page-title{font-size:26px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 0 14px #35d3ff88}
+.page-sub{color:#9be9ff;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+
 </style>
 </head>
 <body>
 <div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
-<header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 17 · AI Core</p></header>
+<header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 18 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -128,23 +138,23 @@ header{padding-top:14px}
   <div class="card"><h2>Today's briefing</h2><div id="briefing"></div></div>
 </section>
 
-<section id="tab-routines">
+<section id="tab-routines"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Routines</div><div class="page-sub">Health & ideal days</div></div></div>
   <div class="card"><h2>Routines</h2><p class="muted">Add anything that repeats: head bath, haircut, gym, laundry, study, water, cleaning. JARVIS calculates the ideal due day from the gap you choose.</p><div id="routineList"></div>
   <form id="routineForm"><label>Routine name<input required name="name" placeholder="Head bath"></label><label>Every how many days?<input required name="interval" type="number" min="1" value="3"></label><label>Last done<input required name="lastDone" type="date"></label><label>Notify at<input name="notifyTime" type="time" value="09:00"></label><button>Add routine</button></form></div>
 </section>
 
-<section id="tab-bills">
+<section id="tab-bills"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Bills</div><div class="page-sub">Due dates & warnings</div></div></div>
   <div class="card"><h2>Bills & expenses</h2><p class="muted">JARVIS warns you 3 days before a bill is due, again on the due day, and resets it monthly when you mark it paid.</p><div id="billList"></div>
   <form id="billForm"><label>Bill name<input required name="name" placeholder="Phone bill"></label><label>Amount<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Due day of month<input required name="dueDay" type="number" min="1" max="31" placeholder="15"></label><label>Warn days before<input name="warnDays" type="number" min="0" value="3"></label><button>Add bill</button></form></div>
 </section>
 
-<section id="tab-tasks">
+<section id="tab-tasks"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Tasks</div><div class="page-sub">Deadlines & follow-ups</div></div></div>
   <div class="card"><h2>Tasks & deadlines</h2><div id="taskList"></div>
   <form id="taskForm"><label>Task<input required name="title" placeholder="Follow up with recruiter"></label><label>Date<input required name="date" type="date"></label><label>Time<input name="time" type="time" value="09:00"></label><button>Add task</button></form></div>
 </section>
 
 
-<section id="tab-money">
+<section id="tab-money"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Money</div><div class="page-sub">Your JARVIS accountant</div></div></div>
   <div class="grid">
     <div class="card"><h2>Income this month</h2><div class="big" id="moneyIn">$0</div></div>
     <div class="card"><h2>Expenses this month</h2><div class="big" id="moneyOut">$0</div></div>
@@ -156,13 +166,13 @@ header{padding-top:14px}
   <div id="moneyList"></div></div>
 </section>
 
-<section id="tab-ai">
+<section id="tab-ai"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">AI Console</div><div class="page-sub">Talk to JARVIS</div></div></div>
   <div class="card chat-card"><h2>Talk to JARVIS</h2><p class="muted">Ask about your day, routines, bills, or tasks. Example: “What is due today?” or “Add head bath every 3 days”.</p>
   <div id="chatLog" class="chat-log"><div class="bubble jarvis">Good day. I am JARVIS. Ask me what is due, or tell me to add a routine, bill, or task.</div></div>
   <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask JARVIS anything…" autocomplete="off"><button type="button" class="secondary" id="micBtn" title="Voice"><svg viewBox="0 0 48 48" class="mic-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"><rect x="19" y="7" width="10" height="20" rx="5"/><path d="M13 22a11 11 0 0 0 22 0"/><line x1="24" y1="33" x2="24" y2="41"/><line x1="17" y1="41" x2="31" y2="41"/></g></svg></button><button>Send</button></form></div>
 </section>
 
-<section id="tab-setup">
+<section id="tab-setup"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Settings</div><div class="page-sub">Make JARVIS yours</div></div></div>
   <div class="card"><h2>Notifications</h2><p class="muted" id="notifStatus">Not enabled yet.</p><div class="actions" style="justify-content:flex-start"><button id="enableNotif">Enable notifications</button></div></div>
   <div class="card"><h2>Sample data</h2><p class="muted">Load example routine, bill, and task to see how JARVIS works.</p><button class="secondary" id="sampleBtn">Load sample data</button></div>
   <div class="card"><h2>Settings</h2><p class="muted">Answer these once and JARVIS becomes yours. You can change everything later.</p>
@@ -224,8 +234,9 @@ function showTab(tab,push=true){
  $$('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
  $$('main section').forEach(sec=>sec.classList.toggle('active',sec.id==='tab-'+tab));
  if(push)history.pushState({tab},'','#'+tab);
- window.scrollTo(0,0);
+ document.body.classList.toggle('on-home',tab==='today');window.scrollTo(0,0);
 }
+document.body.classList.add('on-home');
 history.replaceState({tab:'today'},'','#today');
 window.addEventListener('popstate',e=>{showTab((e.state&&e.state.tab)||'today',false)});
 $$('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
