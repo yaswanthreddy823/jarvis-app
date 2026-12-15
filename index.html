@@ -101,7 +101,7 @@ header{padding-top:14px}
 </head>
 <body>
 <div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
-<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 9 · AI Core</p></header>
+<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 10 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -283,8 +283,26 @@ $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeech
  requestAnimationFrame(frame);
 })();
 
+
+// Morning briefing: fires on first app open of the day (after 5 AM), once per day.
+function morningBriefing(){
+ const now=new Date();const today=now.toISOString().slice(0,10);
+ if(now.getHours()<5||state.lastBriefing===today)return;
+ state.lastBriefing=today;save();
+ const titles=['Sir','Boss','Chief'];const title=titles[now.getDate()%titles.length];
+ const r=state.routines.filter(x=>daysUntil(routineDue(x))<=0).map(x=>x.name);
+ const b=state.bills.filter(x=>daysUntil(billDue(x))<=Number(x.warnDays??3)).map(x=>`${x.name} in ${daysUntil(billDue(x))}d`);
+ const t=state.tasks.filter(x=>!x.done&&daysUntil(x.date)<=0).map(x=>x.title);
+ const parts=[];
+ if(r.length)parts.push('Routines due: '+r.join(', '));
+ if(b.length)parts.push('Bills: '+b.join(', '));
+ if(t.length)parts.push('Tasks: '+t.join(', '));
+ notify(`Good morning, ${title}`,parts.length?parts.join(' · '):'All clear today. No routines, bills, or tasks need attention.');
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)morningBriefing()});
+
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-render();checkAlerts();setTimeout(()=>document.getElementById('bootSplash').classList.add('hide'),1750);setInterval(()=>{render();checkAlerts()},60000);
+render();checkAlerts();morningBriefing();setTimeout(()=>document.getElementById('bootSplash').classList.add('hide'),1750);setInterval(()=>{render();checkAlerts()},60000);
 </script>
 </body>
 </html>
