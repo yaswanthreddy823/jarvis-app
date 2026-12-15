@@ -209,18 +209,40 @@ nav button.active{color:var(--cyan);background:linear-gradient(180deg,#36CFFF26,
 nav button:active{transform:scale(.92);background:#36CFFF22!important}
 .page-title{letter-spacing:.14em}
 .empty{border:1px dashed #36CFFF44;border-radius:10px;padding:16px;text-align:center;color:var(--muted)}
+
+/* ===== Screenshot-exact home v32 ===== */
+.home-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.home-card{background:linear-gradient(160deg,#0A1E33,#071728);border:1px solid #2A4A66;border-radius:28px;padding:26px 24px;min-height:190px;box-shadow:0 18px 40px #0008}
+.home-label{color:#8FB6D6;letter-spacing:.08em;font-size:19px;font-weight:600}
+.home-num{font-size:56px;font-weight:800;color:#fff;margin:22px 0 26px;line-height:1}
+.home-sub{color:#8FB6D6;font-size:20px}.home-sub.warn{color:#F5A94B}.home-sub.blue{color:#6EC3F5}
+.briefing-card{min-height:0;margin:16px 0}
+.briefing-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.briefing-title{font-size:34px;font-weight:800;line-height:1.25;color:#fff;letter-spacing:.02em}
+.ready-pill{background:#0B3D2E;color:#2EE66B;border-radius:99px;padding:8px 18px;font-weight:800;letter-spacing:.08em;margin-top:8px}
+.brief-line{display:flex;gap:16px;align-items:center;font-size:21px;color:#DCEFFB;margin:26px 0}
+.brief-line .bi{color:#4FC3F7;font-size:26px;width:32px;text-align:center;flex:none}
+.home-title{font-size:28px;font-weight:800;color:#fff;line-height:1.3}.home-icon{color:#4FC3F7}
+.talk-pill{width:100%;border-radius:99px;padding:26px;font-size:26px;letter-spacing:.12em;background:linear-gradient(180deg,#0E2C47,#0A2238);color:#BFE9FF;border:1px solid #3D7CA8;box-shadow:0 14px 34px #0009;margin:6px 0 18px;text-transform:uppercase}
+.talk-pill .wave{color:#4FC3F7;letter-spacing:2px}
+nav button{font-size:15px}nav button svg{width:26px;height:26px}
+@media(max-width:640px){.home-card{padding:20px 18px;min-height:165px}.home-label{font-size:15px}.home-num{font-size:44px;margin:16px 0 20px}.home-sub{font-size:16px}.briefing-title{font-size:27px}.brief-line{font-size:17px;margin:20px 0}.home-title{font-size:22px}.talk-pill{font-size:20px;padding:22px}}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-labels"><span>CORE</span><span>MEMORY</span><span>VOICE</span><span>NETWORK</span><span>INTELLIGENCE</span></div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" style="letter-spacing:.3em;font-size:10px;color:#7896AA">PERSONAL INTELLIGENCE SYSTEM · ONE INTELLIGENCE. ONE COMMAND CENTER.</p><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 31 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-labels"><span>CORE</span><span>MEMORY</span><span>VOICE</span><span>NETWORK</span><span>INTELLIGENCE</span></div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" style="letter-spacing:.3em;font-size:10px;color:#7896AA">PERSONAL INTELLIGENCE SYSTEM · ONE INTELLIGENCE. ONE COMMAND CENTER.</p><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 32 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
-  <div class="grid">
-    <div class="card" onclick="showTab('tasks')" role="button"><h2>Due today</h2><div class="big" id="dueCount">0</div><p class="muted">Routines and tasks needing attention</p></div>
-    <div class="card" onclick="showTab('bills')" role="button"><h2>Bills soon</h2><div class="big" id="billCount">0</div><p class="muted">Due within the next 3 days</p></div>
+  <div class="home-grid">
+    <div class="home-card" onclick="showTab('tasks')" role="button"><div class="home-label">DUE TODAY</div><div class="home-num" id="dueCount">00</div><div class="home-sub warn" id="dueSub">All clear</div></div>
+    <div class="home-card" onclick="showTab('bills')" role="button"><div class="home-label">UPCOMING BILLS</div><div class="home-num" id="billCount">00</div><div class="home-sub blue" id="billSub">Next: —</div></div>
   </div>
-  <div class="card"><h2>J.A.R.V.I.S. Briefing</h2><p class="muted" id="briefingSummary"></p><div id="briefing"></div></div>
-  <div class="card"><h2>Weather</h2><p class="muted" id="weather">Loading weather…</p></div>
+  <div class="home-card briefing-card"><div class="briefing-head"><div class="briefing-title">DAILY INTELLIGENCE<br>BRIEFING</div><span class="ready-pill">READY</span></div><div id="briefingLines"></div><div id="briefing" style="margin-top:10px"></div></div>
+  <div class="home-grid">
+    <div class="home-card"><div class="home-title"><span class="home-icon">◐</span> WEATHER</div><div class="home-num" id="weatherTemp">--°</div><div class="home-sub" id="weather">Local conditions</div></div>
+    <div class="home-card"><div class="home-title"><span class="home-icon">▦</span> IMPORTANT<br>DATES</div><div class="home-num" id="nextDateDays">—</div><div class="home-sub" id="nextDateSub">Next event</div></div>
+  </div>
+  <button class="talk-pill" onclick="showTab('ai')"><span>🎙</span> TALK TO JARVIS <span class="wave">▂▅▃▆▂</span></button>
   <div class="card"><h2>Important dates</h2><div id="dateList"></div><form id="dateForm"><label>What?<input required name="name" placeholder="EAD expiry / Birthday"></label><label>Date<input required name="date" type="date"></label><label>Category<input name="category" placeholder="Birthday / Exam"></label><button>Add date</button></form></div>
 </section>
 
@@ -307,7 +329,7 @@ function render(){
  const dueRoutines=state.routines.filter(r=>daysUntil(routineDue(r))<=0);
  const dueTasks=state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0);
  const soonBills=state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3));
- $('#dueCount').textContent=dueRoutines.length+dueTasks.length;$('#billCount').textContent=soonBills.length;
+ const pad=n=>String(n).padStart(2,'0');$('#dueCount').textContent=pad(dueRoutines.length+dueTasks.length);$('#billCount').textContent=pad(soonBills.length);const ds=document.getElementById('dueSub');if(ds)ds.textContent=(dueRoutines.length+dueTasks.length)?(dueRoutines.length+dueTasks.length)+' require attention':'All clear';const bs=document.getElementById('billSub');if(bs){const nb=state.bills.slice().sort((a,b)=>billDue(a)-billDue(b))[0];bs.textContent=nb?'Next: '+billDue(nb).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'No bills'}const bl=document.getElementById('briefingLines');if(bl)bl.innerHTML=`<div class="brief-line"><span class="bi">✓</span><span>${dueTasks.length+dueRoutines.length} tasks scheduled for today</span></div>`+`<div class="brief-line"><span class="bi">▭</span><span>${soonBills.length?soonBills.length+' upcoming payment(s) need attention':'No upcoming payments need attention'}</span></div>`+`<div class="brief-line"><span class="bi">◐</span><span>Weather briefing available</span></div>`;
  $('#notifStatus').textContent=('Notification' in window)?('Permission: '+Notification.permission):'Notifications are not supported in this browser.';
  const lines=[];
  dueRoutines.forEach(r=>lines.push(`<div class="item"><div><span class="dot ${daysUntil(routineDue(r))<0?'over':'warn'}"></span><strong>${esc(r.name)}</strong><br>${statusText(daysUntil(routineDue(r)))}</div><button onclick="doneRoutine('${r.id}')">Done</button></div>`));
@@ -556,6 +578,7 @@ async function loadWeather(){
  else show(38.98,-94.67);
 }
 function renderA(){
+ const nd=state.dates.filter(d=>daysUntil(d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];const ndd=document.getElementById('nextDateDays');if(ndd)ndd.textContent=nd?daysUntil(nd.date)+' days':'—';const nds=document.getElementById('nextDateSub');if(nds)nds.textContent=nd?nd.name:'Next event';
  $('#dateList').innerHTML=state.dates.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=>{const n=daysUntil(d.date);return '<div class="item"><span><strong>'+esc(d.name)+'</strong> · '+fmt(d.date)+' · '+(n<0?Math.abs(n)+' days ago':n===0?'TODAY':'in '+n+' days')+'</span><button class="danger" onclick="delA(\'dates\',\''+d.id+'\')">Delete</button></div>'}).join('')||'<p class="muted">No important dates yet.</p>';
  $('#shopList').innerHTML=state.shopping.map(i=>'<div class="item"><span>'+(i.done?'<s>'+esc(i.name)+'</s>':esc(i.name))+'</span><div class="actions"><button onclick="toggleShop(\''+i.id+'\')">'+(i.done?'Undo':'Got it')+'</button><button class="danger" onclick="delA(\'shopping\',\''+i.id+'\')">Delete</button></div></div>').join('')||'<p class="muted">List is empty.</p>';
  $('#noteList').innerHTML=state.notes.slice().reverse().map(n=>'<div class="item"><span style="flex:1">'+esc(n.text)+'<br><span class="muted">'+n.date+'</span></span><div class="actions"><button class="secondary" onclick="editNote(\''+n.id+'\')">Edit</button><button class="danger" onclick="delA(\'notes\',\''+n.id+'\')">Delete</button></div></div>').join('')||'<p class="empty">No notes yet.</p>';
