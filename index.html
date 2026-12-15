@@ -212,16 +212,16 @@ nav button:active{transform:scale(.92);background:#36CFFF22!important}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-labels"><span>CORE</span><span>MEMORY</span><span>VOICE</span><span>NETWORK</span><span>INTELLIGENCE</span></div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 29 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-labels"><span>CORE</span><span>MEMORY</span><span>VOICE</span><span>NETWORK</span><span>INTELLIGENCE</span></div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" style="letter-spacing:.3em;font-size:10px;color:#7896AA">PERSONAL INTELLIGENCE SYSTEM · ONE INTELLIGENCE. ONE COMMAND CENTER.</p><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 30 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
-    <div class="card"><h2>Due today</h2><div class="big" id="dueCount">0</div><p class="muted">Routines and tasks needing attention</p></div>
-    <div class="card"><h2>Bills soon</h2><div class="big" id="billCount">0</div><p class="muted">Due within the next 3 days</p></div>
+    <div class="card" onclick="showTab('tasks')" role="button"><h2>Due today</h2><div class="big" id="dueCount">0</div><p class="muted">Routines and tasks needing attention</p></div>
+    <div class="card" onclick="showTab('bills')" role="button"><h2>Bills soon</h2><div class="big" id="billCount">0</div><p class="muted">Due within the next 3 days</p></div>
   </div>
-  <div class="card"><h2>Daily Intelligence Briefing</h2><div id="briefing"></div></div>
+  <div class="card"><h2>J.A.R.V.I.S. Briefing</h2><p class="muted" id="briefingSummary"></p><div id="briefing"></div></div>
   <div class="card"><h2>Weather</h2><p class="muted" id="weather">Loading weather…</p></div>
-  <div class="card"><h2>Important dates</h2><div id="dateList"></div><form id="dateForm"><label>What?<input required name="name" placeholder="EAD expiry / Birthday"></label><label>Date<input required name="date" type="date"></label><button>Add date</button></form></div>
+  <div class="card"><h2>Important dates</h2><div id="dateList"></div><form id="dateForm"><label>What?<input required name="name" placeholder="EAD expiry / Birthday"></label><label>Date<input required name="date" type="date"></label><label>Category<input name="category" placeholder="Birthday / Exam"></label><button>Add date</button></form></div>
 </section>
 
 <section id="tab-routines"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Routines</div><div class="page-sub">Health & ideal days</div></div></div>
@@ -231,22 +231,23 @@ nav button:active{transform:scale(.92);background:#36CFFF22!important}
 
 <section id="tab-bills"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Bills</div><div class="page-sub">Due dates & warnings</div></div></div>
   <div class="card"><h2>Bills & expenses</h2><p class="muted">JARVIS warns you 3 days before a bill is due, again on the due day, and resets it monthly when you mark it paid.</p><div id="billList"></div>
-  <form id="billForm"><label>Bill name<input required name="name" placeholder="Phone bill"></label><label>Amount<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Due day of month<input required name="dueDay" type="number" min="1" max="31" placeholder="15"></label><label>Warn days before<input name="warnDays" type="number" min="0" value="3"></label><button>Add bill</button></form></div>
+  <form id="billForm"><label>Bill name<input required name="name" placeholder="Phone bill"></label><label>Amount<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Due day of month<input required name="dueDay" type="number" min="1" max="31" placeholder="15"></label><label>Warn days before<input name="warnDays" type="number" min="0" value="3"></label><label>Category<input name="category" placeholder="Utilities"></label><button>Add bill</button></form></div>
 </section>
 
 <section id="tab-tasks"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Tasks</div><div class="page-sub">Deadlines & follow-ups</div></div></div>
   <div class="card"><h2>Tasks & deadlines</h2><div id="taskList"></div>
-  <form id="taskForm"><label>Task<input required name="title" placeholder="Follow up with recruiter"></label><label>Date<input required name="date" type="date"></label><label>Time<input name="time" type="time" value="09:00"></label><button>Add task</button></form></div>
+  <form id="taskForm"><label>Task<input required name="title" placeholder="Follow up with recruiter"></label><label>Date<input required name="date" type="date"></label><label>Time<input name="time" type="time" value="09:00"></label><label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label><button>Add task</button></form></div>
 
 
-<div class="card"><h2>Shopping list</h2><div id="shopList"></div><form id="shopForm"><label>Item<input required name="name" placeholder="Milk"></label><button>Add item</button></form></div>
+<div class="card"><h2>Shopping list</h2><div id="shopList"></div><form id="shopForm"><label>Item<input required name="name" placeholder="Milk"></label><label>Quantity<input name="qty" placeholder="2"></label><button>Add item</button></form></div>
   <div class="card"><h2>Notes</h2><div id="noteList"></div><form id="noteForm"><label>Note<input required name="text" placeholder="Remember this…"></label><button>Save note</button></form></div>
   <div class="card"><h2>Study tracker</h2><p class="muted" id="studyInfo"></p><form id="studyForm"><label>Topic<input required name="topic" placeholder="AWS MLA-C02"></label><label>Minutes today<input required name="minutes" type="number" min="1" value="30"></label><button>Log study</button></form></div>
 </section>
 <section id="tab-money"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Money</div><div class="page-sub">Your JARVIS accountant</div></div></div>
+  <div class="card"><h2>Month</h2><div class="actions" style="justify-content:flex-start"><button class="secondary" onclick="shiftMonth(-1)">‹ Prev</button><strong id="monthLabel"></strong><button class="secondary" onclick="shiftMonth(1)">Next ›</button></div></div>
   <div class="grid">
-    <div class="card"><h2>Income this month</h2><div class="big" id="moneyIn">$0</div></div>
-    <div class="card"><h2>Expenses this month</h2><div class="big" id="moneyOut">$0</div></div>
+    <div class="card"><h2>Income</h2><div class="big" id="moneyIn">$0</div></div>
+    <div class="card"><h2>Expenses</h2><div class="big" id="moneyOut">$0</div></div>
     <div class="card"><h2>Balance</h2><div class="big" id="moneyBal">$0</div><p class="muted" id="moneySave"></p></div>
   </div>
   <div class="card"><h2>JARVIS accountant says</h2><div id="moneyAdvice"></div></div>
@@ -258,6 +259,7 @@ nav button:active{transform:scale(.92);background:#36CFFF22!important}
 
 <section id="tab-ai"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">AI Console</div><div class="page-sub">Talk to JARVIS</div></div></div>
   <div class="card chat-card"><h2>Talk to JARVIS</h2><p class="muted">Ask about your day, routines, bills, or tasks. Example: “What is due today?” or “Add head bath every 3 days”.</p>
+  <div class="actions" style="justify-content:flex-start;margin:10px 0"><button class="secondary" onclick="quickPrompt('How is the weather today?')">Weather</button><button class="secondary" onclick="quickPrompt('What is due today?')">Due today</button><button class="secondary" onclick="quickPrompt('What bills are coming up?')">Bills</button><button class="secondary" onclick="quickPrompt('How is my money this month?')">Money</button><button class="secondary" onclick="speechSynthesis.cancel()">Stop voice</button></div>
   <div id="chatLog" class="chat-log"><div class="bubble jarvis">Good day. I am JARVIS. Ask me what is due, or tell me to add a routine, bill, or task.</div></div>
   <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask JARVIS anything…" autocomplete="off"><button type="button" class="secondary" id="micBtn" title="Voice"><svg viewBox="0 0 48 48" class="mic-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"><rect x="19" y="7" width="10" height="20" rx="5"/><path d="M13 22a11 11 0 0 0 22 0"/><line x1="24" y1="33" x2="24" y2="41"/><line x1="17" y1="41" x2="31" y2="41"/></g></svg></button><button>Send</button></form></div>
 </section>
@@ -311,16 +313,17 @@ function render(){
  dueRoutines.forEach(r=>lines.push(`<div class="item"><div><span class="dot ${daysUntil(routineDue(r))<0?'over':'warn'}"></span><strong>${esc(r.name)}</strong><br>${statusText(daysUntil(routineDue(r)))}</div><button onclick="doneRoutine('${r.id}')">Done</button></div>`));
  dueTasks.forEach(t=>lines.push(`<div class="item"><div><span class="dot ${daysUntil(t.date)<0?'over':'warn'}"></span><strong>${esc(t.title)}</strong><br>${statusText(daysUntil(t.date))}</div><button onclick="doneTask('${t.id}')">Done</button></div>`));
  soonBills.forEach(b=>lines.push(`<div class="item"><div><span class="dot warn"></span><strong>${esc(b.name)}</strong> — $${Number(b.amount).toFixed(2)}<br>${statusText(daysUntil(billDue(b)))} · ${fmt(billDue(b))}</div><button onclick="paidBill('${b.id}')">Paid</button></div>`));
+ $('#briefingSummary').textContent=lines.length?`You have ${dueTasks.length} task(s) and ${dueRoutines.length} routine(s) needing attention, and ${soonBills.length} bill(s) coming up.`:'All clear today, Sir. Nothing needs your attention.';
  $('#briefing').innerHTML=lines.length?lines.join(''):'<p class="muted">All clear. Add a routine, bill, or task and JARVIS will watch it for you.</p>';
- $('#routineList').innerHTML=state.routines.length?state.routines.map(r=>{const d=daysUntil(routineDue(r));const pct=Math.max(0,Math.min(100,Math.round((r.interval-d)/r.interval*100)));const cls=d<0?'over':d===0?'warn':'';return `<div class="item"><div class="ring ${cls}" style="--p:${d<0?100:pct}"><b>${d<0?'!':d+'d'}</b></div><div style="flex:1"><strong>${esc(r.name)}</strong><br><span class="muted">Every ${r.interval} days · last done ${fmt(r.lastDone)} · next ideal ${fmt(routineDue(r))} · notify ${r.time||'—'}</span><br>${statusText(d)}</div><div class="actions"><button onclick="doneRoutine('${r.id}')">Done today</button><button class="danger" onclick="removeItem('routines','${r.id}')">Delete</button></div></div>`}).join(''):'<p class="empty">No routines yet, Sir.</p>';
- $('#billList').innerHTML=state.bills.length?'<div class="timeline">'+state.bills.slice().sort((a,b)=>billDue(a)-billDue(b)).map(b=>{const d=daysUntil(billDue(b));const cls=d<0?'overdue':d<=Number(b.warnDays??3)?'warn':'';return `<div class="item ${cls}"><div style="flex:1"><strong>${esc(b.name)}</strong> <span class="big" style="font-size:22px">$${Number(b.amount).toFixed(2)}</span><br><span class="muted">Due ${fmt(billDue(b))} · warn ${b.warnDays??3} days before</span><br>${statusText(d)}</div><div class="actions"><button onclick="paidBill('${b.id}')">Paid</button><button class="danger" onclick="removeItem('bills','${b.id}')">Delete</button></div></div>`}).join('')+'</div>':'<p class="empty">No bills yet, Boss.</p>';
- const taskRow=t=>`<div class="item"><div style="flex:1"><span class="dot ${t.done?'ok':daysUntil(t.date)<0?'over':daysUntil(t.date)===0?'warn':''}"></span><strong>${t.done?'<s>':''}${esc(t.title)}${t.done?'</s>':''}</strong><br><span class="muted">${fmt(t.date)} ${t.time||''}</span><br>${t.done?'<span class="ok">Completed</span>':statusText(daysUntil(t.date))}</div><div class="actions">${t.done?'':`<button onclick="doneTask('${t.id}')">Done</button>`}<button class="danger" onclick="removeItem('tasks','${t.id}')">Delete</button></div></div>`;
+ $('#routineList').innerHTML=state.routines.length?state.routines.map(r=>{const d=daysUntil(routineDue(r));const pct=Math.max(0,Math.min(100,Math.round((r.interval-d)/r.interval*100)));const cls=d<0?'over':d===0?'warn':'';return `<div class="item"><div class="ring ${cls}" style="--p:${d<0?100:pct}"><b>${d<0?'!':d+'d'}</b></div><div style="flex:1"><strong>${esc(r.name)}</strong><br><span class="muted">Every ${r.interval} days · last done ${fmt(r.lastDone)} · next ideal ${fmt(routineDue(r))} · notify ${r.time||'—'}</span><br>${statusText(d)}</div><div class="actions"><button onclick="doneRoutine('${r.id}')">Done today</button><button class="secondary" onclick="editItem('routines','${r.id}')">Edit</button><button class="danger" onclick="removeItem('routines','${r.id}')">Delete</button></div></div>`}).join(''):'<p class="empty">No routines yet, Sir.</p>';
+ $('#billList').innerHTML=state.bills.length?'<div class="timeline">'+state.bills.slice().sort((a,b)=>billDue(a)-billDue(b)).map(b=>{const d=daysUntil(billDue(b));const cls=d<0?'overdue':d<=Number(b.warnDays??3)?'warn':'';return `<div class="item ${cls}"><div style="flex:1"><strong>${esc(b.name)}</strong> <span class="big" style="font-size:22px">$${Number(b.amount).toFixed(2)}</span><br><span class="muted">Due ${fmt(billDue(b))} · warn ${b.warnDays??3} days before</span><br>${statusText(d)}</div><div class="actions"><button onclick="paidBill('${b.id}')">Paid</button><button class="secondary" onclick="editItem('bills','${b.id}')">Edit</button><button class="danger" onclick="removeItem('bills','${b.id}')">Delete</button></div></div>`}).join('')+'</div>':'<p class="empty">No bills yet, Boss.</p>';
+ const taskRow=t=>`<div class="item"><div style="flex:1"><span class="dot ${t.done?'ok':daysUntil(t.date)<0?'over':daysUntil(t.date)===0?'warn':''}"></span><strong>${t.done?'<s>':''}${esc(t.title)}${t.done?'</s>':''}</strong><br><span class="muted">${fmt(t.date)} ${t.time||''}</span><br>${t.done?'<span class="ok">Completed</span>':statusText(daysUntil(t.date))}</div><div class="actions">${t.done?'':`<button onclick="doneTask('${t.id}')">Done</button>`}<button class="secondary" onclick="editItem('tasks','${t.id}')">Edit</button><button class="danger" onclick="removeItem('tasks','${t.id}')">Delete</button></div></div>`;
  const grp=(title,list)=>list.length?'<div class="group-title">'+title+'</div>'+list.map(taskRow).join(''):'';
  $('#taskList').innerHTML=state.tasks.length?(grp('Now',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0))+grp('Upcoming',state.tasks.filter(t=>!t.done&&daysUntil(t.date)>0))+grp('Completed',state.tasks.filter(t=>t.done))):'<p class="empty">No tasks yet, Sir.</p>';
  const f=$('#setupForm');Object.entries(state.setup).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});
 }
 window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);r.lastDone=new Date().toISOString().slice(0,10);save();render()};
-window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);const n=new Date();b.paidFor=n.getFullYear()+'-'+n.getMonth();save();render()};
+window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);const n=new Date();b.paidFor=n.getFullYear()+'-'+n.getMonth();b.lastPaid=n.toISOString().slice(0,10);save();render()};
 window.doneTask=id=>{state.tasks.find(x=>x.id===id).done=true;save();render()};
 window.removeItem=(kind,id)=>{if(!confirm('Delete this item, Sir?'))return;state[kind]=state[kind].filter(x=>x.id!==id);save();render()};
 
@@ -343,7 +346,7 @@ document.getElementById('gearBtn').onclick=()=>showTab('setup');
 $('#enableNotif').onclick=async()=>{if('Notification' in window){await Notification.requestPermission();render();checkAlerts()}};
 $('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',amount:50,dueDay:Math.min(28,today.getDate()+3),warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',date:ago(0),time:'09:00',done:false});save();render()};
 
-function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;if(who==='jarvis'&&typeof speak==='function')speak(text)}
+function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.innerHTML='';const span=document.createElement('span');span.textContent=text;d.appendChild(span);const ts=document.createElement('div');ts.className='muted';ts.style.cssText='font-size:10px;margin-top:6px;letter-spacing:.12em';ts.textContent=(who==='jarvis'?'J.A.R.V.I.S.':'YOU')+' · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});d.appendChild(ts);$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;if(who==='jarvis'&&typeof speak==='function')speak(text)}
 async function jarvisReply(q){
  const text=q.toLowerCase();
  let m=text.match(/add (.+?) every (\d+) days?/);
@@ -366,7 +369,7 @@ async function jarvisReply(q){
  if(text.includes('routine'))return state.routines.length?state.routines.map(r=>`${r.name}: every ${r.interval} days, next ${fmt(routineDue(r))}`).join('\n'):'You have no routines saved yet. Add one in the Routines tab.';
  return 'I can help with routines, bills, tasks, and your daily briefing. Try: “What is due today?” or “Add head bath every 3 days”. Full AI chat connects in the next step with your own API key.';
 }
-$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';setCore('thinking','THINKING');setTimeout(async()=>{const r=await jarvisReply(v);addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
+$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';setCore('thinking','THINKING');const typing=document.createElement('div');typing.className='bubble jarvis';typing.textContent='J.A.R.V.I.S. is thinking…';$('#chatLog').appendChild(typing);setTimeout(async()=>{const r=await jarvisReply(v);typing.remove();addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
 $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addBubble('Voice input is not supported in this browser yet. Type your command instead.');return}const rec=new SR();rec.lang='en-US';setCore('listening','LISTENING');rec.onend=()=>setCore('idle','SYSTEMS ONLINE');rec.onerror=()=>setCore('idle','SYSTEMS ONLINE');rec.onresult=e=>{$('#chatInput').value=e.results[0][0].transcript;$('#chatForm').requestSubmit()};rec.start()};
 
 
@@ -515,7 +518,7 @@ async function webSuggest(topic){
 // Accountant module
 state.money=state.money||[];
 function renderMoney(){
- const now=new Date(),ym=now.toISOString().slice(0,7);
+ window._moneyMonth=window._moneyMonth||new Date().toISOString().slice(0,7);const ym=window._moneyMonth;const ml=document.getElementById('monthLabel');if(ml)ml.textContent=new Date(ym+'-02').toLocaleDateString(undefined,{month:'long',year:'numeric'});
  const month=state.money.filter(m=>m.date.startsWith(ym));
  const inc=month.filter(m=>m.type==='income').reduce((a,m)=>a+ +m.amount,0);
  const out=month.filter(m=>m.type==='expense').reduce((a,m)=>a+ +m.amount,0);
@@ -606,6 +609,15 @@ window.addEventListener('offline',()=>setCore('warning','OFFLINE'));window.addEv
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
  setTimeout(()=>checkUpdate(false),3000);
 })();
+
+
+window.shiftMonth=d=>{const cur=window._moneyMonth||new Date().toISOString().slice(0,7);const dt=new Date(cur+'-02');dt.setMonth(dt.getMonth()+d);window._moneyMonth=dt.toISOString().slice(0,7);renderMoney();renderA()};
+window.quickPrompt=q=>{$('#chatInput').value=q;$('#chatForm').requestSubmit()};
+window.editItem=(kind,id)=>{const x=state[kind].find(i=>i.id===id);if(!x)return;
+ if(kind==='routines'){const n=prompt('Routine name',x.name);if(n)x.name=n;const iv=prompt('Every how many days?',x.interval);if(iv&&+iv>0)x.interval=+iv}
+ if(kind==='bills'){const n=prompt('Bill name',x.name);if(n)x.name=n;const a=prompt('Amount $',x.amount);if(a&&+a>=0)x.amount=+a;const dd=prompt('Due day of month',x.dueDay);if(dd&&+dd>=1&&+dd<=31)x.dueDay=+dd}
+ if(kind==='tasks'){const n=prompt('Task',x.title);if(n)x.title=n;const dt=prompt('Date (YYYY-MM-DD)',x.date);if(dt)x.date=dt}
+ save();render()};
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 render();renderMoney();checkAlerts();morningBriefing();setInterval(()=>{render();checkAlerts()},60000);
