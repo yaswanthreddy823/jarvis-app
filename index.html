@@ -159,10 +159,60 @@ nav button.active{color:#36CFFF;text-shadow:0 0 12px #36CFFF88}
 nav{flex:none!important}
 nav{position:fixed!important;left:0;right:0;bottom:0;z-index:100;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 #scrollWrap{padding-bottom:92px}
+
+/* ===== MASTER VISUAL SPEC v29: panels, components, buttons, touch ===== */
+:root{--bg:#03070D;--bg2:#050B13;--surface:#091522;--elevated:#102337;--cyan:#36CFFF;--ice:#77D6FF;--highlight:#A6E6FF;--orange:#F39A43;--text:#EAF6FF;--muted:#91AFC7;--muted2:#7896AA;--success:#42D9A1;--warning:#FFB547;--error:#FF4D5A;--line:#36CFFF3d}
+body{background:radial-gradient(circle at 50% -12%,#102337 0,#050B13 42%,#03070D 75%);font-family:Inter,Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{background:repeating-linear-gradient(0deg,#36CFFF07 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,#36CFFF07 0 1px,transparent 1px 44px),linear-gradient(115deg,transparent 49.8%,#36CFFF0d 50%,transparent 50.2%)}
+.card{background:linear-gradient(155deg,#102337d9,#091522e8);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px #000a,inset 0 1px 0 #A6E6FF14,inset 0 0 34px #36CFFF0a;backdrop-filter:blur(10px)}
+.card h2{color:var(--highlight);letter-spacing:.18em;font-size:13px}
+.card h2::before{content:"▸ ";color:var(--orange)}
+#tab-routines .card{border-left:3px solid #42D9A188}
+#tab-bills .card{border-left:3px solid #FFB54788}
+#tab-tasks .card{border-left:3px solid #36CFFF88}
+#tab-money .card{border-left:3px solid #F39A4388}
+#tab-ai .card{border-left:3px solid #77D6FF88}
+#tab-setup .card{border-left:3px solid #7896AA88}
+button{background:linear-gradient(180deg,#77D6FF,#36CFFF);color:#032033;border:1px solid #A6E6FF88;border-radius:8px;padding:11px 16px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:13px;box-shadow:0 0 14px #36CFFF33;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+button.secondary{background:#102337;color:var(--ice);border:1px solid #36CFFF66;box-shadow:none}
+button.danger{background:#FF4D5A14;color:#FF8A93;border:1px solid #FF4D5A77;box-shadow:none;padding:8px 12px}
+button:active,.item:active,.card:active{transform:scale(.985)}
+button:active{box-shadow:0 0 22px #36CFFF88;filter:brightness(1.15)}
+.item{transition:transform .12s ease,background .12s ease;border-radius:8px;padding:13px 8px}
+.item:active{background:#36CFFF14}
+input,select{background:#050B13;color:var(--text);border:1px solid #36CFFF44;border-radius:8px;padding:12px}
+input:focus,select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 2px #36CFFF33,0 0 16px #36CFFF44}
+label{color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:11px}
+.big{color:var(--text);font-variant-numeric:tabular-nums}
+.ring{--p:50;width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) calc(var(--p)*1%),#36CFFF22 0);position:relative}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#091522}
+.ring b{position:relative;font-size:12px;color:var(--highlight)}
+.ring.warn{background:conic-gradient(var(--warning) calc(var(--p)*1%),#FFB54722 0)}
+.ring.over{background:conic-gradient(var(--error) calc(var(--p)*1%),#FF4D5A22 0)}
+.ring.done{background:conic-gradient(var(--success) 100%,#42D9A122 0)}
+.timeline{border-left:2px solid #36CFFF33;margin-left:8px;padding-left:14px;position:relative}
+.timeline .item{position:relative}
+.timeline .item::before{content:"";position:absolute;left:-21px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.timeline .item.warn::before{background:var(--warning);box-shadow:0 0 10px var(--warning)}
+.timeline .item.overdue::before{background:var(--error);box-shadow:0 0 10px var(--error)}
+.timeline .item.paid::before{background:var(--success);box-shadow:0 0 10px var(--success)}
+.group-title{letter-spacing:.28em;font-size:11px;color:var(--ice);margin:16px 0 4px;text-transform:uppercase}
+.group-title::after{content:"";display:block;height:1px;margin-top:6px;background:linear-gradient(90deg,#36CFFF66,transparent)}
+.dot.warn{background:var(--warning);box-shadow:0 0 8px var(--warning)}
+.dot.over{background:var(--error);box-shadow:0 0 8px var(--error)}
+.dot.ok{background:var(--success);box-shadow:0 0 8px var(--success)}
+.bubble{border-radius:12px}.bubble.user{background:linear-gradient(155deg,#102337,#0B2A44);color:var(--text);border:1px solid #36CFFF77;font-weight:500}
+.bubble.jarvis{border-left:3px solid var(--orange)}
+nav{background:#050B13f2;border-top:1px solid #36CFFF55;box-shadow:0 -10px 34px #000c}
+nav button{background:transparent;border:0;box-shadow:none;color:var(--muted2);text-transform:none}
+nav button.active{color:var(--cyan);background:linear-gradient(180deg,#36CFFF26,transparent);box-shadow:inset 0 2px 0 var(--cyan)}
+nav button:active{transform:scale(.92);background:#36CFFF22!important}
+.page-title{letter-spacing:.14em}
+.empty{border:1px dashed #36CFFF44;border-radius:10px;padding:16px;text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-labels"><span>CORE</span><span>MEMORY</span><span>VOICE</span><span>NETWORK</span><span>INTELLIGENCE</span></div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 28 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-labels"><span>CORE</span><span>MEMORY</span><span>VOICE</span><span>NETWORK</span><span>INTELLIGENCE</span></div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 29 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -258,19 +308,21 @@ function render(){
  $('#dueCount').textContent=dueRoutines.length+dueTasks.length;$('#billCount').textContent=soonBills.length;
  $('#notifStatus').textContent=('Notification' in window)?('Permission: '+Notification.permission):'Notifications are not supported in this browser.';
  const lines=[];
- dueRoutines.forEach(r=>lines.push(`<div class="item"><div><strong>${esc(r.name)}</strong><br>${statusText(daysUntil(routineDue(r)))}</div><button onclick="doneRoutine('${r.id}')">Done</button></div>`));
- dueTasks.forEach(t=>lines.push(`<div class="item"><div><strong>${esc(t.title)}</strong><br>${statusText(daysUntil(t.date))}</div><button onclick="doneTask('${t.id}')">Done</button></div>`));
- soonBills.forEach(b=>lines.push(`<div class="item"><div><strong>${esc(b.name)}</strong> — $${Number(b.amount).toFixed(2)}<br>${statusText(daysUntil(billDue(b)))} · ${fmt(billDue(b))}</div><button onclick="paidBill('${b.id}')">Paid</button></div>`));
+ dueRoutines.forEach(r=>lines.push(`<div class="item"><div><span class="dot ${daysUntil(routineDue(r))<0?'over':'warn'}"></span><strong>${esc(r.name)}</strong><br>${statusText(daysUntil(routineDue(r)))}</div><button onclick="doneRoutine('${r.id}')">Done</button></div>`));
+ dueTasks.forEach(t=>lines.push(`<div class="item"><div><span class="dot ${daysUntil(t.date)<0?'over':'warn'}"></span><strong>${esc(t.title)}</strong><br>${statusText(daysUntil(t.date))}</div><button onclick="doneTask('${t.id}')">Done</button></div>`));
+ soonBills.forEach(b=>lines.push(`<div class="item"><div><span class="dot warn"></span><strong>${esc(b.name)}</strong> — $${Number(b.amount).toFixed(2)}<br>${statusText(daysUntil(billDue(b)))} · ${fmt(billDue(b))}</div><button onclick="paidBill('${b.id}')">Paid</button></div>`));
  $('#briefing').innerHTML=lines.length?lines.join(''):'<p class="muted">All clear. Add a routine, bill, or task and JARVIS will watch it for you.</p>';
- $('#routineList').innerHTML=state.routines.length?state.routines.map(r=>`<div class="item"><div><strong>${esc(r.name)}</strong><br><span class="muted">Every ${r.interval} days · last done ${fmt(r.lastDone)} · next ${fmt(routineDue(r))}</span><br>${statusText(daysUntil(routineDue(r)))}</div><div class="actions"><button onclick="doneRoutine('${r.id}')">Done today</button><button class="danger" onclick="removeItem('routines','${r.id}')">Delete</button></div></div>`).join(''):'<p class="muted">No routines yet.</p>';
- $('#billList').innerHTML=state.bills.length?state.bills.map(b=>`<div class="item"><div><strong>${esc(b.name)}</strong> — $${Number(b.amount).toFixed(2)}<br><span class="muted">Due day ${b.dueDay} · next ${fmt(billDue(b))} · warn ${b.warnDays??3} days before</span><br>${statusText(daysUntil(billDue(b)))}</div><div class="actions"><button onclick="paidBill('${b.id}')">Paid</button><button class="danger" onclick="removeItem('bills','${b.id}')">Delete</button></div></div>`).join(''):'<p class="muted">No bills yet.</p>';
- $('#taskList').innerHTML=state.tasks.length?state.tasks.map(t=>`<div class="item"><div><strong>${t.done?'<s>':''}${esc(t.title)}${t.done?'</s>':''}</strong><br><span class="muted">${fmt(t.date)} ${t.time||''}</span><br>${t.done?'<span class="ok">Completed</span>':statusText(daysUntil(t.date))}</div><div class="actions">${t.done?'':`<button onclick="doneTask('${t.id}')">Done</button>`}<button class="danger" onclick="removeItem('tasks','${t.id}')">Delete</button></div></div>`).join(''):'<p class="muted">No tasks yet.</p>';
+ $('#routineList').innerHTML=state.routines.length?state.routines.map(r=>{const d=daysUntil(routineDue(r));const pct=Math.max(0,Math.min(100,Math.round((r.interval-d)/r.interval*100)));const cls=d<0?'over':d===0?'warn':'';return `<div class="item"><div class="ring ${cls}" style="--p:${d<0?100:pct}"><b>${d<0?'!':d+'d'}</b></div><div style="flex:1"><strong>${esc(r.name)}</strong><br><span class="muted">Every ${r.interval} days · last done ${fmt(r.lastDone)} · next ideal ${fmt(routineDue(r))} · notify ${r.time||'—'}</span><br>${statusText(d)}</div><div class="actions"><button onclick="doneRoutine('${r.id}')">Done today</button><button class="danger" onclick="removeItem('routines','${r.id}')">Delete</button></div></div>`}).join(''):'<p class="empty">No routines yet, Sir.</p>';
+ $('#billList').innerHTML=state.bills.length?'<div class="timeline">'+state.bills.slice().sort((a,b)=>billDue(a)-billDue(b)).map(b=>{const d=daysUntil(billDue(b));const cls=d<0?'overdue':d<=Number(b.warnDays??3)?'warn':'';return `<div class="item ${cls}"><div style="flex:1"><strong>${esc(b.name)}</strong> <span class="big" style="font-size:22px">$${Number(b.amount).toFixed(2)}</span><br><span class="muted">Due ${fmt(billDue(b))} · warn ${b.warnDays??3} days before</span><br>${statusText(d)}</div><div class="actions"><button onclick="paidBill('${b.id}')">Paid</button><button class="danger" onclick="removeItem('bills','${b.id}')">Delete</button></div></div>`}).join('')+'</div>':'<p class="empty">No bills yet, Boss.</p>';
+ const taskRow=t=>`<div class="item"><div style="flex:1"><span class="dot ${t.done?'ok':daysUntil(t.date)<0?'over':daysUntil(t.date)===0?'warn':''}"></span><strong>${t.done?'<s>':''}${esc(t.title)}${t.done?'</s>':''}</strong><br><span class="muted">${fmt(t.date)} ${t.time||''}</span><br>${t.done?'<span class="ok">Completed</span>':statusText(daysUntil(t.date))}</div><div class="actions">${t.done?'':`<button onclick="doneTask('${t.id}')">Done</button>`}<button class="danger" onclick="removeItem('tasks','${t.id}')">Delete</button></div></div>`;
+ const grp=(title,list)=>list.length?'<div class="group-title">'+title+'</div>'+list.map(taskRow).join(''):'';
+ $('#taskList').innerHTML=state.tasks.length?(grp('Now',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0))+grp('Upcoming',state.tasks.filter(t=>!t.done&&daysUntil(t.date)>0))+grp('Completed',state.tasks.filter(t=>t.done))):'<p class="empty">No tasks yet, Sir.</p>';
  const f=$('#setupForm');Object.entries(state.setup).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});
 }
 window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);r.lastDone=new Date().toISOString().slice(0,10);save();render()};
 window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);const n=new Date();b.paidFor=n.getFullYear()+'-'+n.getMonth();save();render()};
 window.doneTask=id=>{state.tasks.find(x=>x.id===id).done=true;save();render()};
-window.removeItem=(kind,id)=>{state[kind]=state[kind].filter(x=>x.id!==id);save();render()};
+window.removeItem=(kind,id)=>{if(!confirm('Delete this item, Sir?'))return;state[kind]=state[kind].filter(x=>x.id!==id);save();render()};
 
 // Navigation with Android back-button support: back goes to home, not out of app.
 function showTab(tab,push=true){
@@ -486,7 +538,7 @@ function renderMoney(){
  $('#moneyAdvice').innerHTML=adv.map(a=>'<div class="item"><span>'+a+'</span></div>').join('')||'<p class="muted">No advice yet.</p>';
  $('#moneyList').innerHTML=state.money.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(m=>'<div class="item"><span>'+(m.type==='income'?'＋':'－')+' '+m.name+' · '+m.category+' · '+m.date+'</span><strong>'+fmt(+m.amount)+'</strong><button class="secondary" onclick="delMoney(\''+m.id+'\')">Delete</button></div>').join('')||'<p class="muted">No entries yet.</p>';
 }
-window.delMoney=id=>{state.money=state.money.filter(m=>m.id!==id);save();render()};
+window.delMoney=id=>{if(!confirm('Delete this entry, Boss?'))return;state.money=state.money.filter(x=>x.id!==id);save();renderMoney()};
 $('#moneyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.money.push({id:crypto.randomUUID(),type:f.get('type'),name:f.get('name'),amount:Number(f.get('amount')),category:f.get('category'),date:f.get('date')});save();e.target.reset();render()};
 
 
@@ -503,11 +555,11 @@ async function loadWeather(){
 function renderA(){
  $('#dateList').innerHTML=state.dates.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=>{const n=daysUntil(d.date);return '<div class="item"><span><strong>'+esc(d.name)+'</strong> · '+fmt(d.date)+' · '+(n<0?Math.abs(n)+' days ago':n===0?'TODAY':'in '+n+' days')+'</span><button class="danger" onclick="delA(\'dates\',\''+d.id+'\')">Delete</button></div>'}).join('')||'<p class="muted">No important dates yet.</p>';
  $('#shopList').innerHTML=state.shopping.map(i=>'<div class="item"><span>'+(i.done?'<s>'+esc(i.name)+'</s>':esc(i.name))+'</span><div class="actions"><button onclick="toggleShop(\''+i.id+'\')">'+(i.done?'Undo':'Got it')+'</button><button class="danger" onclick="delA(\'shopping\',\''+i.id+'\')">Delete</button></div></div>').join('')||'<p class="muted">List is empty.</p>';
- $('#noteList').innerHTML=state.notes.slice().reverse().map(n=>'<div class="item"><span>'+esc(n.text)+'<br><span class="muted">'+n.date+'</span></span><button class="danger" onclick="delA(\'notes\',\''+n.id+'\')">Delete</button></div>').join('')||'<p class="muted">No notes yet.</p>';
+ $('#noteList').innerHTML=state.notes.slice().reverse().map(n=>'<div class="item"><span style="flex:1">'+esc(n.text)+'<br><span class="muted">'+n.date+'</span></span><div class="actions"><button class="secondary" onclick="editNote(\''+n.id+'\')">Edit</button><button class="danger" onclick="delA(\'notes\',\''+n.id+'\')">Delete</button></div></div>').join('')||'<p class="empty">No notes yet.</p>';
  const today=new Date().toISOString().slice(0,10);
  const mins=state.study.filter(x=>x.date===today).reduce((a,x)=>a+ +x.minutes,0);
  const total=state.study.reduce((a,x)=>a+ +x.minutes,0);
- $('#studyInfo').textContent=state.study.length?`Today: ${mins} min · Total logged: ${Math.floor(total/60)}h ${total%60}m`:'Log your first study session, Sir.';
+ $('#studyInfo').innerHTML=state.study.length?`Today: <strong>${mins} min</strong> · Total: <strong>${Math.floor(total/60)}h ${total%60}m</strong><div class="progress"><span style="width:${Math.min(100,Math.round(mins/60*100))}%"></span></div><span class="muted">${Math.min(100,Math.round(mins/60*100))}% of a 60-minute day</span>`:'Log your first study session, Sir.';
  const ym=today.slice(0,7);const cats={};
  state.money.filter(m=>m.type==='expense'&&m.date.startsWith(ym)).forEach(m=>cats[m.category]=(cats[m.category]||0)+ +m.amount);
  $('#budgetList').innerHTML=Object.entries(state.budgets).map(([c,lim])=>{const spent=cats[c]||0;const pct=Math.min(100,Math.round(spent/lim*100));
@@ -515,9 +567,10 @@ function renderA(){
  const vt=$('#voiceToggle');if(vt)vt.checked=!!state.setup.voice;
  const ac=$('#accentSel');if(ac&&state.setup.accent){ac.value=state.setup.accent;document.documentElement.style.setProperty('--cyan',state.setup.accent)}
 }
-window.delA=(k,id)=>{state[k]=state[k].filter(x=>x.id!==id);save();render();renderA()};
+window.delA=(k,id)=>{if(!confirm('Delete this item, Sir?'))return;state[k]=state[k].filter(x=>x.id!==id);save();render();renderA()};
 window.toggleShop=id=>{const i=state.shopping.find(x=>x.id===id);if(i)i.done=!i.done;save();renderA()};
-window.delBudget=c=>{delete state.budgets[c];save();renderA()};
+window.editNote=id=>{const n=state.notes.find(x=>x.id===id);const t=prompt('Edit note',n.text);if(t){n.text=t;save();renderA()}};
+window.delBudget=c=>{if(!confirm('Remove this budget, Boss?'))return;delete state.budgets[c];save();renderA()};
 $('#dateForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.dates.push({id:crypto.randomUUID(),name:f.get('name'),date:f.get('date')});save();e.target.reset();renderA()};
 $('#shopForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.shopping.push({id:crypto.randomUUID(),name:f.get('name'),done:false});save();e.target.reset();renderA()};
 $('#noteForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.notes.push({id:crypto.randomUUID(),text:f.get('text'),date:new Date().toLocaleDateString()});save();e.target.reset();renderA()};
