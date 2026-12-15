@@ -118,7 +118,7 @@ header{padding-top:14px}
 </head>
 <body>
 <div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
-<header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 16 · AI Core</p></header>
+<header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 17 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -218,12 +218,23 @@ window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);r.lastDone=new
 window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);const n=new Date();b.paidFor=n.getFullYear()+'-'+n.getMonth();save();render()};
 window.doneTask=id=>{state.tasks.find(x=>x.id===id).done=true;save();render()};
 window.removeItem=(kind,id)=>{state[kind]=state[kind].filter(x=>x.id!==id);save();render()};
-$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('active',x===b));$$('main section').forEach(s=>s.classList.toggle('active',s.id==='tab-'+b.dataset.tab))});
+
+// Navigation with Android back-button support: back goes to home, not out of app.
+function showTab(tab,push=true){
+ $$('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
+ $$('main section').forEach(sec=>sec.classList.toggle('active',sec.id==='tab-'+tab));
+ if(push)history.pushState({tab},'','#'+tab);
+ window.scrollTo(0,0);
+}
+history.replaceState({tab:'today'},'','#today');
+window.addEventListener('popstate',e=>{showTab((e.state&&e.state.tab)||'today',false)});
+$$('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
 $('#routineForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.routines.push({id:crypto.randomUUID(),name:f.get('name'),interval:Number(f.get('interval')),lastDone:f.get('lastDone'),notifyTime:f.get('notifyTime')});save();e.target.reset();render()};
 $('#billForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.bills.push({id:crypto.randomUUID(),name:f.get('name'),amount:Number(f.get('amount')),dueDay:Number(f.get('dueDay')),warnDays:Number(f.get('warnDays'))});save();e.target.reset();render()};
 $('#taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.tasks.push({id:crypto.randomUUID(),title:f.get('title'),date:f.get('date'),time:f.get('time'),done:false});save();e.target.reset();render()};
 $('#setupForm').onsubmit=e=>{e.preventDefault();state.setup=Object.fromEntries(new FormData(e.target));save();render();alert('Setup saved. JARVIS is now personal.')};
-document.getElementById('gearBtn').onclick=()=>{$$('nav button').forEach(x=>x.classList.remove('active'));$$('section').forEach(x=>x.classList.toggle('active',x.id==='tab-setup'));window.scrollTo(0,0)};
+document.getElementById('gearBtn').onclick=()=>showTab('setup');
 $('#enableNotif').onclick=async()=>{if('Notification' in window){await Notification.requestPermission();render();checkAlerts()}};
 $('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',amount:50,dueDay:Math.min(28,today.getDate()+3),warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',date:ago(0),time:'09:00',done:false});save();render()};
 
