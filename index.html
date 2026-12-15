@@ -101,7 +101,7 @@ header{padding-top:14px}
 </head>
 <body>
 <div id="bootSplash"><canvas id="bootCanvas" width="720" height="720"></canvas><div class="boot-name">J.A.R.V.I.S.</div><div class="boot-status">INITIALIZING SYSTEMS</div></div>
-<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 8 · AI Core</p></header>
+<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 9 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -168,7 +168,7 @@ async function notify(title,body){
 function checkAlerts(){state.routines.forEach(r=>{const d=daysUntil(routineDue(r));if(d<=0)notify('JARVIS: '+r.name,d===0?'Due today.':'Overdue — time to do it today.')});state.bills.forEach(b=>{const d=daysUntil(billDue(b));if(d<=Number(b.warnDays??3))notify('JARVIS: bill coming up',`${b.name} is due ${d===0?'today':'in '+d+' day(s)'}. Get ready.`)});state.tasks.filter(t=>!t.done).forEach(t=>{if(daysUntil(t.date)<=0)notify('JARVIS: task due',t.title)})}
 function render(){
  $('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
- const name=state.setup.name;const h=new Date().getHours();$('#greeting').textContent=`Good ${h<12?'morning':h<18?'afternoon':'evening'}${name?', '+name:''}. Here is your day.`;
+ const titles=['Sir','Boss','Sir','Chief'];const name=state.setup.name||titles[Math.floor(Date.now()/3600000)%titles.length];const h=new Date().getHours();$('#greeting').textContent=`Good ${h<12?'morning':h<18?'afternoon':'evening'}${name?', '+name:''}. Here is your day.`;
  const dueRoutines=state.routines.filter(r=>daysUntil(routineDue(r))<=0);
  const dueTasks=state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0);
  const soonBills=state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3));
@@ -194,7 +194,7 @@ $('#billForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);st
 $('#taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.tasks.push({id:crypto.randomUUID(),title:f.get('title'),date:f.get('date'),time:f.get('time'),done:false});save();e.target.reset();render()};
 $('#setupForm').onsubmit=e=>{e.preventDefault();state.setup=Object.fromEntries(new FormData(e.target));save();render();alert('Setup saved. JARVIS is now personal.')};
 $('#enableNotif').onclick=async()=>{if('Notification' in window){await Notification.requestPermission();render();checkAlerts()}};
-$('#testNotif').onclick=async()=>{await notify('JARVIS online','Notifications are working. I will watch your routines, bills, and tasks.');$('#notifStatus').textContent='Test sent at '+new Date().toLocaleTimeString()+' · Permission: '+Notification.permission};
+$('#testNotif').onclick=async()=>{await notify('JARVIS online','Notifications are working, '+['Sir','Boss'][Math.floor(Math.random()*2)]+'. I will watch your routines, bills, and tasks.');$('#notifStatus').textContent='Test sent at '+new Date().toLocaleTimeString()+' · Permission: '+Notification.permission};
 $('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',amount:50,dueDay:Math.min(28,today.getDate()+3),warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',date:ago(0),time:'09:00',done:false});save();render()};
 
 function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
@@ -208,7 +208,7 @@ function jarvisReply(q){
    const r=state.routines.filter(x=>daysUntil(routineDue(x))<=0).map(x=>x.name);
    const b=state.bills.filter(x=>daysUntil(billDue(x))<=Number(x.warnDays??3)).map(x=>`${x.name} (${daysUntil(billDue(x))} day(s))`);
    const t=state.tasks.filter(x=>!x.done&&daysUntil(x.date)<=0).map(x=>x.title);
-   if(!r.length&&!b.length&&!t.length)return 'All clear today. No routines, bills, or tasks need attention.';
+   if(!r.length&&!b.length&&!t.length)return 'All clear today, '+['Sir','Boss'][Math.floor(Math.random()*2)]+'. No routines, bills, or tasks need attention.';
    return `Today: ${[...r,...t].join(', ')||'no routines or tasks due'}. Bills coming up: ${b.join(', ')||'none'}.`;
  }
  if(text.includes('bill'))return state.bills.length?state.bills.map(b=>`${b.name}: $${Number(b.amount).toFixed(2)}, due ${fmt(billDue(b))}`).join('\n'):'You have no bills saved yet. Add one in the Bills tab.';
