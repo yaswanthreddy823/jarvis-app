@@ -67,10 +67,18 @@ nav button.active{color:#fff;background:linear-gradient(180deg,#35d3ff33,#35d3ff
 section.active{animation:fadeUp .35s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.orb{width:124px;height:124px}.orb .core{inset:47px}.orb .r3{inset:31px}.orb .r2{inset:15px}h1{font-size:27px}}
 
+
+/* ===== AI CORE sphere v5 (from user's reference image) ===== */
+.core-wrap{position:relative;width:min(430px,94vw);margin:0 auto}
+#coreCanvas{width:100%;height:auto;display:block}
+.core-title{position:absolute;left:0;right:0;top:43%;text-align:center;font-size:clamp(30px,9vw,44px);font-weight:900;letter-spacing:.28em;padding-left:.28em;color:#ff9d2e;text-shadow:0 0 18px #ff8a0066,0 2px 10px #000}
+.core-sub{position:absolute;left:0;right:0;top:58%;text-align:center;letter-spacing:.34em;padding-left:.34em;font-size:12px;color:#dff6ff;text-shadow:0 0 10px #35d3ff}
+header{padding-top:14px}
+
 </style>
 </head>
 <body>
-<header><div class="orb"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="core"></span></div><h1>JARVIS</h1><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 4 · J.A.R.V.I.S. HUD</p></header>
+<header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 5 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -186,6 +194,44 @@ function jarvisReply(q){
 }
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';setTimeout(()=>addBubble(jarvisReply(v)),250)};
 $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addBubble('Voice input is not supported in this browser yet. Type your command instead.');return}const rec=new SR();rec.lang='en-US';rec.onresult=e=>{$('#chatInput').value=e.results[0][0].transcript;$('#chatForm').requestSubmit()};rec.start()};
+
+
+// Animated AI-core sphere: rotating wireframe globe + orbit rings.
+(function(){
+ const cv=document.getElementById('coreCanvas');if(!cv)return;const ctx=cv.getContext('2d');
+ const W=cv.width,H=cv.height,CX=W/2,CY=H/2,R=128;
+ const pts=[];const N=150;
+ for(let i=0;i<N;i++){const y=1-(i/(N-1))*2;const rad=Math.sqrt(Math.max(0,1-y*y));const th=i*2.399963;pts.push([Math.cos(th)*rad,y,Math.sin(th)*rad])}
+ let a=0;
+ function frame(){
+  a+=0.005;ctx.clearRect(0,0,W,H);
+  const glow=ctx.createRadialGradient(CX,CY,10,CX,CY,R*1.7);glow.addColorStop(0,'rgba(53,211,255,.34)');glow.addColorStop(.55,'rgba(53,211,255,.10)');glow.addColorStop(1,'rgba(53,211,255,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+  // orbit rings
+  [[R*1.75,R*.34,-.18],[R*1.95,R*.42,.12],[R*1.55,R*.24,.42]].forEach(([rx,ry,rot],idx)=>{
+    ctx.save();ctx.translate(CX,CY);ctx.rotate(rot);ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,Math.PI*2);
+    ctx.strokeStyle='rgba(120,220,255,.38)';ctx.lineWidth=1;ctx.stroke();
+    const t=a*(1.4+idx*.5)+idx*2.1;const x=Math.cos(t)*rx,y=Math.sin(t)*ry;
+    const g=ctx.createRadialGradient(x,y,0,x,y,12);g.addColorStop(0,'#fff');g.addColorStop(.35,'#9be9ff');g.addColorStop(1,'rgba(53,211,255,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fill();ctx.restore();
+  });
+  // base platform rings
+  for(let i=0;i<4;i++){ctx.beginPath();ctx.ellipse(CX,CY+R+34+i*7,R*.72+i*24,10+i*3,0,0,Math.PI*2);ctx.strokeStyle=`rgba(53,211,255,${.34-i*.07})`;ctx.stroke()}
+  const proj=pts.map(([x,y,z])=>{
+    const ca=Math.cos(a),sa=Math.sin(a);let X=x*ca+z*sa,Z=-x*sa+z*ca;
+    const tilt=.42,ct=Math.cos(tilt),st=Math.sin(tilt);let Y=y*ct-Z*st;Z=y*st+Z*ct;
+    const scale=1+Z*.16;return [CX+X*R*scale,CY+Y*R*scale,Z];
+  });
+  ctx.lineWidth=.6;
+  for(let i=0;i<proj.length;i++)for(let j=i+1;j<proj.length;j++){
+    const dx=proj[i][0]-proj[j][0],dy=proj[i][1]-proj[j][1];const d=dx*dx+dy*dy;
+    if(d<2600){ctx.strokeStyle=`rgba(90,205,255,${.20*(1-d/2600)})`;ctx.beginPath();ctx.moveTo(proj[i][0],proj[i][1]);ctx.lineTo(proj[j][0],proj[j][1]);ctx.stroke()}
+  }
+  proj.forEach(([x,y,z])=>{ctx.fillStyle=z>0?'rgba(210,248,255,.95)':'rgba(90,190,240,.45)';ctx.beginPath();ctx.arc(x,y,z>0?1.9:1.2,0,Math.PI*2);ctx.fill()});
+  ctx.beginPath();ctx.arc(CX,CY,R,0,Math.PI*2);ctx.strokeStyle='rgba(140,230,255,.75)';ctx.lineWidth=1.6;ctx.shadowColor='#35d3ff';ctx.shadowBlur=16;ctx.stroke();ctx.shadowBlur=0;
+  requestAnimationFrame(frame);
+ }
+ frame();
+})();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 render();checkAlerts();setInterval(()=>{render();checkAlerts()},60000);
