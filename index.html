@@ -146,7 +146,7 @@ main{padding-bottom:24px}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 23 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">JARVIS</div><div class="core-sub" id="coreStatus">AI CORE · SYSTEMS ONLINE</div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 24 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="grid">
@@ -274,13 +274,18 @@ document.getElementById('gearBtn').onclick=()=>showTab('setup');
 $('#enableNotif').onclick=async()=>{if('Notification' in window){await Notification.requestPermission();render();checkAlerts()}};
 $('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',amount:50,dueDay:Math.min(28,today.getDate()+3),warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',date:ago(0),time:'09:00',done:false});save();render()};
 
-function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight}
-function jarvisReply(q){
+function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.textContent=text;$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;if(who==='jarvis'&&typeof speak==='function')speak(text)}
+async function jarvisReply(q){
  const text=q.toLowerCase();
  let m=text.match(/add (.+?) every (\d+) days?/);
  if(m){state.routines.push({id:crypto.randomUUID(),name:m[1].trim().replace(/\b\w/g,c=>c.toUpperCase()),interval:Number(m[2]),lastDone:new Date().toISOString().slice(0,10),notifyTime:'09:00'});save();render();return `Done. I added ${m[1].trim()} every ${m[2]} days and will notify you on the ideal day.`}
  m=text.match(/add bill (.+?) \$?(\d+(?:\.\d+)?) due (?:on )?(\d{1,2})/);
  if(m){state.bills.push({id:crypto.randomUUID(),name:m[1].trim(),amount:Number(m[2]),dueDay:Number(m[3]),warnDays:3});save();render();return `Done. I added the ${m[1].trim()} bill and will warn you 3 days before it is due.`}
+ if(text.includes('weather')||text.includes('temperature')||text.includes('rain')){
+   const w=document.getElementById('weather');
+   if(w&&w.textContent&&!w.textContent.includes('Loading'))return 'Weather, '+['Sir','Boss'][Math.floor(Math.random()*2)]+': '+w.textContent+'.';
+   return 'Weather is still loading, Sir. Check the Weather card on Home in a moment.';
+ }
  if(text.includes('due')||text.includes('today')||text.includes('briefing')){
    const r=state.routines.filter(x=>daysUntil(routineDue(x))<=0).map(x=>x.name);
    const b=state.bills.filter(x=>daysUntil(billDue(x))<=Number(x.warnDays??3)).map(x=>`${x.name} (${daysUntil(billDue(x))} day(s))`);
