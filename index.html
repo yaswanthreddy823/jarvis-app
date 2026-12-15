@@ -299,14 +299,17 @@ nav button[data-tab="ai"] svg{width:27px!important;height:27px!important;filter:
 nav{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
 #scrollWrap{padding-bottom:110px!important}
 </style>
+<style>
+nav button[data-tab="ai"]{transform:translateY(-8px)}
+</style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 42 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 43 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
     <div class="home-card" onclick="showTab('tasks')" role="button"><div class="home-label">DUE TODAY</div><div class="home-num" id="dueCount">00</div><div class="home-sub warn" id="dueSub">All clear</div></div>
-    <div class="home-card" onclick="showTab('bills')" role="button"><div class="home-label">UPCOMING BILLS</div><div class="home-num" id="billCount">00</div><div class="home-sub blue" id="billSub">Next: —</div></div>
+    <div class="home-card" onclick="showTab('money')" role="button"><div class="home-label">UPCOMING BILLS</div><div class="home-num" id="billCount">00</div><div class="home-sub blue" id="billSub">Next: —</div></div>
   </div>
   <div class="home-card briefing-card"><div class="briefing-head"><div class="briefing-title">DAILY INTELLIGENCE<br>BRIEFING</div><span class="ready-pill">READY</span></div><div id="briefingLines"></div><div id="briefing" style="margin-top:10px"></div></div>
   <div class="home-grid">
@@ -322,10 +325,6 @@ nav{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
   <form id="routineForm"><label>Routine name<input required name="name" placeholder="Head bath"></label><label>Every how many days?<input required name="interval" type="number" min="1" value="3"></label><label>Last done<input required name="lastDone" type="date"></label><label>Notify at<input name="notifyTime" type="time" value="09:00"></label><button>Add routine</button></form></div>
 </section>
 
-<section id="tab-bills"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Bills</div><div class="page-sub">Due dates & warnings</div></div></div>
-  <div class="card"><h2>Bills & expenses</h2><p class="muted">JARVIS warns you 3 days before a bill is due, again on the due day, and resets it monthly when you mark it paid.</p><div id="billList"></div>
-  <form id="billForm"><label>Bill name<input required name="name" placeholder="Phone bill"></label><label>Amount<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Due day of month<input required name="dueDay" type="number" min="1" max="31" placeholder="15"></label><label>Warn days before<input name="warnDays" type="number" min="0" value="3"></label><label>Category<input name="category" placeholder="Utilities"></label><button>Add bill</button></form></div>
-</section>
 
 <section id="tab-tasks"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Tasks</div><div class="page-sub">Deadlines & follow-ups</div></div></div>
   <div class="card"><h2>Tasks & deadlines</h2><div id="taskList"></div>
@@ -346,6 +345,8 @@ nav{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
   <div class="card"><h2>Entries</h2><p class="muted" id="moneyCount"></p><div id="moneyList"></div></div>
   <div class="card"><h2>J.A.R.V.I.S. Accountant Says</h2><div id="moneyAdvice"></div></div>
   <div class="card"><h2>Monthly budgets</h2><div id="budgetList"></div><form id="budgetForm"><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Other</option></select></label><label>Limit $<input required name="limit" type="number" min="1" placeholder="300"></label><button>Set budget</button></form></div>
+  <div class="card"><h2>Bills & expenses</h2><p class="muted">JARVIS warns you 3 days before a bill is due, again on the due day, and resets it monthly when you mark it paid.</p><div id="billList"></div>
+  <form id="billForm"><label>Bill name<input required name="name" placeholder="Phone bill"></label><label>Amount<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Due day of month<input required name="dueDay" type="number" min="1" max="31" placeholder="15"></label><label>Warn days before<input name="warnDays" type="number" min="0" value="3"></label><label>Category<input name="category" placeholder="Utilities"></label><button>Add bill</button></form></div>
   <div class="card"><h2>Add income / expense</h2>
   <form id="moneyForm"><label>Type<select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>What?<input required name="name" placeholder="Groceries / Salary"></label><label>Amount $<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Salary</option><option>Other</option></select></label><label>Date<input required name="date" type="date"></label><button>Add entry</button></form>
   </div>
@@ -369,8 +370,7 @@ nav{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
   <div class="card"><h2>Coming modules</h2><p><span class="pill">Job search</span> <span class="pill">Study & certs</span> <span class="pill">Email alerts</span> <span class="pill">Weather</span> <span class="pill">Voice chat</span> <span class="pill">Documents & renewals</span></p><p class="muted">Each module is added one step at a time, after the core app is installed and notifications are tested.</p></div>
 </section>
 </main></div>
-<nav>
-<button data-tab="today" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Today</span></button><button data-tab="routines" style="position:relative"><i class="badge" id="badge-routines"></i><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><span>Routines</span></button><button data-tab="bills" style="position:relative"><i class="badge" id="badge-bills"></i><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>Bills</span></button><button data-tab="tasks" style="position:relative"><i class="badge" id="badge-tasks"></i><svg viewBox="0 0 24 24"><path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M13 20h7M4 20l2 2 4-4"/></svg><span>Tasks</span></button><button data-tab="money"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.3-4.3 2-5.3.8"/></svg><span>Money</span></button><button data-tab="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/></svg><span>AI</span></button>
+<nav><button data-tab="today" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Today</span></button><button data-tab="routines" style="position:relative"><i class="badge" id="badge-routines"></i><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><span>Routines</span></button><button data-tab="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/></svg><span>AI</span></button><button data-tab="tasks" style="position:relative"><i class="badge" id="badge-tasks"></i><svg viewBox="0 0 24 24"><path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M13 20h7M4 20l2 2 4-4"/></svg><span>Tasks</span></button><button data-tab="money" style="position:relative"><i class="badge" id="badge-money"></i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.3-4.3 2-5.3.8"/></svg><span>Money</span></button>
 </nav>
 <script>
 const KEY='jarvisAppV1';
@@ -417,7 +417,7 @@ function render(){
  const f=$('#setupForm');Object.entries(state.setup).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});
 }
 window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);r.lastDone=new Date().toISOString().slice(0,10);save();render()};
-window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);const n=new Date();b.paidFor=n.getFullYear()+'-'+n.getMonth();b.lastPaid=n.toISOString().slice(0,10);save();render()};
+window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);const n=new Date();const pf=n.getFullYear()+'-'+n.getMonth();if(b.paidFor!==pf){state.money=state.money||[];state.money.push({id:crypto.randomUUID(),type:'expense',name:b.name,amount:Number(b.amount),category:'Bills',date:n.toISOString().slice(0,10)});b.paidFor=pf}b.lastPaid=n.toISOString().slice(0,10);save();try{renderMoney()}catch(e){}render()};
 window.doneTask=id=>{state.tasks.find(x=>x.id===id).done=true;save();render()};
 window.removeItem=(kind,id)=>{if(!confirm('Delete this item, Sir?'))return;state[kind]=state[kind].filter(x=>x.id!==id);save();render()};
 
@@ -724,7 +724,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}try{checkAlerts()}catch(e){}try{morningBriefing()}catch(e){}setInterval(()=>{render();checkAlerts()},60000);
 </script>
 <script>
-setInterval(()=>{try{const set=(id,n)=>{const e=document.getElementById(id);if(e){e.textContent=n;e.style.display=n?'flex':'none'}};set('badge-routines',state.routines.filter(r=>daysUntil(routineDue(r))<=0).length);set('badge-bills',state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3)).length);set('badge-tasks',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0).length)}catch(e){}},1000);
+setInterval(()=>{try{const set=(id,n)=>{const e=document.getElementById(id);if(e){e.textContent=n;e.style.display=n?'flex':'none'}};set('badge-routines',state.routines.filter(r=>daysUntil(routineDue(r))<=0).length);set('badge-money',state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3)).length);set('badge-tasks',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0).length)}catch(e){}},1000);
 </script>
 </body>
 </html>
