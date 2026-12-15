@@ -254,9 +254,23 @@ label{font-size:13px;text-transform:none;letter-spacing:0;color:#8FB6D6}
 nav{border-radius:28px 28px 0 0;border-top:1px solid #2A4A66;background:#050F1CF2}
 .group-title{font-size:15px;color:#8FB6D6}
 </style>
+<style>
+section:not(#tab-today) .card{padding:14px 16px!important;margin:10px 0!important}
+section:not(#tab-today) .card h2{font-size:15px!important;margin:0 0 8px!important}
+section:not(#tab-today) .item{padding:10px 12px!important;margin:8px 0!important}
+section:not(#tab-today) button{padding:8px 14px!important}
+section:not(#tab-today) input,section:not(#tab-today) select{padding:9px 12px!important}
+.month-row{display:flex;align-items:center;gap:10px}
+.month-row button{flex:0 0 92px}
+.month-row strong{flex:1;text-align:center;font-size:17px}
+#tab-money .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#tab-money .grid .card{margin:0!important}
+#tab-money .grid .card:last-child{grid-column:1/-1}
+#tab-money .big{font-size:26px!important}
+</style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 39 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 40 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -292,7 +306,7 @@ nav{border-radius:28px 28px 0 0;border-top:1px solid #2A4A66;background:#050F1CF
   <div class="card"><h2>Study tracker</h2><p class="muted" id="studyInfo"></p><form id="studyForm"><label>Topic<input required name="topic" placeholder="AWS MLA-C02"></label><label>Minutes today<input required name="minutes" type="number" min="1" value="30"></label><button>Log study</button></form></div>
 </section>
 <section id="tab-money"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Money</div><div class="page-sub">Your Personal Accountant</div></div></div>
-  <div class="card"><h2>Month</h2><div class="actions" style="justify-content:flex-start"><button class="secondary" onclick="shiftMonth(-1)">‹ Prev</button><strong id="monthLabel"></strong><button class="secondary" onclick="shiftMonth(1)">Next ›</button></div></div>
+  <div class="card"><div class="month-row"><button class="secondary" onclick="shiftMonth(-1)">‹ Prev</button><strong id="monthLabel"></strong><button class="secondary" onclick="shiftMonth(1)">Next ›</button></div></div>
   <div class="grid">
     <div class="card"><h2>Income</h2><div class="big" id="moneyIn">$0</div></div>
     <div class="card"><h2>Expenses</h2><div class="big" id="moneyOut">$0</div></div>
