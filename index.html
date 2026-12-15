@@ -256,7 +256,7 @@ nav{border-radius:28px 28px 0 0;border-top:1px solid #2A4A66;background:#050F1CF
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 37 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 38 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -300,9 +300,10 @@ nav{border-radius:28px 28px 0 0;border-top:1px solid #2A4A66;background:#050F1CF
   </div>
   <div class="card"><h2>J.A.R.V.I.S. Accountant Says</h2><div id="moneyAdvice"></div></div>
   <div class="card"><h2>Monthly budgets</h2><div id="budgetList"></div><form id="budgetForm"><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Other</option></select></label><label>Limit $<input required name="limit" type="number" min="1" placeholder="300"></label><button>Set budget</button></form></div>
+  <div class="card"><h2>Entries</h2><p class="muted" id="moneyCount"></p><div id="moneyList"></div></div>
   <div class="card"><h2>Add income / expense</h2>
   <form id="moneyForm"><label>Type<select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>What?<input required name="name" placeholder="Groceries / Salary"></label><label>Amount $<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Salary</option><option>Other</option></select></label><label>Date<input required name="date" type="date"></label><button>Add entry</button></form>
-  <div id="moneyList"></div></div>
+  </div>
 </section>
 
 <section id="tab-ai"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">AI Console</div><div class="page-sub">Talk to JARVIS</div></div></div>
@@ -587,7 +588,7 @@ function renderMoney(){
  const nowD=new Date();const day=nowD.getDate(),daysInMonth=new Date(nowD.getFullYear(),nowD.getMonth()+1,0).getDate();
  if(out&&day>3)adv.push('At this pace, month-end expenses project to about '+fmt(out/day*daysInMonth)+'.');
  $('#moneyAdvice').innerHTML=adv.map(a=>'<div class="item"><span>'+a+'</span></div>').join('')||'<p class="muted">No advice yet.</p>';
- $('#moneyList').innerHTML=state.money.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(m=>'<div class="item"><span>'+(m.type==='income'?'＋':'－')+' '+m.name+' · '+m.category+' · '+m.date+'</span><strong>'+fmt(+m.amount)+'</strong><button class="secondary" onclick="editMoney(\''+m.id+'\')">Edit</button><button class="danger" onclick="delMoney(\''+m.id+'\')">Delete</button></div>').join('')||'<p class="muted">No entries yet.</p>';
+ const mc=document.getElementById('moneyCount');if(mc)mc.textContent=state.money.length+' entries saved on this phone';$('#moneyList').innerHTML=state.money.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(m=>'<div class="item"><span>'+(m.type==='income'?'＋':'－')+' '+m.name+' · '+m.category+' · '+m.date+'</span><strong>'+fmt(+m.amount)+'</strong><button class="secondary" onclick="editMoney(\''+m.id+'\')">Edit</button><button class="danger" onclick="delMoney(\''+m.id+'\')">Delete</button></div>').join('')||'<p class="muted">No entries yet.</p>';
 }
 window.delMoney=id=>{if(!confirm('Delete this entry, Boss?'))return;state.money=state.money.filter(x=>x.id!==id);save();renderMoney();renderA()};
 $('#moneyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.money.push({id:crypto.randomUUID(),type:f.get('type'),name:f.get('name'),amount:Number(f.get('amount')),category:f.get('category'),date:f.get('date')});save();e.target.reset();renderMoney();renderA();toast()};
@@ -675,7 +676,7 @@ const cs=document.getElementById('clearSampleBtn');if(cs)cs.onclick=()=>{['routi
 window.editMoney=id=>{const m=state.money.find(x=>x.id===id);if(!m)return;const n=prompt('Description',m.name);if(n)m.name=n;const a=prompt('Amount $',m.amount);if(a&&+a>=0)m.amount=+a;save();renderMoney();renderA()};
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-render();renderMoney();checkAlerts();morningBriefing();setInterval(()=>{render();checkAlerts()},60000);
+try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}try{checkAlerts()}catch(e){}try{morningBriefing()}catch(e){}setInterval(()=>{render();checkAlerts()},60000);
 </script>
 </body>
 </html>
