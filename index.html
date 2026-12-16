@@ -303,18 +303,18 @@ nav{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
 nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 <style>
-.entry-row{display:flex;flex-direction:row!important;align-items:center!important;align-items:center;gap:10px;padding:9px 12px;flex-wrap:nowrap;justify-content:flex-start}
+.entry-row{display:flex;flex-direction:row!important;align-items:center!important;align-items:center;gap:10px;padding:9px 12px;flex-wrap:wrap;justify-content:flex-start}
 .e-day{color:var(--muted,#91AFC7);min-width:34px;font-size:13px}
 .e-name{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .e-cat{color:var(--muted,#91AFC7);font-size:12px}
 .e-in{color:#42D9A1}.e-out{color:#EAF6FF}
-.entry-row .e-actions{display:none;width:100%;gap:8px}
+.entry-row .e-actions{display:none;flex:0 0 100%;width:100%;gap:8px}
 .entry-row.open .e-actions{display:flex}
 .entry-row.open .e-actions button{flex:1}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 46 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 47 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -355,8 +355,8 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
   <div class="card"><h2>Entries</h2><p class="muted" id="moneyCount"></p><div id="moneyList"></div></div>
   <div class="card"><h2>J.A.R.V.I.S. Accountant Says</h2><div id="moneyAdvice"></div></div>
   <div class="card"><h2>Monthly budgets</h2><div id="budgetList"></div><form id="budgetForm"><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Other</option></select></label><label>Limit $<input required name="limit" type="number" min="1" placeholder="300"></label><button>Set budget</button></form></div>
-  <div class="card"><h2>Bills & expenses</h2><p class="muted">JARVIS warns you 3 days before a bill is due, again on the due day, and resets it monthly when you mark it paid.</p><div id="billList"></div>
-  <form id="billForm"><label>Bill name<input required name="name" placeholder="Phone bill"></label><label>Amount<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Due day of month<input required name="dueDay" type="number" min="1" max="31" placeholder="15"></label><label>Warn days before<input name="warnDays" type="number" min="0" value="3"></label><label>Category<input name="category" placeholder="Utilities"></label><button>Add bill</button></form></div>
+  <div class="card"><h2>Bills & expenses</h2><p class="muted">JARVIS warns you before a bill is due, again on the due day, and moves it to its next cycle when you mark it paid — monthly, every 3 or 6 months, yearly, or one-time. For big bills like car insurance, set warn days to 14.</p><div id="billList"></div>
+  <form id="billForm"><label>Bill name<input required name="name" placeholder="Phone bill"></label><label>Amount<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Next due date<input required name="nextDue" type="date"></label><label>Repeats<select name="repeatMonths"><option value="1">Monthly</option><option value="3">Every 3 months</option><option value="6">Every 6 months</option><option value="12">Yearly</option><option value="0">One-time</option></select></label><label>Warn days before<input name="warnDays" type="number" min="0" value="3"></label><label>Category<input name="category" placeholder="Utilities"></label><button>Add bill</button></form></div>
   <div class="card"><h2>Add income / expense</h2>
   <form id="moneyForm"><label>Type<select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>What?<input required name="name" placeholder="Groceries / Salary"></label><label>Amount $<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Salary</option><option>Other</option></select></label><label>Date<input required name="date" type="date"></label><button>Add entry</button></form>
   </div>
@@ -388,23 +388,30 @@ let state=JSON.parse(localStorage.getItem(KEY)||'{"routines":[],"bills":[],"task
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const dayMs=86400000;
-const startOfDay=d=>{d=new Date(d);d.setHours(0,0,0,0);return d};
+const startOfDay=d=>{if(typeof d==='string'&&/^\d{4}-\d{2}-\d{2}/.test(d)){const[a,b,c]=d.slice(0,10).split('-').map(Number);return new Date(a,b-1,c)}d=new Date(d);d.setHours(0,0,0,0);return d};
 const fmt=d=>startOfDay(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 const daysUntil=d=>Math.round((startOfDay(d)-startOfDay(new Date()))/dayMs);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function routineDue(r){const d=startOfDay(r.lastDone);d.setDate(d.getDate()+Number(r.interval));return d}
-function billDue(b){const now=new Date();let d=new Date(now.getFullYear(),now.getMonth(),Math.min(Number(b.dueDay),28));const paidKey=now.getFullYear()+'-'+now.getMonth();if(b.paidFor===paidKey||daysUntil(d)<0){d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(Number(b.dueDay),28))}return d}
+const parseLocalDate=v=>{const[a,b,c]=String(v).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const isoDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function addMonthsClamped(d,months){const day=d.getDate();const x=new Date(d.getFullYear(),d.getMonth()+months,1);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x}
+const repeatMonths=b=>b.repeatMonths===undefined?1:Number(b.repeatMonths);
+const repeatLabel=b=>({0:'One-time',1:'Monthly',3:'Every 3 months',6:'Every 6 months',12:'Yearly'}[repeatMonths(b)]||('Every '+repeatMonths(b)+' months'));
+function billDue(b){if(b.nextDue)return parseLocalDate(b.nextDue);const now=new Date();let d=new Date(now.getFullYear(),now.getMonth(),Math.min(Number(b.dueDay)||1,28));const paidKey=now.getFullYear()+'-'+now.getMonth();if(b.paidFor===paidKey||daysUntil(d)<0){d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(Number(b.dueDay)||1,28))}return d}
 function statusText(days){if(days<0)return `<span class="over">Overdue by ${-days} day${days===-1?'':'s'}</span>`;if(days===0)return '<span class="due">Due today</span>';if(days===1)return '<span class="due">Due tomorrow</span>';return `<span class="ok">Due in ${days} days</span>`}
-async function notify(title,body){
+async function notify(title,body,opts){
  if(!('Notification' in window)||Notification.permission!=='granted')return;
  try{
    const reg=await navigator.serviceWorker.ready;
-   await reg.showNotification(title,{body,icon:'icon.svg',badge:'icon.svg',vibrate:[120,60,120]});
+   await reg.showNotification(title,{body,icon:'icon.svg',badge:'icon.svg',vibrate:[120,60,120],...(opts||{})});
  }catch(e){
    try{new Notification(title,{body,icon:'icon.svg'})}catch(_){}
  }
 }
-function checkAlerts(){state.routines.forEach(r=>{const d=daysUntil(routineDue(r));if(d<=0)notify('JARVIS: '+r.name,d===0?'Due today.':'Overdue — time to do it today.')});state.bills.forEach(b=>{const d=daysUntil(billDue(b));if(d<=Number(b.warnDays??3))notify('JARVIS: bill coming up',`${b.name} is due ${d===0?'today':'in '+d+' day(s)'}. Get ready.`)});state.tasks.filter(t=>!t.done).forEach(t=>{if(daysUntil(t.date)<=0)notify('JARVIS: task due',t.title)})}
+function timeReached(hm){const[a,b]=String(hm||'09:00').split(':').map(Number);const n=new Date();return n.getHours()*60+n.getMinutes()>=(a||0)*60+(b||0)}
+function alertOnce(key){state.notified=state.notified||{};const today=isoDate(new Date());if(state.notified[key]===today)return false;const cutoff=isoDate(new Date(Date.now()-30*dayMs));Object.keys(state.notified).forEach(k=>{if(state.notified[k]<cutoff)delete state.notified[k]});state.notified[key]=today;save();return true}
+function checkAlerts(){if(!('Notification' in window)||Notification.permission!=='granted')return;state.routines.forEach(r=>{const due=routineDue(r);const d=daysUntil(due);if(d<=0&&timeReached(r.notifyTime)&&alertOnce('routine:'+r.id+':'+isoDate(due)))notify('JARVIS: '+r.name,d===0?'Due today.':'Overdue — time to do it today.')});state.bills.forEach(b=>{const due=billDue(b);const d=daysUntil(due);if(d<=Number(b.warnDays??3)&&alertOnce('bill:'+b.id+':'+isoDate(due)))notify('JARVIS: bill coming up',`${b.name} is due ${d===0?'today':d<0?(-d)+' day(s) ago':'in '+d+' day(s)'}. Get ready.`)});state.tasks.filter(t=>!t.done).forEach(t=>{if(daysUntil(t.date)<=0&&timeReached(t.time)&&alertOnce('task:'+t.id+':'+t.date))notify('JARVIS reminder','Hey Boss, it is time: '+t.title,{data:{taskId:t.id},actions:[{action:'done',title:'Done'},{action:'later',title:'Remind me later'}]})})}
 function render(){
  $('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  const titles=['Sir','Boss','Sir','Chief'];const name=state.setup.name||titles[Math.floor(Date.now()/3600000)%titles.length];const h=new Date().getHours();$('#greeting').textContent=`Good ${h<12?'morning':h<18?'afternoon':'evening'}${name?', '+name:''}. Here is your day.`;
@@ -420,14 +427,14 @@ function render(){
 
  $('#briefing').innerHTML=lines.length?lines.join(''):'<p class="muted">All clear. Add a routine, bill, or task and JARVIS will watch it for you.</p>';
  $('#routineList').innerHTML=state.routines.length?state.routines.map(r=>{const d=daysUntil(routineDue(r));const pct=Math.max(0,Math.min(100,Math.round((r.interval-d)/r.interval*100)));const cls=d<0?'over':d===0?'warn':'';return `<div class="item"><div class="ring ${cls}" style="--p:${d<0?100:pct}"><b>${d<0?'!':d+'d'}</b></div><div style="flex:1"><strong>${esc(r.name)}</strong><br><span class="muted">Every ${r.interval} days · last done ${fmt(r.lastDone)} · next ideal ${fmt(routineDue(r))} · notify ${r.notifyTime||'—'}</span><br>${statusText(d)}</div><div class="actions"><button onclick="doneRoutine('${r.id}')">Done today</button><button class="secondary" onclick="editItem('routines','${r.id}')">Edit</button><button class="danger" onclick="removeItem('routines','${r.id}')">Delete</button></div></div>`}).join(''):'<p class="empty">No routines yet, Sir.</p>';
- $('#billList').innerHTML=state.bills.length?'<div class="timeline">'+state.bills.slice().sort((a,b)=>billDue(a)-billDue(b)).map(b=>{const d=daysUntil(billDue(b));const cls=d<0?'overdue':d<=Number(b.warnDays??3)?'warn':'';return `<div class="item ${cls}"><div style="flex:1"><strong>${esc(b.name)}</strong> <span class="big" style="font-size:22px">$${Number(b.amount).toFixed(2)}</span><br><span class="muted">Due ${fmt(billDue(b))} · warn ${b.warnDays??3} days before</span><br>${statusText(d)}</div><div class="actions"><button onclick="paidBill('${b.id}')">Paid</button><button class="secondary" onclick="editItem('bills','${b.id}')">Edit</button><button class="danger" onclick="removeItem('bills','${b.id}')">Delete</button></div></div>`}).join('')+'</div>':'<p class="empty">No bills yet, Boss.</p>';
+ $('#billList').innerHTML=state.bills.length?'<div class="timeline">'+state.bills.slice().sort((a,b)=>billDue(a)-billDue(b)).map(b=>{const d=daysUntil(billDue(b));const cls=d<0?'overdue':d<=Number(b.warnDays??3)?'warn':'';return `<div class="item ${cls}"><div style="flex:1"><strong>${esc(b.name)}</strong> <span class="big" style="font-size:22px">$${Number(b.amount).toFixed(2)}</span><br><span class="muted">Due ${billDue(b).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})} · ${repeatLabel(b)} · warn ${b.warnDays??3} days before</span><br>${statusText(d)}</div><div class="actions"><button onclick="paidBill('${b.id}')">Paid</button><button class="secondary" onclick="editItem('bills','${b.id}')">Edit</button><button class="danger" onclick="removeItem('bills','${b.id}')">Delete</button></div></div>`}).join('')+'</div>':'<p class="empty">No bills yet, Boss.</p>';
  const taskRow=t=>`<div class="item"><div style="flex:1"><span class="dot ${t.done?'ok':daysUntil(t.date)<0?'over':daysUntil(t.date)===0?'warn':''}"></span><strong>${t.done?'<s>':''}${esc(t.title)}${t.done?'</s>':''}</strong><br><span class="muted">${fmt(t.date)} ${t.time||''}</span><br>${t.done?'<span class="ok">Completed</span>':statusText(daysUntil(t.date))}</div><div class="actions">${t.done?'':`<button onclick="doneTask('${t.id}')">Done</button>`}<button class="secondary" onclick="editItem('tasks','${t.id}')">Edit</button><button class="danger" onclick="removeItem('tasks','${t.id}')">Delete</button></div></div>`;
  const grp=(title,list)=>list.length?'<div class="group-title">'+title+'</div>'+list.map(taskRow).join(''):'';
  $('#taskList').innerHTML=state.tasks.length?(grp('Now',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0))+grp('Upcoming',state.tasks.filter(t=>!t.done&&daysUntil(t.date)>0))+grp('Completed',state.tasks.filter(t=>t.done))):'<p class="empty">No tasks yet, Sir.</p>';
  const f=$('#setupForm');Object.entries(state.setup).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});
 }
 window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);r.lastDone=new Date().toISOString().slice(0,10);save();render()};
-window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);const n=new Date();const pf=n.getFullYear()+'-'+n.getMonth();if(b.paidFor!==pf){state.money=state.money||[];state.money.push({id:crypto.randomUUID(),type:'expense',name:b.name,amount:Number(b.amount),category:'Bills',date:n.toISOString().slice(0,10)});b.paidFor=pf}b.lastPaid=n.toISOString().slice(0,10);save();try{renderMoney()}catch(e){}render()};
+window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);if(!b)return;const n=new Date();const due=billDue(b);const pf=isoDate(due);if(b.paidFor!==pf){state.money=state.money||[];state.money.push({id:crypto.randomUUID(),type:'expense',name:b.name,amount:Number(b.amount),category:'Bills',date:isoDate(n)});b.paidFor=pf}b.lastPaid=isoDate(n);const rm=repeatMonths(b);if(rm===0){state.bills=state.bills.filter(x=>x.id!==id)}else{b.nextDue=isoDate(addMonthsClamped(due,rm));b.dueDay=parseLocalDate(b.nextDue).getDate()}save();try{renderMoney()}catch(e){}render()};
 window.doneTask=id=>{state.tasks.find(x=>x.id===id).done=true;save();render()};
 window.removeItem=(kind,id)=>{if(!confirm('Delete this item, Sir?'))return;state[kind]=state[kind].filter(x=>x.id!==id);save();render()};
 
@@ -443,12 +450,12 @@ window.addEventListener('popstate',e=>{showTab((e.state&&e.state.tab)||'today',f
 $$('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
 $('#routineForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.routines.push({id:crypto.randomUUID(),name:f.get('name'),interval:Number(f.get('interval')),lastDone:f.get('lastDone'),notifyTime:f.get('notifyTime')});save();e.target.reset();render();toast()};
-$('#billForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.bills.push({id:crypto.randomUUID(),name:f.get('name'),amount:Number(f.get('amount')),dueDay:Number(f.get('dueDay')),warnDays:Number(f.get('warnDays')),category:f.get('category')});save();e.target.reset();render()};
+$('#billForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.bills.push({id:crypto.randomUUID(),name:f.get('name'),amount:Number(f.get('amount')),nextDue:f.get('nextDue'),dueDay:parseLocalDate(f.get('nextDue')).getDate(),repeatMonths:Number(f.get('repeatMonths')),warnDays:Number(f.get('warnDays')),category:f.get('category')});save();e.target.reset();render()};
 $('#taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.tasks.push({id:crypto.randomUUID(),title:f.get('title'),date:f.get('date'),time:f.get('time'),priority:f.get('priority'),done:false});save();e.target.reset();render()};
 $('#setupForm').onsubmit=e=>{e.preventDefault();state.setup=Object.fromEntries(new FormData(e.target));save();render();alert('Setup saved. JARVIS is now personal.')};
 document.getElementById('gearBtn').onclick=()=>showTab('setup');
 $('#enableNotif').onclick=async()=>{if('Notification' in window){await Notification.requestPermission();render();checkAlerts()}};
-$('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',sample:true,interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',sample:true,amount:50,dueDay:Math.min(28,today.getDate()+3),warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',sample:true,date:ago(0),time:'09:00',done:false});save();render()};
+$('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',sample:true,interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',sample:true,amount:50,nextDue:ago(-3),repeatMonths:1,warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',sample:true,date:ago(0),time:'09:00',done:false});save();render()};
 
 function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.innerHTML='';const span=document.createElement('span');span.textContent=text;d.appendChild(span);const ts=document.createElement('div');ts.className='muted';ts.style.cssText='font-size:10px;margin-top:6px;letter-spacing:.12em';ts.textContent=(who==='jarvis'?'J.A.R.V.I.S.':'YOU')+' · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});d.appendChild(ts);$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;if(who==='jarvis'&&typeof speak==='function')speak(text)}
 async function jarvisReply(q){
@@ -456,7 +463,7 @@ async function jarvisReply(q){
  let m=text.match(/add (.+?) every (\d+) days?/);
  if(m){state.routines.push({id:crypto.randomUUID(),name:m[1].trim().replace(/\b\w/g,c=>c.toUpperCase()),interval:Number(m[2]),lastDone:new Date().toISOString().slice(0,10),notifyTime:'09:00'});save();render();return `Done. I added ${m[1].trim()} every ${m[2]} days and will notify you on the ideal day.`}
  m=text.match(/add bill (.+?) \$?(\d+(?:\.\d+)?) due (?:on )?(\d{1,2})/);
- if(m){state.bills.push({id:crypto.randomUUID(),name:m[1].trim(),amount:Number(m[2]),dueDay:Number(m[3]),warnDays:3});save();render();return `Done. I added the ${m[1].trim()} bill and will warn you 3 days before it is due.`}
+ if(m){const now=new Date();let due=new Date(now.getFullYear(),now.getMonth(),Math.min(Number(m[3]),28));if(daysUntil(due)<0)due=new Date(now.getFullYear(),now.getMonth()+1,Math.min(Number(m[3]),28));state.bills.push({id:crypto.randomUUID(),name:m[1].trim(),amount:Number(m[2]),nextDue:isoDate(due),dueDay:due.getDate(),repeatMonths:1,warnDays:3});save();render();return `Done. I added the ${m[1].trim()} bill (monthly) and will warn you 3 days before it is due.`}
  if(text.includes('weather')||text.includes('temperature')||text.includes('rain')){
    const w=document.getElementById('weather');
    if(w&&w.textContent&&!w.textContent.includes('Loading'))return 'Weather, '+['Sir','Boss'][Math.floor(Math.random()*2)]+': '+w.textContent+'.';
@@ -548,7 +555,7 @@ window.setCore=(st,label)=>{window.coreState=st;const el=document.getElementById
 
 // Morning briefing: fires on first app open of the day (after 5 AM), once per day.
 function morningBriefing(){
- const now=new Date();const today=now.toISOString().slice(0,10);
+ const now=new Date();const today=isoDate(now);
  if(now.getHours()<5||state.lastBriefing===today)return;
  state.lastBriefing=today;save();
  const titles=['Sir','Boss','Chief'];const title=titles[now.getDate()%titles.length];
@@ -632,14 +639,14 @@ function renderMoney(){
  $('#moneySave').textContent=inc?('You kept '+rate+'% of income'):'Add your income to see savings rate';
  const cats={};month.filter(m=>m.type==='expense').forEach(m=>cats[m.category]=(cats[m.category]||0)+ +m.amount);
  const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
- const billsTotal=state.bills.reduce((a,b)=>a+ +b.amount,0);
+ const billsTotal=state.bills.reduce((a,b)=>{const rm=repeatMonths(b);return a+(rm?+b.amount/rm:0)},0);
  const adv=[];
  if(!month.length)adv.push('Add your salary and daily expenses, Sir. I will watch the pattern and advise you.');
  if(inc&&out>inc)adv.push('Warning, Boss: expenses are higher than income this month by '+fmt(out-inc)+'. Cut the biggest category first.');
  if(inc&&rate>=20)adv.push('Excellent, Sir: saving '+rate+'% is strong. Consider moving '+fmt(bal*0.5)+' to savings/investment before month end.');
  if(inc&&rate>=0&&rate<20)adv.push('You are saving '+rate+'%. Aim for 20%: that means keeping '+fmt(inc*0.2)+' this month.');
  if(top)adv.push('Biggest expense: '+top[0]+' at '+fmt(top[1])+(out?' ('+Math.round(top[1]/out*100)+'% of spending)':'')+'. Small cuts here help most.');
- if(billsTotal)adv.push('Your tracked monthly bills total '+fmt(billsTotal)+'. Keep that amount ready before due dates; I warn you 3 days early.');
+ if(billsTotal)adv.push('Your bills average '+fmt(billsTotal)+' a month across their cycles (a 6-month bill counts as one sixth each month). Keep that amount ready; I warn you before each due date.');
  const nowD=new Date();const day=nowD.getDate(),daysInMonth=new Date(nowD.getFullYear(),nowD.getMonth()+1,0).getDate();
  if(out&&day>3)adv.push('At this pace, month-end expenses project to about '+fmt(out/day*daysInMonth)+'.');
  $('#moneyAdvice').innerHTML=adv.map(a=>'<div class="item"><span>'+a+'</span></div>').join('')||'<p class="muted">No advice yet.</p>';
@@ -723,7 +730,7 @@ window.shiftMonth=d=>{window._showAllMoney=false;const cur=window._moneyMonth||n
 window.quickPrompt=q=>{$('#chatInput').value=q;$('#chatForm').requestSubmit()};
 window.editItem=(kind,id)=>{const x=state[kind].find(i=>i.id===id);if(!x)return;
  if(kind==='routines'){const n=prompt('Routine name',x.name);if(n)x.name=n;const iv=prompt('Every how many days?',x.interval);if(iv&&+iv>0)x.interval=+iv}
- if(kind==='bills'){const n=prompt('Bill name',x.name);if(n)x.name=n;const a=prompt('Amount $',x.amount);if(a&&+a>=0)x.amount=+a;const dd=prompt('Due day of month',x.dueDay);if(dd&&+dd>=1&&+dd<=31)x.dueDay=+dd}
+ if(kind==='bills'){const n=prompt('Bill name',x.name);if(n)x.name=n;const a=prompt('Amount $',x.amount);if(a&&+a>=0)x.amount=+a;const nd=prompt('Next due date (YYYY-MM-DD)',x.nextDue||isoDate(billDue(x)));if(nd&&/^\d{4}-\d{2}-\d{2}$/.test(nd)){x.nextDue=nd;x.dueDay=parseLocalDate(nd).getDate()}const rm=prompt('Repeats every how many months? 1=monthly, 3, 6, 12=yearly, 0=one-time',repeatMonths(x));if(rm!==null&&[0,1,3,6,12].includes(+rm))x.repeatMonths=+rm;const wd=prompt('Warn days before',x.warnDays??3);if(wd&&+wd>=0)x.warnDays=+wd}
  if(kind==='tasks'){const n=prompt('Task',x.title);if(n)x.title=n;const dt=prompt('Date (YYYY-MM-DD)',x.date);if(dt)x.date=dt}
  save();render()};
 
@@ -738,6 +745,19 @@ try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}try{c
 </script>
 <script>
 setInterval(()=>{try{const set=(id,n)=>{const e=document.getElementById(id);if(e){e.textContent=n;e.style.display=n?'flex':'none'}};set('badge-routines',state.routines.filter(r=>daysUntil(routineDue(r))<=0).length);set('badge-money',state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3)).length);set('badge-tasks',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0).length)}catch(e){}},1000);
+</script>
+<div id="snoozeBox" style="display:none;position:fixed;inset:0;background:#000a;z-index:200;align-items:center;justify-content:center"><div class="card" style="max-width:320px;width:90%"><h2>Remind me later</h2><p class="muted" id="snoozeTitle"></p><div style="display:grid;gap:8px"><button onclick="snoozeTask(2,'h')">In 2 hours</button><button onclick="snoozeTask(1,'d')">Tomorrow</button><button onclick="snoozeTask(7,'d')">In 1 week</button><button onclick="snoozeTask(1,'m')">In 1 month</button><label>Pick date<input type="date" id="snoozeDate"></label><button class="secondary" onclick="snoozeTask(0,'pick')">Use this date</button><button class="secondary" onclick="document.getElementById('snoozeBox').style.display='none'">Cancel</button></div></div></div>
+<script>
+let snoozeId=null;
+window.openSnooze=id=>{snoozeId=id;const t=(state.tasks||[]).find(x=>x.id===id);document.getElementById('snoozeTitle').textContent=t?t.title:'';document.getElementById('snoozeBox').style.display='flex'};
+window.snoozeTask=(n,u)=>{const t=(state.tasks||[]).find(x=>x.id===snoozeId);if(!t)return;const d=new Date();
+ if(u==='h'){d.setHours(d.getHours()+n)}else if(u==='d'){d.setDate(d.getDate()+n)}else if(u==='m'){d.setMonth(d.getMonth()+n)}else{const v=document.getElementById('snoozeDate').value;if(!v)return;const[a,b,c]=v.split('-').map(Number);d.setFullYear(a,b-1,c)}
+ t.date=isoDate(d);t.time=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ if(state.notified)Object.keys(state.notified).forEach(k=>{if(k.startsWith('task:'+t.id))delete state.notified[k]});
+ save();render();document.getElementById('snoozeBox').style.display='none';toast('Reminder set for '+t.date+' '+t.time)};
+(function(){const m=location.hash.match(/#task-(done|snooze)=(.+)/);if(!m)return;const id=decodeURIComponent(m[2]);
+ if(m[1]==='done'){const t=(state.tasks||[]).find(x=>x.id===id);if(t){t.done=true;save();render()}}
+ else setTimeout(()=>openSnooze(id),400);history.replaceState(null,'',location.pathname)})();
 </script>
 </body>
 </html>

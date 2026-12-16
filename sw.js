@@ -1,4 +1,4 @@
-const CACHE = 'jarvis-v46';
+const CACHE = 'jarvis-v47';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
@@ -42,5 +42,9 @@ self.addEventListener('push', event => {
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  event.waitUntil(clients.openWindow('./'));
+  const id = event.notification.data && event.notification.data.taskId;
+  let url = './';
+  if (id && event.action === 'done') url = './#task-done=' + encodeURIComponent(id);
+  if (id && event.action === 'later') url = './#task-snooze=' + encodeURIComponent(id);
+  event.waitUntil(clients.openWindow(url));
 });
