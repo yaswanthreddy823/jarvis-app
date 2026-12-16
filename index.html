@@ -303,7 +303,7 @@ nav{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
 nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 <style>
-.entry-row{display:flex;align-items:center;gap:10px;padding:9px 12px;flex-wrap:wrap}
+.entry-row{display:flex;align-items:center;gap:10px;padding:9px 12px;flex-wrap:nowrap;justify-content:flex-start}
 .e-day{color:var(--muted,#91AFC7);min-width:34px;font-size:13px}
 .e-name{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .e-cat{color:var(--muted,#91AFC7);font-size:12px}
@@ -314,7 +314,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 44 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 45 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -643,10 +643,10 @@ function renderMoney(){
  const nowD=new Date();const day=nowD.getDate(),daysInMonth=new Date(nowD.getFullYear(),nowD.getMonth()+1,0).getDate();
  if(out&&day>3)adv.push('At this pace, month-end expenses project to about '+fmt(out/day*daysInMonth)+'.');
  $('#moneyAdvice').innerHTML=adv.map(a=>'<div class="item"><span>'+a+'</span></div>').join('')||'<p class="muted">No advice yet.</p>';
-let showAllMoney=false;window.toggleMoney=()=>{showAllMoney=!showAllMoney;renderMoney()};
+window.toggleMoney=()=>{window._showAllMoney=!window._showAllMoney;renderMoney()};
  const mc=document.getElementById('moneyCount');if(mc)mc.textContent=state.money.length+' entries saved on this phone';
- const _ms=state.money.slice().sort((a,b)=>b.date.localeCompare(a.date));const _mv=showAllMoney?_ms:_ms.slice(0,10);
- $('#moneyList').innerHTML=(_mv.map(m=>{const d=+m.date.slice(8,10);const suf=d%10==1&&d!=11?'st':d%10==2&&d!=12?'nd':d%10==3&&d!=13?'rd':'th';return '<div class="item entry-row" onclick="this.classList.toggle(\'open\')"><span class="e-day">'+d+suf+'</span><span class="e-name">'+esc(m.name)+'</span><span class="e-cat">'+esc(m.category)+'</span><strong class="'+(m.type==='income'?'e-in':'e-out')+'">'+(m.type==='income'?'+':'−')+fmt(+m.amount)+'</strong><span class="e-actions"><button class="secondary" onclick="event.stopPropagation();editMoney(\''+m.id+'\')">Edit</button><button class="danger" onclick="event.stopPropagation();delMoney(\''+m.id+'\')">Delete</button></span></div>'}).join('')||'<p class="muted">No entries yet.</p>')+(_ms.length>10?'<button class="secondary" style="width:100%;margin-top:8px" onclick="toggleMoney()">'+(showAllMoney?'Show less':'Show all '+_ms.length+' entries')+'</button>':'');
+ const _ms=month.slice().sort((a,b)=>b.date.localeCompare(a.date));const _mv=window._showAllMoney?_ms:_ms.slice(0,10);
+ $('#moneyList').innerHTML=(_mv.map(m=>{const d=+m.date.slice(8,10);const suf=d%10==1&&d!=11?'st':d%10==2&&d!=12?'nd':d%10==3&&d!=13?'rd':'th';return '<div class="item entry-row" onclick="this.classList.toggle(\'open\')"><span class="e-day">'+d+suf+'</span><span class="e-name">'+esc(m.name)+'</span><strong class="'+(m.type==='income'?'e-in':'e-out')+'">'+(m.type==='income'?'+':'−')+fmt(+m.amount)+'</strong><span class="e-actions"><button class="secondary" onclick="event.stopPropagation();editMoney(\''+m.id+'\')">Edit</button><button class="danger" onclick="event.stopPropagation();delMoney(\''+m.id+'\')">Delete</button></span></div>'}).join('')||'<p class="muted">No entries yet.</p>')+(_ms.length>10?'<button class="secondary" style="width:100%;margin-top:8px" onclick="toggleMoney()">'+(window._showAllMoney?'Show less':'Show all '+_ms.length+' entries')+'</button>':'');
 }
 window.delMoney=id=>{if(!confirm('Delete this entry, Boss?'))return;state.money=state.money.filter(x=>x.id!==id);save();renderMoney();renderA()};
 $('#moneyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.money.push({id:crypto.randomUUID(),type:f.get('type'),name:f.get('name'),amount:Number(f.get('amount')),category:f.get('category'),date:f.get('date')});save();e.target.reset();renderMoney();renderA();toast()};
@@ -719,7 +719,7 @@ window.addEventListener('offline',()=>setCore('warning','OFFLINE'));window.addEv
 })();
 
 
-window.shiftMonth=d=>{const cur=window._moneyMonth||new Date().toISOString().slice(0,7);const dt=new Date(cur+'-02');dt.setMonth(dt.getMonth()+d);window._moneyMonth=dt.toISOString().slice(0,7);renderMoney();renderA()};
+window.shiftMonth=d=>{window._showAllMoney=false;const cur=window._moneyMonth||new Date().toISOString().slice(0,7);const dt=new Date(cur+'-02');dt.setMonth(dt.getMonth()+d);window._moneyMonth=dt.toISOString().slice(0,7);renderMoney();renderA()};
 window.quickPrompt=q=>{$('#chatInput').value=q;$('#chatForm').requestSubmit()};
 window.editItem=(kind,id)=>{const x=state[kind].find(i=>i.id===id);if(!x)return;
  if(kind==='routines'){const n=prompt('Routine name',x.name);if(n)x.name=n;const iv=prompt('Every how many days?',x.interval);if(iv&&+iv>0)x.interval=+iv}
