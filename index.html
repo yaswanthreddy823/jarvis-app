@@ -323,7 +323,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 52 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 53 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -662,7 +662,7 @@ function renderMoney(){
  $('#moneyAdvice').innerHTML=adv.map(a=>'<div class="item"><span>'+a+'</span></div>').join('')||'<p class="muted">No advice yet.</p>';
 window.toggleMoney=()=>{window._showAllMoney=!window._showAllMoney;renderMoney()};
  const mc=document.getElementById('moneyCount');if(mc)mc.textContent=state.money.length+' entries saved on this phone';
- const _ms=month.slice().sort((a,b)=>b.date.localeCompare(a.date));const _mv=window._showAllMoney?_ms:_ms.slice(0,10);
+ const _ms=month.map((e,i)=>[e,i]).sort((x,y)=>y[0].date.localeCompare(x[0].date)||y[1]-x[1]).map(p=>p[0]);const _mv=window._showAllMoney?_ms:_ms.slice(0,10);
  $('#moneyList').innerHTML=(_mv.map(m=>{const d=+m.date.slice(8,10);const suf=d%10==1&&d!=11?'st':d%10==2&&d!=12?'nd':d%10==3&&d!=13?'rd':'th';return '<div class="item entry-row" onclick="this.classList.toggle(\'open\')"><span class="e-day">'+d+suf+'</span><span class="e-name">'+esc(m.name)+'</span><strong class="'+(m.type==='income'?'e-in':'e-out')+'">'+(m.type==='income'?'+':'−')+fmt(+m.amount)+'</strong><span class="e-actions"><button class="secondary" onclick="event.stopPropagation();editMoney(\''+m.id+'\')">Edit</button><button class="danger" onclick="event.stopPropagation();delMoney(\''+m.id+'\')">Delete</button></span></div>'}).join('')||'<p class="muted">No entries yet.</p>')+(_ms.length>10?'<button class="secondary" style="width:100%;margin-top:8px" onclick="toggleMoney()">'+(window._showAllMoney?'Show less':'Show all '+_ms.length+' entries')+'</button>':'');
 }
 window.delMoney=id=>{if(!confirm('Delete this entry, Boss?'))return;state.money=state.money.filter(x=>x.id!==id);save();renderMoney();renderA()};
@@ -671,7 +671,10 @@ $('#moneyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);s
 
 // Group A pack v20: weather, dates, shopping, notes, study, budgets, voice, theme, backup
 state.dates=state.dates||[];state.shopping=state.shopping||[];state.notes=state.notes||[];state.study=state.study||[];state.budgets=state.budgets||{};
-function speak(text){if(state.setup.voice&&'speechSynthesis' in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/https?:\S+/g,''));u.rate=1;u.onstart=()=>setCore('speaking','SPEAKING');u.onend=()=>setCore('idle','SYSTEMS ONLINE');speechSynthesis.speak(u)}}
+function jarvisVoice(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/en[-_]GB/i.test(v.lang)&&/male|daniel|george|arthur|brian/i.test(v.name))||vs.find(v=>/google uk english male/i.test(v.name))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/google us english/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){return null}}
+function speakFluent(text){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const clean=text.replace(/https?:\S+/g,'').replace(/,/g,'');const u=new SpeechSynthesisUtterance(clean);const v=jarvisVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=1.05;u.pitch=0.9;speechSynthesis.speak(u)}catch(e){}}
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>jarvisVoice();
+function speak(text){if(state.setup.voice)speakFluent(text)}
 async function loadWeather(){
  const el=$('#weather');if(!el)return;
  const show=async(lat,lon)=>{try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&timezone=auto`);const d=await r.json();
@@ -786,7 +789,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,cancel));
  btn.addEventListener('click',e=>{if(longPressed){e.stopImmediatePropagation();e.preventDefault();longPressed=false}},true);
  btn.addEventListener('contextmenu',e=>e.preventDefault());
- function say(t){try{if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}catch(e){}}
+ function say(t){speakFluent(t)}
  function parseAmount(s){const m=s.replace(/,/g,'').match(/\$?\s*(\d+(?:\.\d{1,2})?)\s*(?:dollars?|bucks?)?/i);return m?Number(m[1]):null}
  window.voiceEntry=function(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
