@@ -323,7 +323,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 50 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 51 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -801,17 +801,21 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    const amount=parseAmount(low);
    const done=msg=>{save();try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}if(navigator.vibrate)navigator.vibrate([60,40,60]);say(msg)};
    // Reminder / task: "remind me to unsubscribe Netflix on December 25" / "add task ... tomorrow at 7 pm"
-   if(/\b(remind me|add (a )?task|schedule)\b/.test(low)){
-     let title=text.replace(/.*?\b(remind me to|remind me|add (a )?task( to)?|schedule)\b/i,'').trim();
+   if(/\b(remind|reminder|notify me|alert me|ping me|wake me|tell me to|remember to|don'?t let me forget|add (a )?task|create (a )?task|set (a |an )?(reminder|alarm|task)|schedule)\b/.test(low)){
+     let title=text.replace(/^.*?\b(?:set (?:a |an )?(?:reminder|alarm|task)|create (?:a )?reminder|add (?:a )?task|remind me|notify me|alert me|ping me|wake me|tell me|remember|schedule)\b\s*(?:to\s+)?/i,'').trim();
      let date=new Date();let time='09:00';
-     const months={january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
-     const md=low.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2})(?:st|nd|rd|th)?\b/);
+     const months={january:0,jan:0,february:1,feb:1,march:2,mar:2,april:3,apr:3,may:4,june:5,jun:5,july:6,jul:6,august:7,aug:7,september:8,sep:8,sept:8,october:9,oct:9,november:10,nov:10,december:11,dec:11};
+     const md=low.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/)||(()=>{const r=low.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sep|sept|oct|nov|dec)\b/);return r?[r[0],r[2],r[1]]:null})()||(()=>{const r=low.match(/\b(\d{1,2})\/(\d{1,2})\b/);return r?[r[0],['january','february','march','april','may','june','july','august','september','october','november','december'][Number(r[1])-1],r[2]]:null})();
      if(md){date=new Date(date.getFullYear(),months[md[1]],Number(md[2]));if(daysUntil(date)<0)date=new Date(date.getFullYear()+1,months[md[1]],Number(md[2]))}
+     else if(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/.test(low)){const wd=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'].indexOf(low.match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/)[1]);let add=(wd-date.getDay()+7)%7;if(add===0)add=7;date.setDate(date.getDate()+add)}
      else if(/\btomorrow\b/.test(low)){date.setDate(date.getDate()+1)}
      else{const inD=low.match(/\bin (\d+) days?\b/);if(inD)date.setDate(date.getDate()+Number(inD[1]))}
+     const inH=low.match(/\bin (\d+) hours?\b/);const inM=low.match(/\bin (\d+) minutes?\b/);
+     if(inH||inM){const d=new Date(Date.now()+((inH?Number(inH[1])*60:0)+(inM?Number(inM[1]):0))*60000);date=d;time=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
      const tm=low.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
      if(tm){let hr=Number(tm[1])%12;if(tm[3]==='pm')hr+=12;time=String(hr).padStart(2,'0')+':'+(tm[2]||'00')}
-     title=title.replace(/\b(on|at|tomorrow|today)\b.*$/i,'').trim()||'Reminder';
+     if(/^(on|at|tomorrow|today|next)\b/i.test(title)&&/\bto\s+/i.test(title))title=title.replace(/^.*?\bto\s+/i,'');
+     title=title.replace(/\b(on|at|tomorrow|today|next|in \d+ (days?|hours?|minutes?))\b.*$/i,'').replace(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+\d{1,2}(st|nd|rd|th)?\b/i,'').trim()||'Reminder';
      title=title.charAt(0).toUpperCase()+title.slice(1);
      state.tasks.push({id:crypto.randomUUID(),title:title,date:isoDate(date),time:time,done:false});
      try{checkAlerts()}catch(e){}
@@ -840,7 +844,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
      return;
    }
    // Money entry (expense / income) - fuel, groceries, food, anything with an amount
-   const income=/\b(got paid|salary|income|received|earned|refund)\b/.test(low)&&!/\bfuel|gas|petrol\b/.test(low);
+   const income=(/\b(got paid|salary|income|received|earned|earn|refund|made|bonus|paycheck|payment came|money came|cash)\b/.test(low)||/\bgot\s+\$?\d/.test(low))&&!/\bfuel|gas|petrol|grocer|food\b/.test(low);
    let what='Expense',cat='Other';
    if(/\bfuel|gas|petrol|diesel\b/.test(low)){what='Fuel';cat='Transport'}
    else if(/\bgrocer|walmart|target|costco\b/.test(low)){what='Groceries';cat='Groceries'}
@@ -851,7 +855,11 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    else if(/\bmedicine|pharmacy|doctor\b/.test(low)){what='Health';cat='Health'}
    else if(income){what='Income';cat='Income'}
    else{const m=text.match(/\b(?:for|on|bought|paid)\s+([a-zA-Z ]{2,30}?)(?:\s+\$?\d|\s+cost|\s+for\s+\$?\d|$)/i);if(m){what=m[1].trim();what=what.charAt(0).toUpperCase()+what.slice(1)}}
-   if(amount===null||!(amount>0)){say('How much was it, Sir? I did not catch an amount. Nothing was added.');return}
+   if(amount===null||!(amount>0)){
+     if(/\b(spent|paid|cost|bought|fuel|grocer|food|rent|bill)\b/.test(low)){say('How much was it, Sir? I did not catch an amount. Nothing was added.');return}
+     let t=text.trim();t=t.charAt(0).toUpperCase()+t.slice(1);
+     state.tasks.push({id:crypto.randomUUID(),title:t,date:isoDate(new Date()),time:'09:00',done:false});
+     done('Added as a task for today, Boss: '+t+'.');return}
    state.money.push({id:crypto.randomUUID(),type:income?'income':'expense',name:what,amount:amount,category:cat,date:isoDate(new Date())});
    done('Added, Boss: '+what+', '+amount+' dollars, today.');
   };
