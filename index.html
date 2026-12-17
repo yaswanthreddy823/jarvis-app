@@ -262,7 +262,7 @@ nav{border-radius:28px 28px 0 0;border-top:1px solid #2A4A66;background:#050F1CF
 .slim-row .e-actions{display:none;flex-basis:100%;gap:8px}
 .slim-row.open .e-actions{display:flex}
 .slim-row .e-actions button{flex:1}
-</style>
+nav.kb-hidden{transform:translateY(120%);transition:transform .2s}nav{transition:transform .2s}</style>
 <style>
 section:not(#tab-today) .card{padding:14px 16px!important;margin:10px 0!important}
 section:not(#tab-today) .card h2{font-size:15px!important;margin:0 0 8px!important}
@@ -323,7 +323,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 54 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 56 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -400,7 +400,7 @@ const fmt=d=>startOfDay(d).toLocaleDateString(undefined,{weekday:'short',month:'
 const daysUntil=d=>Math.round((startOfDay(d)-startOfDay(new Date()))/dayMs);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function routineDue(r){if(r.days&&r.days.length){const d=startOfDay(r.lastDone||isoDate(new Date()));for(let i=1;i<=14;i++){const x=new Date(d);x.setDate(x.getDate()+i);if(r.days.includes(x.getDay()))return x}return d}const d=startOfDay(r.lastDone);d.setDate(d.getDate()+Number(r.interval));return d}
-function routineLabel(r){if(r.schedule){const p=r.schedule[routineDue(r).getDay()];if(p)return r.name+' — '+p}return r.name}
+function routineLabel(r){if(r.alternate&&r.alternate.length){const idx=r.lastProduct? (r.alternate.indexOf(r.lastProduct)+1)%r.alternate.length : 0;return r.name+' — '+r.alternate[idx]}if(r.schedule){const p=r.schedule[routineDue(r).getDay()];if(p)return r.name+' — '+p}return r.name}
 const parseLocalDate=v=>{const[a,b,c]=String(v).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
 const isoDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function addMonthsClamped(d,months){const day=d.getDate();const x=new Date(d.getFullYear(),d.getMonth()+months,1);x.setDate(Math.min(day,new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x}
@@ -444,7 +444,7 @@ function render(){
  $('#taskList').innerHTML=state.tasks.length?(grp('Now',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0))+grp('Upcoming',state.tasks.filter(t=>!t.done&&daysUntil(t.date)>0))+grp('Completed',state.tasks.filter(t=>t.done))):'<p class="empty">No tasks yet, Sir.</p>';
  const f=$('#setupForm');Object.entries(state.setup).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});
 }
-window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);r.lastDone=isoDate(new Date());save();render()};
+window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);if(!r)return;if(r.alternate&&r.alternate.length){const idx=r.lastProduct?(r.alternate.indexOf(r.lastProduct)+1)%r.alternate.length:0;r.lastProduct=r.alternate[idx]}r.lastDone=isoDate(new Date());save();render()};
 window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);if(!b)return;const n=new Date();const due=billDue(b);const pf=isoDate(due);if(b.paidFor!==pf){state.money=state.money||[];state.money.push({id:crypto.randomUUID(),type:'expense',name:b.name,amount:Number(b.amount),category:'Bills',date:isoDate(n)});b.paidFor=pf}b.lastPaid=isoDate(n);const rm=repeatMonths(b);if(rm===0){state.bills=state.bills.filter(x=>x.id!==id)}else{b.nextDue=isoDate(addMonthsClamped(due,rm));b.dueDay=parseLocalDate(b.nextDue).getDate()}save();try{renderMoney()}catch(e){}render()};
 window.doneTask=id=>{state.tasks.find(x=>x.id===id).done=true;save();render()};
 window.removeItem=(kind,id)=>{if(!confirm('Delete this item, Sir?'))return;state[kind]=state[kind].filter(x=>x.id!==id);save();render()};
@@ -791,7 +791,11 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  btn.addEventListener('click',e=>{if(longPressed){e.stopImmediatePropagation();e.preventDefault();longPressed=false}},true);
  btn.addEventListener('contextmenu',e=>e.preventDefault());
  function say(t){speakFluent(t)}
- function parseAmount(s){const m=s.replace(/,/g,'').match(/\$?\s*(\d+(?:\.\d{1,2})?)\s*(?:dollars?|bucks?)?/i);return m?Number(m[1]):null}
+ function parseAmount(s){const m=s.replace(/,/g,'').match(/\$?\s*(\d+(?:\.\d{1,2})?)\s*(?:dollars?|bucks?)?/i);if(m)return Number(m[1]);
+ const words={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+ const toks=s.toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/);let total=0,cur=0,found=false;
+ for(const t of toks){if(t in words){cur+=words[t];found=true}else if(t==='hundred'&&cur){cur*=100}else if(t==='thousand'&&cur){total+=cur*1000;cur=0}else if(found&&(t==='dollars'||t==='dollar'||t==='bucks')){break}}
+ return found?total+cur:null}
  window.voiceEntry=function(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){alert('Voice input is not supported in this browser yet, Sir.');return}
@@ -828,9 +832,12 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    }
    // Routine: "add routine head bath every 3 days"
    if(/\bshampoo\b/.test(low)&&/\broutine|schedule\b/.test(low)){
-     if(state.routines.some(r=>r.name==='Head bath'&&r.days)){say('Your shampoo routine is already added Sir.');return}
-     state.routines.push({id:crypto.randomUUID(),name:'Head bath',days:[1,3,5,0],schedule:{1:'Nizoral 1%',3:'Gentle California Naturals shampoo',5:'Nizoral 1%',0:'Gentle shampoo'},interval:2,lastDone:isoDate(new Date()),notifyTime:'09:00'});
-     done('Shampoo routine added Sir. Monday and Friday Nizoral. Wednesday and Sunday gentle shampoo.');
+     const existing=state.routines.find(r=>r.name==='Head bath');
+     const data={name:'Head bath',alternate:['Nizoral 1%','Gentle shampoo'],interval:3,lastDone:isoDate(new Date()),lastProduct:'Gentle shampoo',notifyTime:'09:00'};
+     if(existing){Object.assign(existing,data);delete existing.days;delete existing.schedule}
+     else state.routines.push(Object.assign({id:crypto.randomUUID()},data));
+     const next=new Date();next.setDate(next.getDate()+3);
+     done('Shampoo routine updated Sir. Two days gap every time and shampoos alternate. Next head bath '+next.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+' with Nizoral.');
      return;
    }
    if(/\broutine\b/.test(low)){
@@ -866,7 +873,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    else if(income){what='Income';cat='Income'}
    else{const m=text.match(/\b(?:for|on|bought|paid)\s+([a-zA-Z ]{2,30}?)(?:\s+\$?\d|\s+cost|\s+for\s+\$?\d|$)/i);if(m){what=m[1].trim();what=what.charAt(0).toUpperCase()+what.slice(1)}}
    if(amount===null||!(amount>0)){
-     if(/\b(spent|paid|cost|bought|fuel|grocer|food|rent|bill)\b/.test(low)){say('How much was it, Sir? I did not catch an amount. Nothing was added.');return}
+     if(/\b(spent|paid|cost|bought|fuel|grocer|food|rent|bill|earnings|earned|income|salary|dollars?)\b/.test(low)){say('How much was it, Sir? I did not catch an amount. Nothing was added.');return}
      let t=text.trim();t=t.charAt(0).toUpperCase()+t.slice(1);
      state.tasks.push({id:crypto.randomUUID(),title:t,date:isoDate(new Date()),time:'09:00',done:false});
      done('Added as a task for today, Boss: '+t+'.');return}
@@ -875,6 +882,16 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
   };
   try{rec.start()}catch(e){}
  };
+})();
+</script>
+
+<script>
+// Keep dock pinned: hide it while keyboard is open instead of riding up
+(function(){
+ const nav=document.querySelector('nav');if(!nav)return;
+ document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))nav.classList.add('kb-hidden')});
+ document.addEventListener('focusout',()=>{setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))nav.classList.remove('kb-hidden')},80)});
+ if(window.visualViewport){const base=window.visualViewport.height;window.visualViewport.addEventListener('resize',()=>{nav.classList.toggle('kb-hidden',window.visualViewport.height<base*0.75)})}
 })();
 </script>
 </body>
