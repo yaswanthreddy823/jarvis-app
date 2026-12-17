@@ -323,7 +323,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 49 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 50 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -391,7 +391,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </nav>
 <script>
 const KEY='jarvisAppV1';
-let state=JSON.parse(localStorage.getItem(KEY)||'{"routines":[],"bills":[],"tasks":[],"setup":{},"money":[]}');
+let state;try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}};['routines','bills','tasks','money','dates','shopping','notes','study'].forEach(k=>{if(!Array.isArray(state[k]))state[k]=[]});if(!state.setup||typeof state.setup!=='object')state.setup={};if(!state.budgets||typeof state.budgets!=='object')state.budgets={};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const dayMs=86400000;
@@ -408,17 +408,20 @@ const repeatLabel=b=>({0:'One-time',1:'Monthly',3:'Every 3 months',6:'Every 6 mo
 function billDue(b){if(b.nextDue)return parseLocalDate(b.nextDue);const now=new Date();let d=new Date(now.getFullYear(),now.getMonth(),Math.min(Number(b.dueDay)||1,28));const paidKey=now.getFullYear()+'-'+now.getMonth();if(b.paidFor===paidKey||daysUntil(d)<0){d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(Number(b.dueDay)||1,28))}return d}
 function statusText(days){if(days<0)return `<span class="over">Overdue by ${-days} day${days===-1?'':'s'}</span>`;if(days===0)return '<span class="due">Due today</span>';if(days===1)return '<span class="due">Due tomorrow</span>';return `<span class="ok">Due in ${days} days</span>`}
 async function notify(title,body,opts){
- if(!('Notification' in window)||Notification.permission!=='granted')return;
+ if(!('Notification' in window)||Notification.permission!=='granted')return false;
  try{
    const reg=await navigator.serviceWorker.ready;
    await reg.showNotification(title,{body,icon:'icon.svg',badge:'icon.svg',vibrate:[120,60,120],...(opts||{})});
+   return true;
  }catch(e){
-   try{new Notification(title,{body,icon:'icon.svg'})}catch(_){}
+   try{new Notification(title,{body,icon:'icon.svg'});return true}catch(_){return false}
  }
 }
+async function notifyOnce(key,title,body,opts){if(!alertOnce(key))return;if(await notify(title,body,opts))markNotified(key)}
 function timeReached(hm){const[a,b]=String(hm||'09:00').split(':').map(Number);const n=new Date();return n.getHours()*60+n.getMinutes()>=(a||0)*60+(b||0)}
-function alertOnce(key){state.notified=state.notified||{};const today=isoDate(new Date());if(state.notified[key]===today)return false;const cutoff=isoDate(new Date(Date.now()-30*dayMs));Object.keys(state.notified).forEach(k=>{if(state.notified[k]<cutoff)delete state.notified[k]});state.notified[key]=today;save();return true}
-function checkAlerts(){if(!('Notification' in window)||Notification.permission!=='granted')return;state.routines.forEach(r=>{const due=routineDue(r);const d=daysUntil(due);if(d<=0&&timeReached(r.notifyTime)&&alertOnce('routine:'+r.id+':'+isoDate(due)))notify('JARVIS: '+r.name,d===0?'Due today.':'Overdue — time to do it today.')});state.bills.forEach(b=>{const due=billDue(b);const d=daysUntil(due);if(d<=Number(b.warnDays??3)&&alertOnce('bill:'+b.id+':'+isoDate(due)))notify('JARVIS: bill coming up',`${b.name} is due ${d===0?'today':d<0?(-d)+' day(s) ago':'in '+d+' day(s)'}. Get ready.`)});state.tasks.filter(t=>!t.done).forEach(t=>{if(daysUntil(t.date)<=0&&timeReached(t.time)&&alertOnce('task:'+t.id+':'+t.date))notify('JARVIS reminder','Hey Boss, it is time: '+t.title,{data:{taskId:t.id},actions:[{action:'done',title:'Done'},{action:'later',title:'Remind me later'}]})})}
+function alertOnce(key){state.notified=state.notified||{};const today=isoDate(new Date());if(state.notified[key]===today)return false;const cutoff=isoDate(new Date(Date.now()-30*dayMs));Object.keys(state.notified).forEach(k=>{if(state.notified[k]<cutoff)delete state.notified[k]});return true}
+function markNotified(key){state.notified=state.notified||{};state.notified[key]=isoDate(new Date());save()}
+function checkAlerts(){if(!('Notification' in window)||Notification.permission!=='granted')return;state.routines.forEach(r=>{const due=routineDue(r);const d=daysUntil(due);if(d<=0&&timeReached(r.notifyTime))notifyOnce('routine:'+r.id+':'+isoDate(due),'JARVIS: '+r.name,d===0?'Due today.':'Overdue — time to do it today.')});state.bills.forEach(b=>{const due=billDue(b);const d=daysUntil(due);if(d<=Number(b.warnDays??3))notifyOnce('bill:'+b.id+':'+isoDate(due),'JARVIS: bill coming up',`${b.name} is due ${d===0?'today':d<0?(-d)+' day(s) ago':'in '+d+' day(s)'}. Get ready.`)});state.tasks.filter(t=>!t.done).forEach(t=>{if(daysUntil(t.date)<=0&&timeReached(t.time))notifyOnce('task:'+t.id+':'+t.date,'JARVIS reminder','Hey Boss, it is time: '+t.title,{data:{taskId:t.id},actions:[{action:'done',title:'Done'},{action:'later',title:'Remind me later'}]})})}
 function render(){
  $('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  const titles=['Sir','Boss','Sir','Chief'];const name=state.setup.name||titles[Math.floor(Date.now()/3600000)%titles.length];const h=new Date().getHours();$('#greeting').textContent=`Good ${h<12?'morning':h<18?'afternoon':'evening'}${name?', '+name:''}. Here is your day.`;
@@ -440,7 +443,7 @@ function render(){
  $('#taskList').innerHTML=state.tasks.length?(grp('Now',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0))+grp('Upcoming',state.tasks.filter(t=>!t.done&&daysUntil(t.date)>0))+grp('Completed',state.tasks.filter(t=>t.done))):'<p class="empty">No tasks yet, Sir.</p>';
  const f=$('#setupForm');Object.entries(state.setup).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});
 }
-window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);r.lastDone=new Date().toISOString().slice(0,10);save();render()};
+window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);r.lastDone=isoDate(new Date());save();render()};
 window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);if(!b)return;const n=new Date();const due=billDue(b);const pf=isoDate(due);if(b.paidFor!==pf){state.money=state.money||[];state.money.push({id:crypto.randomUUID(),type:'expense',name:b.name,amount:Number(b.amount),category:'Bills',date:isoDate(n)});b.paidFor=pf}b.lastPaid=isoDate(n);const rm=repeatMonths(b);if(rm===0){state.bills=state.bills.filter(x=>x.id!==id)}else{b.nextDue=isoDate(addMonthsClamped(due,rm));b.dueDay=parseLocalDate(b.nextDue).getDate()}save();try{renderMoney()}catch(e){}render()};
 window.doneTask=id=>{state.tasks.find(x=>x.id===id).done=true;save();render()};
 window.removeItem=(kind,id)=>{if(!confirm('Delete this item, Sir?'))return;state[kind]=state[kind].filter(x=>x.id!==id);save();render()};
@@ -456,19 +459,19 @@ window.__taskActionHash=(location.hash.match(/#task-(?:done|snooze)=.+/)||[])[0]
 window.addEventListener('popstate',e=>{showTab((e.state&&e.state.tab)||'today',false)});
 $$('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
-$('#routineForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.routines.push({id:crypto.randomUUID(),name:f.get('name'),interval:Number(f.get('interval')),lastDone:f.get('lastDone'),notifyTime:f.get('notifyTime')});save();e.target.reset();render();toast()};
-$('#billForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.bills.push({id:crypto.randomUUID(),name:f.get('name'),amount:Number(f.get('amount')),nextDue:f.get('nextDue'),dueDay:parseLocalDate(f.get('nextDue')).getDate(),repeatMonths:Number(f.get('repeatMonths')),warnDays:Number(f.get('warnDays')),category:f.get('category')});save();e.target.reset();render()};
-$('#taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.tasks.push({id:crypto.randomUUID(),title:f.get('title'),date:f.get('date'),time:f.get('time'),priority:f.get('priority'),done:false});save();e.target.reset();render()};
+$('#routineForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.routines.push({id:crypto.randomUUID(),name:f.get('name'),interval:Number(f.get('interval')),lastDone:f.get('lastDone'),notifyTime:f.get('notifyTime')});save();try{checkAlerts()}catch(e){};e.target.reset();render();toast()};
+$('#billForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.bills.push({id:crypto.randomUUID(),name:f.get('name'),amount:Number(f.get('amount')),nextDue:f.get('nextDue'),dueDay:parseLocalDate(f.get('nextDue')).getDate(),repeatMonths:Number(f.get('repeatMonths')),warnDays:Number(f.get('warnDays')),category:f.get('category')});save();try{checkAlerts()}catch(e){};e.target.reset();render()};
+$('#taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.tasks.push({id:crypto.randomUUID(),title:f.get('title'),date:f.get('date'),time:f.get('time'),priority:f.get('priority'),done:false});save();try{checkAlerts()}catch(e){};e.target.reset();render()};
 $('#setupForm').onsubmit=e=>{e.preventDefault();state.setup=Object.fromEntries(new FormData(e.target));save();render();alert('Setup saved. JARVIS is now personal.')};
 document.getElementById('gearBtn').onclick=()=>showTab('setup');
 $('#enableNotif').onclick=async()=>{if('Notification' in window){await Notification.requestPermission();render();checkAlerts()}};
-$('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',sample:true,interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',sample:true,amount:50,nextDue:ago(-3),repeatMonths:1,warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',sample:true,date:ago(0),time:'09:00',done:false});save();render()};
+$('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return isoDate(d)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',sample:true,interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',sample:true,amount:50,nextDue:ago(-3),repeatMonths:1,warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',sample:true,date:ago(0),time:'09:00',done:false});save();render()};
 
 function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.innerHTML='';const span=document.createElement('span');span.textContent=text;d.appendChild(span);const ts=document.createElement('div');ts.className='muted';ts.style.cssText='font-size:10px;margin-top:6px;letter-spacing:.12em';ts.textContent=(who==='jarvis'?'J.A.R.V.I.S.':'YOU')+' · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});d.appendChild(ts);$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;if(who==='jarvis'&&typeof speak==='function')speak(text)}
 async function jarvisReply(q){
  const text=q.toLowerCase();
  let m=text.match(/add (.+?) every (\d+) days?/);
- if(m){state.routines.push({id:crypto.randomUUID(),name:m[1].trim().replace(/\b\w/g,c=>c.toUpperCase()),interval:Number(m[2]),lastDone:new Date().toISOString().slice(0,10),notifyTime:'09:00'});save();render();return `Done. I added ${m[1].trim()} every ${m[2]} days and will notify you on the ideal day.`}
+ if(m){state.routines.push({id:crypto.randomUUID(),name:m[1].trim().replace(/\b\w/g,c=>c.toUpperCase()),interval:Number(m[2]),lastDone:isoDate(new Date()),notifyTime:'09:00'});save();render();return `Done. I added ${m[1].trim()} every ${m[2]} days and will notify you on the ideal day.`}
  m=text.match(/add bill (.+?) \$?(\d+(?:\.\d+)?) due (?:on )?(\d{1,2})/);
  if(m){const now=new Date();let due=new Date(now.getFullYear(),now.getMonth(),Math.min(Number(m[3]),28));if(daysUntil(due)<0)due=new Date(now.getFullYear(),now.getMonth()+1,Math.min(Number(m[3]),28));state.bills.push({id:crypto.randomUUID(),name:m[1].trim(),amount:Number(m[2]),nextDue:isoDate(due),dueDay:due.getDate(),repeatMonths:1,warnDays:3});save();render();return `Done. I added the ${m[1].trim()} bill (monthly) and will warn you 3 days before it is due.`}
  if(text.includes('weather')||text.includes('temperature')||text.includes('rain')){
@@ -575,7 +578,7 @@ function morningBriefing(){
  if(t.length)parts.push('Tasks: '+t.join(', '));
  notify(`Good morning, ${title}`,parts.length?parts.join(' · '):'All clear today. No routines, bills, or tasks need attention.');
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)morningBriefing()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){morningBriefing();try{checkAlerts()}catch(e){}}});
 
 
 // Internet search: DuckDuckGo instant answers + Wikipedia, with source links.
@@ -636,7 +639,7 @@ async function webSuggest(topic){
 // Accountant module
 state.money=state.money||[];
 function renderMoney(){
- window._moneyMonth=window._moneyMonth||new Date().toISOString().slice(0,7);const ym=window._moneyMonth;const ml=document.getElementById('monthLabel');if(ml)ml.textContent=new Date(ym+'-02').toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ window._moneyMonth=window._moneyMonth||isoDate(new Date()).slice(0,7);const ym=window._moneyMonth;const ml=document.getElementById('monthLabel');if(ml)ml.textContent=new Date(ym+'-02').toLocaleDateString(undefined,{month:'long',year:'numeric'});
  const month=state.money.filter(m=>m.date.startsWith(ym));
  const inc=month.filter(m=>m.type==='income').reduce((a,m)=>a+ +m.amount,0);
  const out=month.filter(m=>m.type==='expense').reduce((a,m)=>a+ +m.amount,0);
@@ -681,7 +684,7 @@ function renderA(){
  $('#dateList').innerHTML=state.dates.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=>{const n=daysUntil(d.date);return '<div class="item"><span><strong>'+esc(d.name)+'</strong>'+(d.category?' ('+esc(d.category)+')':'')+' · '+fmt(d.date)+' · '+(n<0?Math.abs(n)+' days ago':n===0?'TODAY':'in '+n+' days')+'</span><button class="danger" onclick="delA(\'dates\',\''+d.id+'\')">Delete</button></div>'}).join('')||'<p class="muted">No important dates yet.</p>';
  $('#shopList').innerHTML=state.shopping.map(i=>'<div class="item"><span>'+(i.done?'<s>'+esc(i.name)+(i.qty?' × '+esc(i.qty):'')+'</s>':esc(i.name)+(i.qty?' × '+esc(i.qty):''))+'</span><div class="actions"><button onclick="toggleShop(\''+i.id+'\')">'+(i.done?'Undo':'Got it')+'</button><button class="danger" onclick="delA(\'shopping\',\''+i.id+'\')">Delete</button></div></div>').join('')||'<p class="muted">List is empty.</p>';
  $('#noteList').innerHTML=state.notes.slice().reverse().map(n=>'<div class="item"><span style="flex:1">'+esc(n.text)+'<br><span class="muted">'+n.date+'</span></span><div class="actions"><button class="secondary" onclick="editNote(\''+n.id+'\')">Edit</button><button class="danger" onclick="delA(\'notes\',\''+n.id+'\')">Delete</button></div></div>').join('')||'<p class="empty">No notes yet.</p>';
- const today=new Date().toISOString().slice(0,10);
+ const today=isoDate(new Date());
  const mins=state.study.filter(x=>x.date===today).reduce((a,x)=>a+ +x.minutes,0);
  const total=state.study.reduce((a,x)=>a+ +x.minutes,0);
  $('#studyInfo').innerHTML=state.study.length?`Today: <strong>${mins} min</strong> · Total: <strong>${Math.floor(total/60)}h ${total%60}m</strong><div class="progress"><span style="width:${Math.min(100,Math.round(mins/60*100))}%"></span></div><span class="muted">${Math.min(100,Math.round(mins/60*100))}% of a 60-minute day</span>`:'Log your first study session, Sir.';
@@ -699,7 +702,7 @@ window.delBudget=c=>{if(!confirm('Remove this budget, Boss?'))return;delete stat
 $('#dateForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.dates.push({id:crypto.randomUUID(),name:f.get('name'),date:f.get('date'),category:f.get('category')});save();e.target.reset();renderA()};
 $('#shopForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.shopping.push({id:crypto.randomUUID(),name:f.get('name'),qty:f.get('qty'),done:false});save();e.target.reset();renderA()};
 $('#noteForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.notes.push({id:crypto.randomUUID(),text:f.get('text'),date:new Date().toLocaleDateString()});save();e.target.reset();renderA()};
-$('#studyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.study.push({id:crypto.randomUUID(),topic:f.get('topic'),minutes:Number(f.get('minutes')),date:new Date().toISOString().slice(0,10)});save();e.target.reset();renderA()};
+$('#studyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.study.push({id:crypto.randomUUID(),topic:f.get('topic'),minutes:Number(f.get('minutes')),date:isoDate(new Date())});save();e.target.reset();renderA()};
 $('#budgetForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.budgets[f.get('category')]=Number(f.get('limit'));save();e.target.reset();renderA()};
 $('#voiceToggle').onchange=e=>{state.setup.voice=e.target.checked;save();if(e.target.checked)speak('Voice online, Sir. I will speak my replies now.')};
 $('#accentSel').onchange=e=>{state.setup.accent=e.target.value;save();document.documentElement.style.setProperty('--cyan',e.target.value)};
@@ -733,7 +736,7 @@ window.addEventListener('offline',()=>setCore('warning','OFFLINE'));window.addEv
 })();
 
 
-window.shiftMonth=d=>{window._showAllMoney=false;const cur=window._moneyMonth||new Date().toISOString().slice(0,7);const dt=new Date(cur+'-02');dt.setMonth(dt.getMonth()+d);window._moneyMonth=dt.toISOString().slice(0,7);renderMoney();renderA()};
+window.shiftMonth=d=>{window._showAllMoney=false;const cur=window._moneyMonth||isoDate(new Date()).slice(0,7);const dt=new Date(cur+'-02');dt.setMonth(dt.getMonth()+d);window._moneyMonth=isoDate(dt).slice(0,7);renderMoney();renderA()};
 window.quickPrompt=q=>{$('#chatInput').value=q;$('#chatForm').requestSubmit()};
 window.editItem=(kind,id)=>{const x=state[kind].find(i=>i.id===id);if(!x)return;
  if(kind==='routines'){const n=prompt('Routine name',x.name);if(n)x.name=n;const iv=prompt('Every how many days?',x.interval);if(iv&&+iv>0)x.interval=+iv}
@@ -748,10 +751,10 @@ const cs=document.getElementById('clearSampleBtn');if(cs)cs.onclick=()=>{['routi
 window.editMoney=id=>{const m=state.money.find(x=>x.id===id);if(!m)return;const n=prompt('Description',m.name);if(n)m.name=n;const a=prompt('Amount $',m.amount);if(a&&+a>=0)m.amount=+a;save();renderMoney();renderA()};
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
-try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}try{checkAlerts()}catch(e){}try{morningBriefing()}catch(e){}setInterval(()=>{render();checkAlerts()},60000);
+try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}try{checkAlerts()}catch(e){}try{morningBriefing()}catch(e){}setInterval(()=>{render();checkAlerts()},60000);setInterval(()=>{try{checkAlerts()}catch(e){}},15000);
 </script>
 <script>
-setInterval(()=>{try{const set=(id,n)=>{const e=document.getElementById(id);if(e){e.textContent=n;e.style.display=n?'flex':'none'}};set('badge-routines',state.routines.filter(r=>daysUntil(routineDue(r))<=0).length);set('badge-money',state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3)).length);set('badge-tasks',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0).length)}catch(e){}},1000);
+setInterval(()=>{try{const set=(id,n)=>{const e=document.getElementById(id);if(e){e.textContent=n;e.style.display=n?'flex':'none'}};set('badge-routines',state.routines.filter(r=>daysUntil(routineDue(r))<=0).length);set('badge-money',state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3)).length);set('badge-tasks',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0).length)}catch(e){}},15000);
 </script>
 <div id="snoozeBox" style="display:none;position:fixed;inset:0;background:#000a;z-index:200;align-items:center;justify-content:center"><div class="card" style="max-width:320px;width:90%"><h2>Remind me later</h2><p class="muted" id="snoozeTitle"></p><div style="display:grid;gap:8px"><button onclick="snoozeTask(2,'h')">In 2 hours</button><button onclick="snoozeTask(1,'d')">Tomorrow</button><button onclick="snoozeTask(7,'d')">In 1 week</button><button onclick="snoozeTask(1,'m')">In 1 month</button><label>Pick date<input type="date" id="snoozeDate"></label><button class="secondary" onclick="snoozeTask(0,'pick')">Use this date</button><button class="secondary" onclick="document.getElementById('snoozeBox').style.display='none'">Cancel</button></div></div></div>
 <script>
@@ -770,6 +773,91 @@ window.addEventListener('hashchange',handleTaskHash);handleTaskHash();
 window.toggleForm=(id,btn)=>{const f=document.getElementById(id);if(!f)return;const open=f.classList.toggle('open');if(btn)btn.textContent=open?'Cancel':btn.dataset.label||btn.textContent;if(open){const i=f.querySelector('input,select');if(i)setTimeout(()=>i.focus(),50)}};
 document.querySelectorAll('.add-btn').forEach(b=>b.dataset.label=b.textContent);
 document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('submit',()=>{setTimeout(()=>{f.classList.remove('open');const b=document.querySelector(`[onclick*="toggleForm('${f.id}'"]`);if(b&&b.dataset.label)b.textContent=b.dataset.label},0)}));
+</script>
+
+<script>
+// Long-press AI orb: voice entry (expense / income / task reminder)
+(function(){
+ const btn=document.querySelector('nav button[data-tab="ai"]');if(!btn)return;
+ let timer=null,longPressed=false;
+ const start=e=>{longPressed=false;timer=setTimeout(()=>{longPressed=true;voiceEntry()},550)};
+ const cancel=()=>{if(timer)clearTimeout(timer)};
+ btn.addEventListener('pointerdown',start);
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,cancel));
+ btn.addEventListener('click',e=>{if(longPressed){e.stopImmediatePropagation();e.preventDefault();longPressed=false}},true);
+ btn.addEventListener('contextmenu',e=>e.preventDefault());
+ function say(t){try{if('speechSynthesis' in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}catch(e){}}
+ function parseAmount(s){const m=s.replace(/,/g,'').match(/\$?\s*(\d+(?:\.\d{1,2})?)\s*(?:dollars?|bucks?)?/i);return m?Number(m[1]):null}
+ window.voiceEntry=function(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('Voice input is not supported in this browser yet, Sir.');return}
+  if(navigator.vibrate)navigator.vibrate(80);
+  try{setCore('listening','LISTENING')}catch(e){}
+  const rec=new SR();rec.lang='en-US';rec.interimResults=false;
+  rec.onend=()=>{try{setCore('idle','SYSTEMS ONLINE')}catch(e){}};
+  rec.onerror=()=>{say('Sorry Sir, I could not hear that.')};
+  rec.onresult=e=>{
+   const text=e.results[0][0].transcript.trim();const low=text.toLowerCase();
+   const amount=parseAmount(low);
+   const done=msg=>{save();try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}if(navigator.vibrate)navigator.vibrate([60,40,60]);say(msg)};
+   // Reminder / task: "remind me to unsubscribe Netflix on December 25" / "add task ... tomorrow at 7 pm"
+   if(/\b(remind me|add (a )?task|schedule)\b/.test(low)){
+     let title=text.replace(/.*?\b(remind me to|remind me|add (a )?task( to)?|schedule)\b/i,'').trim();
+     let date=new Date();let time='09:00';
+     const months={january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11};
+     const md=low.match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2})(?:st|nd|rd|th)?\b/);
+     if(md){date=new Date(date.getFullYear(),months[md[1]],Number(md[2]));if(daysUntil(date)<0)date=new Date(date.getFullYear()+1,months[md[1]],Number(md[2]))}
+     else if(/\btomorrow\b/.test(low)){date.setDate(date.getDate()+1)}
+     else{const inD=low.match(/\bin (\d+) days?\b/);if(inD)date.setDate(date.getDate()+Number(inD[1]))}
+     const tm=low.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
+     if(tm){let hr=Number(tm[1])%12;if(tm[3]==='pm')hr+=12;time=String(hr).padStart(2,'0')+':'+(tm[2]||'00')}
+     title=title.replace(/\b(on|at|tomorrow|today)\b.*$/i,'').trim()||'Reminder';
+     title=title.charAt(0).toUpperCase()+title.slice(1);
+     state.tasks.push({id:crypto.randomUUID(),title:title,date:isoDate(date),time:time,done:false});
+     try{checkAlerts()}catch(e){}
+     done('Reminder set, Boss: '+title+', '+date.toLocaleDateString(undefined,{month:'long',day:'numeric'})+' at '+time+'.');
+     return;
+   }
+   // Routine: "add routine head bath every 3 days"
+   if(/\broutine\b/.test(low)){
+     const iv=low.match(/every (\d+) days?/);
+     let name=text.replace(/.*?\broutine\b/i,'').replace(/\bevery \d+ days?\b/i,'').trim()||'Routine';
+     name=name.charAt(0).toUpperCase()+name.slice(1);
+     state.routines.push({id:crypto.randomUUID(),name:name,interval:iv?Number(iv[1]):1,lastDone:isoDate(new Date()),notifyTime:'09:00'});
+     done('Routine added, Sir: '+name+', every '+(iv?iv[1]:1)+' days.');
+     return;
+   }
+   // Bill: "add bill rent 900 due on the 1st" / "electricity bill 120 every month"
+   if(/\bbill\b/.test(low)&&amount!==null){
+     let name=text.replace(/.*?\b(add|new)?\s*bill\b/i,'').replace(/\$?\s*\d+(?:\.\d{1,2})?\s*(dollars?|bucks?)?/i,'').replace(/\bdue\b.*$/i,'').replace(/\bevery\b.*$/i,'').trim()||'Bill';
+     name=name.charAt(0).toUpperCase()+name.slice(1);
+     const dayM=low.match(/\b(?:on the|due)\s*(\d{1,2})(?:st|nd|rd|th)?\b/);
+     const now=new Date();let due=new Date(now.getFullYear(),now.getMonth(),Math.min(dayM?Number(dayM[1]):now.getDate(),28));
+     if(daysUntil(due)<0)due=new Date(now.getFullYear(),now.getMonth()+1,Math.min(dayM?Number(dayM[1]):now.getDate(),28));
+     const rep=/every 6 months|six months/.test(low)?6:/every year|yearly/.test(low)?12:1;
+     state.bills.push({id:crypto.randomUUID(),name:name,amount:amount,nextDue:isoDate(due),dueDay:due.getDate(),repeatMonths:rep,warnDays:3});
+     done('Bill added, Boss: '+name+', '+amount+' dollars, due '+due.toLocaleDateString(undefined,{month:'long',day:'numeric'})+'.');
+     return;
+   }
+   // Money entry (expense / income) - fuel, groceries, food, anything with an amount
+   const income=/\b(got paid|salary|income|received|earned|refund)\b/.test(low)&&!/\bfuel|gas|petrol\b/.test(low);
+   let what='Expense',cat='Other';
+   if(/\bfuel|gas|petrol|diesel\b/.test(low)){what='Fuel';cat='Transport'}
+   else if(/\bgrocer|walmart|target|costco\b/.test(low)){what='Groceries';cat='Groceries'}
+   else if(/\bfood|lunch|dinner|breakfast|coffee|restaurant\b/.test(low)){what='Food';cat='Food'}
+   else if(/\brent\b/.test(low)){what='Rent';cat='Housing'}
+   else if(/\bnetflix|subscription\b/.test(low)){what='Subscription';cat='Subscriptions'}
+   else if(/\bshopping|clothes|shoes\b/.test(low)){what='Shopping';cat='Shopping'}
+   else if(/\bmedicine|pharmacy|doctor\b/.test(low)){what='Health';cat='Health'}
+   else if(income){what='Income';cat='Income'}
+   else{const m=text.match(/\b(?:for|on|bought|paid)\s+([a-zA-Z ]{2,30}?)(?:\s+\$?\d|\s+cost|\s+for\s+\$?\d|$)/i);if(m){what=m[1].trim();what=what.charAt(0).toUpperCase()+what.slice(1)}}
+   if(amount===null||!(amount>0)){say('How much was it, Sir? I did not catch an amount. Nothing was added.');return}
+   state.money.push({id:crypto.randomUUID(),type:income?'income':'expense',name:what,amount:amount,category:cat,date:isoDate(new Date())});
+   done('Added, Boss: '+what+', '+amount+' dollars, today.');
+  };
+  try{rec.start()}catch(e){}
+ };
+})();
 </script>
 </body>
 </html>
