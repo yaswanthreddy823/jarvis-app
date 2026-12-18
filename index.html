@@ -323,7 +323,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 58 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 59 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -381,6 +381,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
   <div class="card"><h2>Sample data</h2><p class="muted">Load example routine, bill, and task to see how JARVIS works.</p><button class="secondary" id="sampleBtn">Load sample data</button> <button class="danger" id="clearSampleBtn">Clear sample data</button><p class="muted">Sample items are marked and can be cleared without touching your real data.</p></div>
   <div class="card"><h2>Settings</h2><p class="muted">Answer these once and JARVIS becomes yours. You can change everything later.</p>
   <form id="setupForm"><label>What should JARVIS call you?<input name="name" placeholder="Your name"></label><label>Morning briefing time<input name="briefingTime" type="time" value="08:00"></label><label>Quiet hours start<input name="quietStart" type="time" value="22:00"></label><label>Quiet hours end<input name="quietEnd" type="time" value="07:00"></label><button>Save setup</button></form></div>
+  <div class="card"><h2>JARVIS Brain (free)</h2><p class="muted" id="brainStatus">No brain connected yet. JARVIS uses built-in commands.</p><p class="muted">Get a free key at aistudio.google.com → Get API key. Paste it here — it is stored only on this phone, never uploaded. Free-safe mode: your words go to Gemini; bills, money and tasks stay on this phone.</p><label>Gemini API key<input id="brainKey" type="password" placeholder="Paste key here" autocomplete="off"></label><div class="actions" style="justify-content:flex-start"><button id="brainSave" type="button">Connect brain</button><button id="brainRemove" type="button" class="danger">Remove key</button></div></div>
   <div class="card"><h2>Voice & appearance</h2><label><input type="checkbox" id="voiceToggle" style="width:auto"> JARVIS speaks replies aloud</label><label>Accent color<select id="accentSel"><option value="#35d3ff">Cyan</option><option value="#ffb020">Orange</option><option value="#7CFC98">Green</option><option value="#c792ff">Purple</option></select></label></div>
   <div class="card"><h2>Your data</h2><p class="muted">Backup everything JARVIS knows, or restore it on a new phone.</p><div class="actions" style="justify-content:flex-start"><button id="exportBtn">Export backup</button><label class="secondary" style="display:inline-block;padding:10px 14px;border:1px solid #35d3ff66;border-radius:8px;cursor:pointer">Import backup<input type="file" id="importFile" accept=".json" style="display:none"></label></div></div>
   <div class="card"><h2>App update</h2><p class="muted">Pull down from the top of any page to refresh, or tap below.</p><button id="updateBtn">Check for update</button></div>
@@ -500,7 +501,7 @@ async function jarvisReply(q){
  }
  return 'I can help with routines, bills, tasks, and your daily briefing. Try: “What is due today?” or “Add head bath every 3 days”. Full AI chat connects in the next step with your own API key.';
 }
-$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';if(window.jarvisAction&&/\b(remind|reminder|notify me|alert me|ping me|earnings|earned|income|salary|fuel|grocer|spent|paid|cost|bought|routine|bill)\b/i.test(v)&&/\d|one|two|three|four|five|six|seven|eight|nine|ten|hundred|remind|routine/i.test(v)){window.jarvisAction(v);addBubble('Done, Sir.');return}setCore('thinking','THINKING');const typing=document.createElement('div');typing.className='bubble jarvis';typing.textContent='J.A.R.V.I.S. is thinking…';$('#chatLog').appendChild(typing);setTimeout(async()=>{const r=await jarvisReply(v);typing.remove();addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
+$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';if(window.jarvisBrain&&state.setup.brainKey){window.jarvisBrain(v,false);return}if(window.jarvisAction&&/\b(remind|reminder|notify me|alert me|ping me|earnings|earned|income|salary|fuel|grocer|spent|paid|cost|bought|routine|bill)\b/i.test(v)&&/\d|one|two|three|four|five|six|seven|eight|nine|ten|hundred|remind|routine/i.test(v)){window.jarvisAction(v);addBubble('Done, Sir.');return}setCore('thinking','THINKING');const typing=document.createElement('div');typing.className='bubble jarvis';typing.textContent='J.A.R.V.I.S. is thinking…';$('#chatLog').appendChild(typing);setTimeout(async()=>{const r=await jarvisReply(v);typing.remove();addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
 $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addBubble('Voice input is not supported in this browser yet. Type your command instead.');return}const rec=new SR();rec.lang='en-US';setCore('listening','LISTENING');rec.onend=()=>setCore('idle','SYSTEMS ONLINE');rec.onerror=()=>setCore('idle','SYSTEMS ONLINE');rec.onresult=e=>{$('#chatInput').value=e.results[0][0].transcript;$('#chatForm').requestSubmit()};rec.start()};
 
 
@@ -719,7 +720,7 @@ $('#studyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);s
 $('#budgetForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.budgets[f.get('category')]=Number(f.get('limit'));save();e.target.reset();renderA()};
 $('#voiceToggle').onchange=e=>{state.setup.voice=e.target.checked;save();if(e.target.checked)speak('Voice online, Sir. I will speak my replies now.')};
 $('#accentSel').onchange=e=>{state.setup.accent=e.target.value;save();document.documentElement.style.setProperty('--cyan',e.target.value)};
-$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='jarvis-backup.json';a.click()};
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},state,{setup:Object.assign({},state.setup,{brainKey:undefined})}),null,2)],{type:'application/json'}));a.download='jarvis-backup.json';a.click()};
 $('#importFile').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const data=JSON.parse(t);if(!data||typeof data!=='object'||!Array.isArray(data.routines))throw 0;if(!confirm('Import will REPLACE current JARVIS data. Continue, Sir?'))return;state=data;save();render();renderMoney();renderA();alert('Backup restored, Sir.')}catch(err){alert('That file is not a valid JARVIS backup. Nothing was changed.')}})};
 loadWeather();renderA();
 
@@ -807,7 +808,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  return found?total+cur:null}
  window.jarvisAction=function(text){
    const low=text.toLowerCase();
-   const amount=parseAmount(low);
+   let amount=parseAmount(low); if(amount!==null&&amount<10&&/\$\d\.\d\d/.test(low)&&!/cent/.test(low)&&/\b(earnings|earning|income|salary|earned|expense|expenses|spent|paid|cost|bought)\b/.test(low))amount=Math.round(amount*100);
    const done=msg=>{save();try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}if(navigator.vibrate)navigator.vibrate([60,40,60]);say(msg)};
    // Reminder / task: "remind me to unsubscribe Netflix on December 25" / "add task ... tomorrow at 7 pm"
    if(/\b(remind|reminder|notify me|alert me|ping me|wake me|tell me to|remember to|don'?t let me forget|add (a )?task|create (a )?task|set (a |an )?(reminder|alarm|task)|schedule)\b/.test(low)){
@@ -890,7 +891,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
   const rec=new SR();rec.lang='en-US';rec.interimResults=false;
   rec.onend=()=>{try{setCore('idle','SYSTEMS ONLINE')}catch(e){}};
   rec.onerror=()=>{say('Sorry Sir, I could not hear that.')};
-  rec.onresult=e=>{window.jarvisAction(e.results[0][0].transcript.trim())};
+  rec.onresult=e=>{const t=e.results[0][0].transcript.trim();if(window.jarvisBrain)window.jarvisBrain(t,true);else window.jarvisAction(t)};
   try{rec.start()}catch(e){}
  };
 })();
@@ -903,6 +904,60 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  document.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))nav.classList.add('kb-hidden')});
  document.addEventListener('focusout',()=>{setTimeout(()=>{if(!document.activeElement||!document.activeElement.matches('input,textarea,select'))nav.classList.remove('kb-hidden')},80)});
  if(window.visualViewport){const base=window.visualViewport.height;window.visualViewport.addEventListener('resize',()=>{nav.classList.toggle('kb-hidden',window.visualViewport.height<base*0.75)})}
+})();
+</script>
+
+<script>
+// JARVIS Brain v59: free Gemini, free-safe (words only, private data stays on phone)
+(function(){
+ const status=()=>{const el=document.getElementById('brainStatus');if(el)el.textContent=state.setup.brainKey?'Brain connected, Sir. JARVIS understands any phrasing. Free-safe mode on.':'No brain connected yet. JARVIS uses built-in commands.'};
+ const saveBtn=document.getElementById('brainSave'),rmBtn=document.getElementById('brainRemove'),keyIn=document.getElementById('brainKey');
+ if(saveBtn)saveBtn.onclick=()=>{const k=keyIn.value.trim();if(!k){toast('Paste your key first, Sir.');return}state.setup.brainKey=k;save();keyIn.value='';status();toast('Brain connected, Sir.')};
+ if(rmBtn)rmBtn.onclick=()=>{delete state.setup.brainKey;save();status();toast('Brain key removed, Boss.')};
+ status();
+ async function ask(text){
+  const key=state.setup.brainKey;if(!key)return null;
+  const today=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const prompt=`You are J.A.R.V.I.S., a personal assistant. Address the user as Sir or Boss. Today is ${today}. The user said: "${text}"
+Decide if this is an action to record or a question/chat.
+Respond with ONLY valid JSON, no markdown:
+{"reply":"short spoken-style reply","action":null}
+or action one of:
+{"type":"income","amount":125,"what":"Earnings"}
+{"type":"expense","amount":38,"what":"Fuel"}
+{"type":"reminder","title":"Unsubscribe Netflix","date":"2026-12-25","time":"09:00"}
+{"type":"routine","name":"Head bath","intervalDays":3}
+{"type":"bill","name":"Rent","amount":900,"dueDay":1,"repeatMonths":1}
+Rules: amount is a plain number of dollars. "one twenty five" means 125. If an action lacks an amount, action null and reply asks how much. Never invent amounts or dates not implied. Keep reply under 40 words.`;
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.2}})});
+  if(!res.ok)throw new Error('brain '+res.status);
+  const data=await res.json();
+  const txt=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
+  return JSON.parse(txt);
+ }
+ function execute(a){
+  if(!a||!a.type)return;
+  if(a.type==='income'&&a.amount>0)window.jarvisAction('earnings '+a.amount+' dollars '+(a.what||''));
+  else if(a.type==='expense'&&a.amount>0)window.jarvisAction('spent '+a.amount+' dollars on '+(a.what||'expense'));
+  else if(a.type==='reminder'&&a.title){let d='';if(a.date){const p=a.date.split('-');const mn=['January','February','March','April','May','June','July','August','September','October','November','December'][Number(p[1])-1];if(mn)d=' on '+mn+' '+Number(p[2])}window.jarvisAction('remind me to '+a.title+d)}
+  else if(a.type==='routine'&&a.name)window.jarvisAction('add routine '+a.name+' every '+(a.intervalDays||1)+' days');
+  else if(a.type==='bill'&&a.amount>0)window.jarvisAction('add bill '+(a.name||'Bill')+' '+a.amount+' due on the '+(a.dueDay||1));
+ }
+ window.jarvisBrain=async function(text,spoken){
+  if(!state.setup.brainKey){window.jarvisAction(text);return}
+  try{setCore('thinking','THINKING')}catch(e){}
+  try{
+   const r=await ask(text);
+   if(r&&r.action)execute(r.action);
+   else if(r&&r.reply){if(spoken){try{speakFluent(r.reply)}catch(e){}try{toast(r.reply)}catch(e){}}else addBubble(r.reply)}
+   else throw new Error('empty');
+  }catch(e){
+   // Brain unreachable: fall back to built-in commands, never lose the entry
+   if(spoken)window.jarvisAction(text);
+   else{try{const r=await jarvisReply(text);addBubble(r)}catch(err){addBubble('Brain unreachable, Sir. Built-in commands still work.')}}
+  }
+  try{setCore('idle','SYSTEMS ONLINE')}catch(e){}
+ };
 })();
 </script>
 </body>
