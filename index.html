@@ -323,7 +323,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 57 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 58 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -489,6 +489,15 @@ async function jarvisReply(q){
  }
  if(text.includes('bill'))return state.bills.length?state.bills.map(b=>`${b.name}: $${Number(b.amount).toFixed(2)}, due ${fmt(billDue(b))}`).join('\n'):'You have no bills saved yet. Add one in the Bills tab.';
  if(text.includes('routine'))return state.routines.length?state.routines.map(r=>`${r.name}: every ${r.interval} days, next ${fmt(routineDue(r))}`).join('\n'):'You have no routines saved yet. Add one in the Routines tab.';
+ if(/money|balance|spent|spending|expenses|income|earnings|saved|saving/.test(text)){
+   const ym=isoDate(new Date()).slice(0,7);const month=state.money.filter(m=>m.date.startsWith(ym));
+   const inc=month.filter(m=>m.type==='income').reduce((s,m)=>s+ +m.amount,0);
+   const out=month.filter(m=>m.type==='expense').reduce((s,m)=>s+ +m.amount,0);
+   const bal=inc-out;const rate=inc?Math.round(bal/inc*100):0;
+   const cats={};month.filter(m=>m.type==='expense').forEach(m=>cats[m.category||'Other']=(cats[m.category||'Other']||0)+ +m.amount);
+   const top=Object.entries(cats).sort((x,y)=>y[1]-x[1])[0];
+   return `This month, Sir: income $${inc.toFixed(2)}, expenses $${out.toFixed(2)}, balance $${bal.toFixed(2)}${inc?` — you kept ${rate}% of income`:''}.${top?` Biggest expense category: ${top[0]} at $${top[1].toFixed(2)}.`:''} ${month.length} entries logged.`;
+ }
  return 'I can help with routines, bills, tasks, and your daily briefing. Try: “What is due today?” or “Add head bath every 3 days”. Full AI chat connects in the next step with your own API key.';
 }
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';if(window.jarvisAction&&/\b(remind|reminder|notify me|alert me|ping me|earnings|earned|income|salary|fuel|grocer|spent|paid|cost|bought|routine|bill)\b/i.test(v)&&/\d|one|two|three|four|five|six|seven|eight|nine|ten|hundred|remind|routine/i.test(v)){window.jarvisAction(v);addBubble('Done, Sir.');return}setCore('thinking','THINKING');const typing=document.createElement('div');typing.className='bubble jarvis';typing.textContent='J.A.R.V.I.S. is thinking…';$('#chatLog').appendChild(typing);setTimeout(async()=>{const r=await jarvisReply(v);typing.remove();addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
@@ -784,7 +793,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
 (function(){
  const btn=document.querySelector('nav button[data-tab="ai"]');if(!btn)return;
  let timer=null,longPressed=false;
- const start=e=>{longPressed=false;timer=setTimeout(()=>{longPressed=true;voiceEntry()},550)};
+ const start=e=>{longPressed=false;timer=setTimeout(()=>{longPressed=true;window.voiceEntry()},550)};
  const cancel=()=>{if(timer)clearTimeout(timer)};
  btn.addEventListener('pointerdown',start);
  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,cancel));
@@ -872,6 +881,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    state.money.push({id:crypto.randomUUID(),type:income?'income':'expense',name:what,amount:amount,category:cat,date:isoDate(new Date())});
    done('Added, Boss: '+what+', '+amount+' dollars, today.');
    return true;
+ };
  window.voiceEntry=function(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){alert('Voice input is not supported in this browser yet, Sir.');return}
@@ -881,7 +891,6 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
   rec.onend=()=>{try{setCore('idle','SYSTEMS ONLINE')}catch(e){}};
   rec.onerror=()=>{say('Sorry Sir, I could not hear that.')};
   rec.onresult=e=>{window.jarvisAction(e.results[0][0].transcript.trim())};
-  };
   try{rec.start()}catch(e){}
  };
 })();
