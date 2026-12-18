@@ -323,7 +323,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 56 · AI Core</p></header>
+<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 57 · AI Core</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -491,7 +491,7 @@ async function jarvisReply(q){
  if(text.includes('routine'))return state.routines.length?state.routines.map(r=>`${r.name}: every ${r.interval} days, next ${fmt(routineDue(r))}`).join('\n'):'You have no routines saved yet. Add one in the Routines tab.';
  return 'I can help with routines, bills, tasks, and your daily briefing. Try: “What is due today?” or “Add head bath every 3 days”. Full AI chat connects in the next step with your own API key.';
 }
-$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';setCore('thinking','THINKING');const typing=document.createElement('div');typing.className='bubble jarvis';typing.textContent='J.A.R.V.I.S. is thinking…';$('#chatLog').appendChild(typing);setTimeout(async()=>{const r=await jarvisReply(v);typing.remove();addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
+$('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';if(window.jarvisAction&&/\b(remind|reminder|notify me|alert me|ping me|earnings|earned|income|salary|fuel|grocer|spent|paid|cost|bought|routine|bill)\b/i.test(v)&&/\d|one|two|three|four|five|six|seven|eight|nine|ten|hundred|remind|routine/i.test(v)){window.jarvisAction(v);addBubble('Done, Sir.');return}setCore('thinking','THINKING');const typing=document.createElement('div');typing.className='bubble jarvis';typing.textContent='J.A.R.V.I.S. is thinking…';$('#chatLog').appendChild(typing);setTimeout(async()=>{const r=await jarvisReply(v);typing.remove();addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
 $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addBubble('Voice input is not supported in this browser yet. Type your command instead.');return}const rec=new SR();rec.lang='en-US';setCore('listening','LISTENING');rec.onend=()=>setCore('idle','SYSTEMS ONLINE');rec.onerror=()=>setCore('idle','SYSTEMS ONLINE');rec.onresult=e=>{$('#chatInput').value=e.results[0][0].transcript;$('#chatForm').requestSubmit()};rec.start()};
 
 
@@ -796,16 +796,8 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  const toks=s.toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/);let total=0,cur=0,found=false;
  for(const t of toks){if(t in words){cur+=words[t];found=true}else if(t==='hundred'&&cur){cur*=100}else if(t==='thousand'&&cur){total+=cur*1000;cur=0}else if(found&&(t==='dollars'||t==='dollar'||t==='bucks')){break}}
  return found?total+cur:null}
- window.voiceEntry=function(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){alert('Voice input is not supported in this browser yet, Sir.');return}
-  if(navigator.vibrate)navigator.vibrate(80);
-  try{setCore('listening','LISTENING')}catch(e){}
-  const rec=new SR();rec.lang='en-US';rec.interimResults=false;
-  rec.onend=()=>{try{setCore('idle','SYSTEMS ONLINE')}catch(e){}};
-  rec.onerror=()=>{say('Sorry Sir, I could not hear that.')};
-  rec.onresult=e=>{
-   const text=e.results[0][0].transcript.trim();const low=text.toLowerCase();
+ window.jarvisAction=function(text){
+   const low=text.toLowerCase();
    const amount=parseAmount(low);
    const done=msg=>{save();try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}if(navigator.vibrate)navigator.vibrate([60,40,60]);say(msg)};
    // Reminder / task: "remind me to unsubscribe Netflix on December 25" / "add task ... tomorrow at 7 pm"
@@ -879,6 +871,16 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
      done('Added as a task for today, Boss: '+t+'.');return}
    state.money.push({id:crypto.randomUUID(),type:income?'income':'expense',name:what,amount:amount,category:cat,date:isoDate(new Date())});
    done('Added, Boss: '+what+', '+amount+' dollars, today.');
+   return true;
+ window.voiceEntry=function(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('Voice input is not supported in this browser yet, Sir.');return}
+  if(navigator.vibrate)navigator.vibrate(80);
+  try{setCore('listening','LISTENING')}catch(e){}
+  const rec=new SR();rec.lang='en-US';rec.interimResults=false;
+  rec.onend=()=>{try{setCore('idle','SYSTEMS ONLINE')}catch(e){}};
+  rec.onerror=()=>{say('Sorry Sir, I could not hear that.')};
+  rec.onresult=e=>{window.jarvisAction(e.results[0][0].transcript.trim())};
   };
   try{rec.start()}catch(e){}
  };
