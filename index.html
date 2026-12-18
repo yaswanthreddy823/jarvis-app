@@ -259,6 +259,7 @@ nav{border-radius:28px 28px 0 0;border-top:1px solid #2A4A66;background:#050F1CF
 .collapse-form.open{display:block}
 .slim-row{flex-direction:row!important;flex-wrap:wrap!important;align-items:center;gap:8px;cursor:pointer}
 .slim-row .e-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slim-row::after{content:"›";color:#8FB6D6;font-size:20px;line-height:1;margin-left:auto}.slim-row.open::after{content:"⌄"}
 .slim-row .e-actions{display:none;flex-basis:100%;gap:8px}
 .slim-row.open .e-actions{display:flex}
 .slim-row .e-actions button{flex:1}
@@ -320,42 +321,66 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 .entry-row .e-actions{display:none;flex:0 0 100%;width:100%;gap:8px}
 .entry-row.open .e-actions{display:flex}
 .entry-row.open .e-actions button{flex:1}
+.wave{display:inline-flex;gap:3px;align-items:center;vertical-align:middle;margin-left:6px}.wave i{display:block;width:4px;border-radius:2px;background:#4FC3F7}.wave i:nth-child(1){height:10px}.wave i:nth-child(2){height:20px}.wave i:nth-child(3){height:14px}.wave i:nth-child(4){height:24px}.wave i:nth-child(5){height:10px}
+#toast{max-width:92vw;text-align:center;white-space:normal;bottom:150px!important}
+.seg-bar{display:flex;gap:6px;margin:10px 0}.seg-bar button{flex:1;padding:9px 4px!important;font-size:12px}.seg-bar button.active{background:linear-gradient(180deg,#77D6FF,#36CFFF);color:#032033;border-color:#A6E6FF}
+.collapse-card>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center}.collapse-card>h2::after{content:"⌄";color:#8FB6D6;font-size:18px}.collapse-card.closed>h2::after{content:"›"}.collapse-card.closed .collapse-body{display:none}
+#tab-ai .chat-card{display:flex;flex-direction:column;height:calc(100dvh - 215px);min-height:430px}
+#tab-ai .chat-log{flex:1;max-height:none;min-height:120px}
+#tab-ai .chat-form{margin-top:auto}
+.quick-row{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;justify-content:flex-start;margin:10px 0;padding-bottom:4px;scrollbar-width:none}.quick-row::-webkit-scrollbar{display:none}.quick-row button{flex:none}
+/* v60 choice 4-B: home cards slimmed toward inner-page size */
+@media(max-width:640px){
+ .home-grid{gap:10px;margin:8px 0}
+ .home-card{padding:12px 14px;min-height:104px;border-radius:20px}
+ .home-label{font-size:12px}
+ .home-num{font-size:28px;margin:8px 0 10px}
+ .home-sub{font-size:13px}
+ .briefing-card{margin:10px 0}
+ .briefing-title{font-size:19px}
+ .ready-pill{padding:5px 12px;font-size:12px}
+ .brief-line{font-size:14px;margin:10px 0;gap:10px}
+ .brief-line .bi{font-size:17px;width:22px}
+ .home-title{font-size:16px}
+ .talk-pill{font-size:15px;padding:12px;margin:2px 0 10px}
+}
 </style>
 </head>
 <body>
-<div id="scrollWrap"><header><button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub" id="today"></p><p class="sub">Version 59 · AI Core</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 60</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
     <div class="home-card" onclick="showTab('tasks')" role="button"><div class="home-label">DUE TODAY</div><div class="home-num" id="dueCount">00</div><div class="home-sub warn" id="dueSub">All clear</div></div>
-    <div class="home-card" onclick="showTab('money')" role="button"><div class="home-label">UPCOMING BILLS</div><div class="home-num" id="billCount">00</div><div class="home-sub blue" id="billSub">Next: —</div></div>
+    <div class="home-card" onclick="showTab('money')" role="button"><div class="home-label">BILLS DUE SOON</div><div class="home-num" id="billCount">00</div><div class="home-sub blue" id="billSub">Next: —</div></div>
   </div>
-  <div class="home-card briefing-card"><div class="briefing-head"><div class="briefing-title">DAILY INTELLIGENCE<br>BRIEFING</div><span class="ready-pill">READY</span></div><div id="briefingLines"></div><div id="briefing" style="margin-top:10px"></div></div>
+  <div class="home-card briefing-card"><div class="briefing-head"><div class="briefing-title">DAILY INTELLIGENCE<br>BRIEFING</div><span class="ready-pill" id="readyPill">READY</span></div><div id="briefingLines"></div><div id="briefing" style="margin-top:10px"></div></div>
   <div class="home-grid">
     <div class="home-card"><div class="home-title"><span class="home-icon">◐</span> WEATHER</div><div class="home-num" id="weatherTemp">--°</div><div class="home-sub" id="weather">Local conditions</div></div>
     <div class="home-card"><div class="home-title"><span class="home-icon">▦</span> IMPORTANT<br>DATES</div><div class="home-num" id="nextDateDays">—</div><div class="home-sub" id="nextDateSub">Next event</div></div>
   </div>
-  <button class="talk-pill" onclick="showTab('ai')"><span>🎙</span> TALK TO JARVIS <span class="wave">▂▅▃▆▂</span></button>
+  <button class="talk-pill" onclick="window.voiceEntry?window.voiceEntry():showTab('ai')"><svg viewBox="0 0 48 48" style="width:26px;height:26px;vertical-align:-6px" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="3" stroke-linecap="round"><rect x="19" y="6" width="10" height="22" rx="5"/><path d="M12 22a12 12 0 0 0 24 0"/><line x1="24" y1="34" x2="24" y2="42"/><line x1="16" y1="42" x2="32" y2="42"/></g></svg> TALK TO JARVIS <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
   <div class="card"><h2>Important dates</h2><div id="dateList"></div><button type="button" class="secondary add-btn" onclick="toggleForm('dateForm',this)">+ Add date</button><form id="dateForm" class="collapse-form"><label>What?<input required name="name" placeholder="EAD expiry / Birthday"></label><label>Date<input required name="date" type="date"></label><label>Category<input name="category" placeholder="Birthday / Exam"></label><button>Add date</button></form></div>
 </section>
 
 <section id="tab-routines"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Routines</div><div class="page-sub">Health & ideal days</div></div></div>
-  <div class="card"><h2>Routines</h2><p class="muted">Add anything that repeats: head bath, haircut, gym, laundry, study, water, cleaning. JARVIS calculates the ideal due day from the gap you choose.</p><div id="routineList"></div>
+  <div class="card"><h2>Routines</h2><p class="muted">JARVIS calculates the ideal due day from the gap you choose. Tap a routine for actions.</p><div id="routineList"></div>
   <button type="button" class="secondary add-btn" onclick="toggleForm('routineForm',this)">+ Add routine</button><form id="routineForm" class="collapse-form"><label>Routine name<input required name="name" placeholder="Head bath"></label><label>Every how many days?<input required name="interval" type="number" min="1" value="3"></label><label>Last done<input required name="lastDone" type="date"></label><label>Notify at<input name="notifyTime" type="time" value="09:00"></label><button>Add routine</button></form></div>
 </section>
 
 
-<section id="tab-tasks"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Tasks</div><div class="page-sub">Deadlines & follow-ups</div></div></div>
-  <div class="card"><h2>Tasks & deadlines</h2><div id="taskList"></div>
+<section id="tab-tasks"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Tasks</div><div class="page-sub">Tasks · Shopping · Notes · Study</div></div></div>
+  <div class="seg-bar"><button type="button" data-seg="tasks" onclick="showSeg('tasks')">Tasks</button><button type="button" data-seg="shopping" onclick="showSeg('shopping')">Shopping</button><button type="button" data-seg="notes" onclick="showSeg('notes')">Notes</button><button type="button" data-seg="study" onclick="showSeg('study')">Study</button></div>
+  <div class="card" id="seg-tasks"><h2>Tasks & deadlines</h2><div id="taskList"></div>
   <button type="button" class="secondary add-btn" onclick="toggleForm('taskForm',this)">+ Add task</button><form id="taskForm" class="collapse-form"><label>Task<input required name="title" placeholder="Follow up with recruiter"></label><label>Date<input required name="date" type="date"></label><label>Time<input name="time" type="time" value="09:00"></label><label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label><button>Add task</button></form></div>
 
 
-<div class="card"><h2>Shopping list</h2><div id="shopList"></div><button type="button" class="secondary add-btn" onclick="toggleForm('shopForm',this)">+ Add item</button><form id="shopForm" class="collapse-form"><label>Item<input required name="name" placeholder="Milk"></label><label>Quantity<input name="qty" placeholder="2"></label><button>Add item</button></form></div>
-  <div class="card"><h2>Notes</h2><div id="noteList"></div><button type="button" class="secondary add-btn" onclick="toggleForm('noteForm',this)">+ Save note</button><form id="noteForm" class="collapse-form"><label>Note<input required name="text" placeholder="Remember this…"></label><button>Save note</button></form></div>
-  <div class="card"><h2>Study tracker</h2><p class="muted" id="studyInfo"></p><button type="button" class="secondary add-btn" onclick="toggleForm('studyForm',this)">+ Log study</button><form id="studyForm" class="collapse-form"><label>Topic<input required name="topic" placeholder="AWS MLA-C02"></label><label>Minutes today<input required name="minutes" type="number" min="1" value="30"></label><button>Log study</button></form></div>
+<div class="card" id="seg-shopping"><h2>Shopping list</h2><div id="shopList"></div><button type="button" class="secondary add-btn" onclick="toggleForm('shopForm',this)">+ Add item</button><form id="shopForm" class="collapse-form"><label>Item<input required name="name" placeholder="Milk"></label><label>Quantity<input name="qty" placeholder="2"></label><button>Add item</button></form></div>
+  <div class="card" id="seg-notes"><h2>Notes</h2><div id="noteList"></div><button type="button" class="secondary add-btn" onclick="toggleForm('noteForm',this)">+ Save note</button><form id="noteForm" class="collapse-form"><label>Note<input required name="text" placeholder="Remember this…"></label><button>Save note</button></form></div>
+  <div class="card" id="seg-study"><h2>Study tracker</h2><p class="muted" id="studyInfo"></p><button type="button" class="secondary add-btn" onclick="toggleForm('studyForm',this)">+ Log study</button><form id="studyForm" class="collapse-form"><label>Topic<input required name="topic" placeholder="AWS MLA-C02"></label><label>Minutes today<input required name="minutes" type="number" min="1" value="30"></label><button>Log study</button></form></div>
 </section>
 <section id="tab-money"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Money</div><div class="page-sub">Your Personal Accountant</div></div></div>
-  <div class="card"><div class="month-row"><button class="secondary" onclick="shiftMonth(-1)">‹ Prev</button><strong id="monthLabel"></strong><button class="secondary" onclick="shiftMonth(1)">Next ›</button></div></div>
+  <div class="month-row" style="margin:4px 2px 10px"><button class="secondary" onclick="shiftMonth(-1)">‹ Prev</button><strong id="monthLabel"></strong><button class="secondary" onclick="shiftMonth(1)">Next ›</button></div>
   <div class="grid">
     <div class="card"><h2>Income</h2><div class="big" id="moneyIn">$0</div></div>
     <div class="card"><h2>Expenses</h2><div class="big" id="moneyOut">$0</div></div>
@@ -364,28 +389,29 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
   <div class="card"><h2>Entries</h2><p class="muted" id="moneyCount"></p><div id="moneyList"></div><button type="button" class="secondary add-btn" onclick="toggleForm('moneyForm',this)">+ Add entry</button><form id="moneyForm" class="collapse-form"><label>Type<select name="type"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>What?<input required name="name" placeholder="Groceries / Salary"></label><label>Amount $<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Salary</option><option>Other</option></select></label><label>Date<input required name="date" type="date"></label><button>Add entry</button></form></div>
   <div class="card"><h2>J.A.R.V.I.S. Accountant Says</h2><div id="moneyAdvice"></div></div>
   <div class="card"><h2>Monthly budgets</h2><div id="budgetList"></div><button type="button" class="secondary add-btn" onclick="toggleForm('budgetForm',this)">+ Set budget</button><form id="budgetForm" class="collapse-form"><label>Category<select name="category"><option>Food</option><option>Rent</option><option>Transport</option><option>Bills</option><option>Shopping</option><option>Health</option><option>Study</option><option>Other</option></select></label><label>Limit $<input required name="limit" type="number" min="1" placeholder="300"></label><button>Set budget</button></form></div>
-  <div class="card"><h2>Bills & expenses</h2><p class="muted">JARVIS warns you before a bill is due, again on the due day, and moves it to its next cycle when you mark it paid — monthly, every 3 or 6 months, yearly, or one-time. For big bills like car insurance, set warn days to 14.</p><div id="billList"></div>
+  <div class="card"><h2>Bills & expenses</h2><p class="muted">JARVIS warns before a bill is due and moves it to its next cycle when paid. Tap a bill for actions.</p><div id="billList"></div>
   <button type="button" class="secondary add-btn" onclick="toggleForm('billForm',this)">+ Add bill</button><form id="billForm" class="collapse-form"><label>Bill name<input required name="name" placeholder="Phone bill"></label><label>Amount<input required name="amount" type="number" min="0" step="0.01" placeholder="50"></label><label>Next due date<input required name="nextDue" type="date"></label><label>Repeats<select name="repeatMonths"><option value="1">Monthly</option><option value="3">Every 3 months</option><option value="6">Every 6 months</option><option value="12">Yearly</option><option value="0">One-time</option></select></label><label>Warn days before<input name="warnDays" type="number" min="0" value="3"></label><label>Category<input name="category" placeholder="Utilities"></label><button>Add bill</button></form></div>
   
 </section>
 
 <section id="tab-ai"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">AI Console</div><div class="page-sub">Talk to JARVIS</div></div></div>
-  <div class="card chat-card"><h2>Talk to JARVIS</h2><p class="muted">Ask about your day, routines, bills, or tasks. Example: “What is due today?” or “Add head bath every 3 days”.</p>
-  <div class="actions" style="justify-content:flex-start;margin:10px 0"><button class="secondary" onclick="quickPrompt('How is the weather today?')">Weather</button><button class="secondary" onclick="quickPrompt('What is due today?')">Due today</button><button class="secondary" onclick="quickPrompt('What bills are coming up?')">Bills</button><button class="secondary" onclick="quickPrompt('How is my money this month?')">Money</button><button class="secondary" onclick="quickPrompt('Search ')">Search</button><button class="secondary" onclick="quickPrompt('Suggest head bath frequency')">Suggest</button><button class="secondary" onclick="speechSynthesis.cancel()">Stop voice</button></div>
+  <div class="card chat-card"><h2>Talk to JARVIS</h2><p class="muted">Ask anything, or tell JARVIS to add an entry, reminder, routine, or bill.</p>
+  <div class="quick-row"><button class="secondary" onclick="quickPrompt('How is the weather today?')">Weather</button><button class="secondary" onclick="quickPrompt('What is due today?')">Due today</button><button class="secondary" onclick="quickPrompt('What bills are coming up?')">Bills</button><button class="secondary" onclick="quickPrompt('How is my money this month?')">Money</button><button class="secondary" onclick="quickPrompt('Search ',true)">Search</button><button class="secondary" onclick="quickPrompt('Suggest head bath frequency')">Suggest</button><button class="secondary" id="stopVoiceBtn" style="display:none" onclick="window.jarvisStopConversation?window.jarvisStopConversation():speechSynthesis.cancel()">Stop voice</button></div>
   <div id="chatLog" class="chat-log"><div class="bubble jarvis">Good day. I am JARVIS. Ask me what is due, or tell me to add a routine, bill, or task.</div></div>
   <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask JARVIS anything…" autocomplete="off"><button type="button" class="secondary" id="micBtn" title="Voice"><svg viewBox="0 0 48 48" class="mic-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"><rect x="19" y="7" width="10" height="20" rx="5"/><path d="M13 22a11 11 0 0 0 22 0"/><line x1="24" y1="33" x2="24" y2="41"/><line x1="17" y1="41" x2="31" y2="41"/></g></svg></button><button>Send</button></form></div>
 </section>
 
 <section id="tab-setup"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">System Settings</div><div class="page-sub">Configuration · Make JARVIS yours</div></div></div>
   <div class="card"><h2>Notifications</h2><p class="muted" id="notifStatus">Not enabled yet.</p><div class="actions" style="justify-content:flex-start"><button id="enableNotif">Enable notifications</button></div></div>
-  <div class="card"><h2>Sample data</h2><p class="muted">Load example routine, bill, and task to see how JARVIS works.</p><button class="secondary" id="sampleBtn">Load sample data</button> <button class="danger" id="clearSampleBtn">Clear sample data</button><p class="muted">Sample items are marked and can be cleared without touching your real data.</p></div>
-  <div class="card"><h2>Settings</h2><p class="muted">Answer these once and JARVIS becomes yours. You can change everything later.</p>
-  <form id="setupForm"><label>What should JARVIS call you?<input name="name" placeholder="Your name"></label><label>Morning briefing time<input name="briefingTime" type="time" value="08:00"></label><label>Quiet hours start<input name="quietStart" type="time" value="22:00"></label><label>Quiet hours end<input name="quietEnd" type="time" value="07:00"></label><button>Save setup</button></form></div>
-  <div class="card"><h2>JARVIS Brain (free)</h2><p class="muted" id="brainStatus">No brain connected yet. JARVIS uses built-in commands.</p><p class="muted">Get a free key at aistudio.google.com → Get API key. Paste it here — it is stored only on this phone, never uploaded. Free-safe mode: your words go to Gemini; bills, money and tasks stay on this phone.</p><label>Gemini API key<input id="brainKey" type="password" placeholder="Paste key here" autocomplete="off"></label><div class="actions" style="justify-content:flex-start"><button id="brainSave" type="button">Connect brain</button><button id="brainRemove" type="button" class="danger">Remove key</button></div></div>
-  <div class="card"><h2>Voice & appearance</h2><label><input type="checkbox" id="voiceToggle" style="width:auto"> JARVIS speaks replies aloud</label><label>Accent color<select id="accentSel"><option value="#35d3ff">Cyan</option><option value="#ffb020">Orange</option><option value="#7CFC98">Green</option><option value="#c792ff">Purple</option></select></label></div>
+  <div class="card"><h2>Settings</h2><p class="muted" id="setupSummary">Answer these once and JARVIS becomes yours. You can change everything later.</p>
+  <div class="actions" style="justify-content:flex-start"><button class="secondary" id="setupEdit" type="button" style="display:none">Edit setup</button></div>
+  <form id="setupForm"><label>What should JARVIS call you?<input name="name" placeholder="Your name"></label><label>Morning briefing time<input name="briefingTime" type="time" value="08:00"></label><label>Quiet hours start<input name="quietStart" type="time" value="22:00"></label><label>Quiet hours end<input name="quietEnd" type="time" value="07:00"></label><div class="actions" style="justify-content:flex-start"><button>Save setup</button><button class="secondary" id="setupCancel" type="button" style="display:none">Cancel</button></div></form></div>
+  <div class="card"><h2>JARVIS Brain (free)</h2><p class="muted" id="brainStatus">No brain connected yet. JARVIS uses built-in commands.</p><div id="brainForm"><p class="muted">Get a free key at aistudio.google.com → Get API key. Paste it here — it is stored only on this phone, never uploaded. Free-safe mode: your words go to Gemini; bills, money and tasks stay on this phone.</p><label>Gemini API key<input id="brainKey" type="password" placeholder="Paste key here" autocomplete="off"></label></div><div class="actions" style="justify-content:flex-start"><button id="brainSave" type="button">Connect brain</button><button id="brainReplace" type="button" class="secondary" style="display:none">Replace key</button><button id="brainCancel" type="button" class="secondary" style="display:none">Cancel</button><button id="brainRemove" type="button" class="danger" style="display:none">Remove key</button></div></div>
+  <div class="card"><h2>Voice & appearance</h2><label><input type="checkbox" id="voiceToggle" style="width:auto"> JARVIS speaks replies aloud</label><label>JARVIS voice<select id="voiceSel"><option value="">Automatic — British male</option></select></label><div class="actions" style="justify-content:flex-start"><button class="secondary" id="voiceTestBtn" type="button">Test voice</button></div><p class="muted">Calm British delivery. If every voice sounds robotic, install English (UK) voice data in Android Settings → Accessibility → Text-to-speech output.</p><label>Accent color<select id="accentSel"><option value="#35d3ff">Cyan</option><option value="#ffb020">Orange</option><option value="#7CFC98">Green</option><option value="#c792ff">Purple</option></select></label></div>
   <div class="card"><h2>Your data</h2><p class="muted">Backup everything JARVIS knows, or restore it on a new phone.</p><div class="actions" style="justify-content:flex-start"><button id="exportBtn">Export backup</button><label class="secondary" style="display:inline-block;padding:10px 14px;border:1px solid #35d3ff66;border-radius:8px;cursor:pointer">Import backup<input type="file" id="importFile" accept=".json" style="display:none"></label></div></div>
   <div class="card"><h2>App update</h2><p class="muted">Pull down from the top of any page to refresh, or tap below.</p><button id="updateBtn">Check for update</button></div>
-  <div class="card"><h2>Coming modules</h2><p><span class="pill">Job search</span> <span class="pill">Study & certs</span> <span class="pill">Email alerts</span> <span class="pill">Weather</span> <span class="pill">Voice chat</span> <span class="pill">Documents & renewals</span></p><p class="muted">Each module is added one step at a time, after the core app is installed and notifications are tested.</p></div>
+  <div class="card"><h2>Sample data</h2><p class="muted">Load example routine, bill, and task to see how JARVIS works.</p><button class="secondary" id="sampleBtn">Load sample data</button> <button class="danger" id="clearSampleBtn">Clear sample data</button><p class="muted">Sample items are marked and can be cleared without touching your real data.</p></div>
+  <div class="card"><h2>Coming modules</h2><p><span class="pill">Job search</span> <span class="pill">Email alerts</span> <span class="pill">Calendar</span> <span class="pill">Documents & renewals</span> <span class="pill">Smart home</span></p><p class="muted">Each module is added one step at a time, only when you choose it.</p></div>
 </section>
 </main></div>
 <nav><button data-tab="today" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Today</span></button><button data-tab="routines" style="position:relative"><i class="badge" id="badge-routines"></i><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><span>Routines</span></button><button data-tab="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/></svg><span>AI</span></button><button data-tab="tasks" style="position:relative"><i class="badge" id="badge-tasks"></i><svg viewBox="0 0 24 24"><path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M13 20h7M4 20l2 2 4-4"/></svg><span>Tasks</span></button><button data-tab="money" style="position:relative"><i class="badge" id="badge-money"></i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.3-4.3 2-5.3.8"/></svg><span>Money</span></button>
@@ -425,25 +451,26 @@ function alertOnce(key){state.notified=state.notified||{};const today=isoDate(ne
 function markNotified(key){state.notified=state.notified||{};state.notified[key]=isoDate(new Date());save()}
 function checkAlerts(){if(!('Notification' in window)||Notification.permission!=='granted')return;state.routines.forEach(r=>{const due=routineDue(r);const d=daysUntil(due);if(d<=0&&timeReached(r.notifyTime))notifyOnce('routine:'+r.id+':'+isoDate(due),'JARVIS: '+routineLabel(r),d===0?'Due today.':'Overdue — time to do it today.')});state.bills.forEach(b=>{const due=billDue(b);const d=daysUntil(due);if(d<=Number(b.warnDays??3))notifyOnce('bill:'+b.id+':'+isoDate(due),'JARVIS: bill coming up',`${b.name} is due ${d===0?'today':d<0?(-d)+' day(s) ago':'in '+d+' day(s)'}. Get ready.`)});state.tasks.filter(t=>!t.done).forEach(t=>{if(daysUntil(t.date)<=0&&timeReached(t.time))notifyOnce('task:'+t.id+':'+t.date,'JARVIS reminder','Hey Boss, it is time: '+t.title,{data:{taskId:t.id},actions:[{action:'done',title:'Done'},{action:'later',title:'Remind me later'}]})})}
 function render(){
- $('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ $('#todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  const titles=['Sir','Boss','Sir','Chief'];const name=state.setup.name||titles[Math.floor(Date.now()/3600000)%titles.length];const h=new Date().getHours();$('#greeting').textContent=`Good ${h<12?'morning':h<18?'afternoon':'evening'}${name?', '+name:''}. Here is your day.`;
  const dueRoutines=state.routines.filter(r=>daysUntil(routineDue(r))<=0);
  const dueTasks=state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0);
  const soonBills=state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3));
- const pad=n=>String(n).padStart(2,'0');$('#dueCount').textContent=pad(dueRoutines.length+dueTasks.length);$('#billCount').textContent=pad(soonBills.length);const ds=document.getElementById('dueSub');if(ds)ds.textContent=(dueRoutines.length+dueTasks.length)?(dueRoutines.length+dueTasks.length)+' require attention':'All clear';const bs=document.getElementById('billSub');if(bs){const nb=state.bills.slice().sort((a,b)=>billDue(a)-billDue(b))[0];bs.textContent=nb?'Next: '+billDue(nb).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'No bills'}const bl=document.getElementById('briefingLines');if(bl)bl.innerHTML=`<div class="brief-line"><span class="bi">✓</span><span>${dueTasks.length+dueRoutines.length} tasks scheduled for today</span></div>`+`<div class="brief-line"><span class="bi">▭</span><span>${soonBills.length?soonBills.length+' upcoming payment(s) need attention':'No upcoming payments need attention'}</span></div>`+`<div class="brief-line"><span class="bi">◐</span><span>Weather briefing available</span></div>`;
- $('#notifStatus').textContent=('Notification' in window)?('Permission: '+Notification.permission):'Notifications are not supported in this browser.';
+ const pad=n=>String(n).padStart(2,'0');$('#dueCount').textContent=pad(dueRoutines.length+dueTasks.length);$('#billCount').textContent=pad(soonBills.length);const ds=document.getElementById('dueSub');if(ds)ds.textContent=(dueRoutines.length+dueTasks.length)?(dueRoutines.length+dueTasks.length)+' require attention':'All clear';const bs=document.getElementById('billSub');if(bs){const nb=state.bills.slice().sort((a,b)=>billDue(a)-billDue(b))[0];bs.textContent=nb?'Next: '+billDue(nb).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'No bills'}const bl=document.getElementById('briefingLines');const wEl=document.getElementById('weather');const wTxt=wEl&&wEl.textContent&&wEl.textContent!=='Local conditions'?wEl.textContent:'';if(bl)bl.innerHTML=`<div class="brief-line"><span class="bi">✓</span><span>${dueTasks.length+dueRoutines.length?dueTasks.length+dueRoutines.length+' item(s) due today':'Nothing due today'}</span></div>`+`<div class="brief-line"><span class="bi">▭</span><span>${soonBills.length?soonBills.length+' upcoming payment(s) need attention':'No upcoming payments need attention'}</span></div>`+(wTxt?`<div class="brief-line"><span class="bi">◐</span><span>${esc(wTxt)}</span></div>`:'');const rp=document.getElementById('readyPill');if(rp){const att=dueTasks.length+dueRoutines.length+soonBills.length;rp.textContent=att?'ATTENTION':'READY';rp.style.background=att?'#4A2E0B':'#0B3D2E';rp.style.color=att?'#FFB547':'#2EE66B'}
+ const _np=('Notification' in window)?Notification.permission:'unsupported';$('#notifStatus').textContent=_np==='granted'?'Notifications are on, Sir.':_np==='denied'?'Notifications are blocked in your browser settings.':_np==='unsupported'?'Notifications are not supported in this browser.':'Not enabled yet.';const _en=document.getElementById('enableNotif');if(_en)_en.style.display=_np==='granted'?'none':'';
  const lines=[];
  dueRoutines.forEach(r=>lines.push(`<div class="item"><div><span class="dot ${daysUntil(routineDue(r))<0?'over':'warn'}"></span><strong>${esc(r.name)}</strong><br>${statusText(daysUntil(routineDue(r)))}</div><button onclick="doneRoutine('${r.id}')">Done</button></div>`));
  dueTasks.forEach(t=>lines.push(`<div class="item"><div><span class="dot ${daysUntil(t.date)<0?'over':'warn'}"></span><strong>${esc(t.title)}</strong><br>${statusText(daysUntil(t.date))}</div><button onclick="doneTask('${t.id}')">Done</button></div>`));
  soonBills.forEach(b=>lines.push(`<div class="item"><div><span class="dot warn"></span><strong>${esc(b.name)}</strong> — $${Number(b.amount).toFixed(2)}<br>${statusText(daysUntil(billDue(b)))} · ${fmt(billDue(b))}</div><button onclick="paidBill('${b.id}')">Paid</button></div>`));
 
- $('#briefing').innerHTML=lines.length?lines.join(''):'<p class="muted">All clear. Add a routine, bill, or task and JARVIS will watch it for you.</p>';
+ $('#briefing').innerHTML=lines.length?lines.join(''):'';
  $('#routineList').innerHTML=state.routines.length?state.routines.map(r=>{const d=daysUntil(routineDue(r));const cls=d<0?'over':d===0?'warn':'';const due=routineDue(r).toLocaleDateString(undefined,{month:'short',day:'numeric'});return `<div class="item slim-row" onclick="this.classList.toggle('open')"><span class="ring ${cls}" style="--p:${d<0?100:Math.max(0,Math.min(100,Math.round((r.interval-d)/r.interval*100)))}"><b>${d<0?'!':d+'d'}</b></span><span class="e-name"><strong>${esc(routineLabel(r))}</strong></span><span class="muted">${due}</span><span class="e-actions"><button onclick="event.stopPropagation();doneRoutine('${r.id}')">Done today</button><button class="secondary" onclick="event.stopPropagation();editItem('routines','${r.id}')">Edit</button><button class="danger" onclick="event.stopPropagation();removeItem('routines','${r.id}')">Delete</button></span></div>`}).join(''):'<p class="empty">No routines yet, Sir.</p>';
  $('#billList').innerHTML=state.bills.length?state.bills.slice().sort((a,b)=>billDue(a)-billDue(b)).map(b=>{const d=daysUntil(billDue(b));const cls=d<0?'overdue':d<=Number(b.warnDays??3)?'warn':'';const due=billDue(b).toLocaleDateString(undefined,{month:'short',day:'numeric'});return `<div class="item slim-row ${cls}" onclick="this.classList.toggle('open')"><span class="e-name"><strong>${esc(b.name)}</strong></span><span class="muted">${due}</span><strong>$${Number(b.amount).toFixed(2)}</strong><span class="e-actions"><button onclick="event.stopPropagation();paidBill('${b.id}')">Paid</button><button class="secondary" onclick="event.stopPropagation();editItem('bills','${b.id}')">Edit</button><button class="danger" onclick="event.stopPropagation();removeItem('bills','${b.id}')">Delete</button></span></div>`}).join(''):'<p class="empty">No bills yet, Boss.</p>';
  const taskRow=t=>{const due=parseLocalDate(t.date).toLocaleDateString(undefined,{month:'short',day:'numeric'});return `<div class="item slim-row" onclick="this.classList.toggle('open')"><span class="dot ${t.done?'ok':daysUntil(t.date)<0?'over':daysUntil(t.date)===0?'warn':''}"></span><span class="e-name"><strong>${t.done?'<s>':''}${esc(t.title)}${t.done?'</s>':''}</strong></span><span class="muted">${due}${t.time?' '+t.time:''}</span><span class="e-actions">${t.done?'':`<button onclick="event.stopPropagation();doneTask('${t.id}')">Done</button>`}<button class="secondary" onclick="event.stopPropagation();editItem('tasks','${t.id}')">Edit</button><button class="danger" onclick="event.stopPropagation();removeItem('tasks','${t.id}')">Delete</button></span></div>`};
  const grp=(title,list)=>list.length?'<div class="group-title">'+title+'</div>'+list.map(taskRow).join(''):'';
  $('#taskList').innerHTML=state.tasks.length?(grp('Now',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0))+grp('Upcoming',state.tasks.filter(t=>!t.done&&daysUntil(t.date)>0))+grp('Completed',state.tasks.filter(t=>t.done))):'<p class="empty">No tasks yet, Sir.</p>';
  const f=$('#setupForm');Object.entries(state.setup).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});
+ if(typeof renderSetupForm==='function')renderSetupForm();
 }
 window.doneRoutine=id=>{const r=state.routines.find(x=>x.id===id);if(!r)return;if(r.alternate&&r.alternate.length){const idx=r.lastProduct?(r.alternate.indexOf(r.lastProduct)+1)%r.alternate.length:0;r.lastProduct=r.alternate[idx]}r.lastDone=isoDate(new Date());save();render()};
 window.paidBill=id=>{const b=state.bills.find(x=>x.id===id);if(!b)return;const n=new Date();const due=billDue(b);const pf=isoDate(due);if(b.paidFor!==pf){state.money=state.money||[];state.money.push({id:crypto.randomUUID(),type:'expense',name:b.name,amount:Number(b.amount),category:'Bills',date:isoDate(n)});b.paidFor=pf}b.lastPaid=isoDate(n);const rm=repeatMonths(b);if(rm===0){state.bills=state.bills.filter(x=>x.id!==id)}else{b.nextDue=isoDate(addMonthsClamped(due,rm));b.dueDay=parseLocalDate(b.nextDue).getDate()}save();try{renderMoney()}catch(e){}render()};
@@ -455,8 +482,9 @@ function showTab(tab,push=true){
  $$('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
  $$('main section').forEach(sec=>sec.classList.toggle('active',sec.id==='tab-'+tab));
  if(push)history.pushState({tab},'','#'+tab);
- document.body.classList.toggle('on-home',tab==='today');window.scrollTo(0,0);
+ document.body.classList.toggle('on-home',tab==='today');window.scrollTo(0,0);const wrap=document.getElementById('scrollWrap');if(wrap)wrap.scrollTop=0;
 }
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.__taskActionHash=(location.hash.match(/#task-(?:done|snooze)=.+/)||[])[0]||'';const startTab=(location.hash||'#today').slice(1);const validTabs=['today','routines','bills','tasks','money','ai','setup'];const initialTab=validTabs.includes(startTab)?startTab:'today';history.replaceState({tab:initialTab},'','#'+initialTab);showTab(initialTab,false);
 window.addEventListener('popstate',e=>{showTab((e.state&&e.state.tab)||'today',false)});
 $$('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -464,13 +492,35 @@ $$('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 $('#routineForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.routines.push({id:crypto.randomUUID(),name:f.get('name'),interval:Number(f.get('interval')),lastDone:f.get('lastDone'),notifyTime:f.get('notifyTime')});save();try{checkAlerts()}catch(e){};e.target.reset();render();toast()};
 $('#billForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.bills.push({id:crypto.randomUUID(),name:f.get('name'),amount:Number(f.get('amount')),nextDue:f.get('nextDue'),dueDay:parseLocalDate(f.get('nextDue')).getDate(),repeatMonths:Number(f.get('repeatMonths')),warnDays:Number(f.get('warnDays')),category:f.get('category')});save();try{checkAlerts()}catch(e){};e.target.reset();render()};
 $('#taskForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.tasks.push({id:crypto.randomUUID(),title:f.get('title'),date:f.get('date'),time:f.get('time'),priority:f.get('priority'),done:false});save();try{checkAlerts()}catch(e){};e.target.reset();render()};
-$('#setupForm').onsubmit=e=>{e.preventDefault();state.setup=Object.fromEntries(new FormData(e.target));save();render();alert('Setup saved. JARVIS is now personal.')};
+let setupEditing=false;
+function fmtTime12(hm){if(!hm)return'';const[a,b]=String(hm).split(':').map(Number);const ap=a>=12?'PM':'AM';return ((a%12)||12)+':'+String(b||0).padStart(2,'0')+' '+ap}
+function renderSetupForm(){
+ const saved=!!(state.setup.name||state.setup.briefingTime||state.setup.quietStart||state.setup.quietEnd);
+ const form=$('#setupForm'),summary=$('#setupSummary'),editBtn=$('#setupEdit'),cancelBtn=$('#setupCancel');
+ if(form)form.style.display=!saved||setupEditing?'':'none';
+ if(editBtn)editBtn.style.display=saved&&!setupEditing?'':'none';
+ if(cancelBtn)cancelBtn.style.display=saved&&setupEditing?'':'none';
+ if(summary)summary.textContent=saved?`JARVIS calls you ${state.setup.name||'Sir / Boss / Chief'} · Briefing ${fmtTime12(state.setup.briefingTime||'08:00')} · Quiet ${fmtTime12(state.setup.quietStart||'22:00')}–${fmtTime12(state.setup.quietEnd||'07:00')}`:'Answer these once and JARVIS becomes yours. You can change everything later.';
+}
+$('#setupEdit').onclick=()=>{setupEditing=true;renderSetupForm();const n=$('#setupForm').elements.name;if(n)n.focus()};
+$('#setupCancel').onclick=()=>{setupEditing=false;render()};
+$('#setupForm').onsubmit=e=>{e.preventDefault();state.setup=Object.assign({},state.setup,Object.fromEntries(new FormData(e.target)));setupEditing=false;save();render();toast('Setup saved, Sir.')};
 document.getElementById('gearBtn').onclick=()=>showTab('setup');
 $('#enableNotif').onclick=async()=>{if('Notification' in window){await Notification.requestPermission();render();checkAlerts()}};
 $('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return isoDate(d)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',sample:true,interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',sample:true,amount:50,nextDue:ago(-3),repeatMonths:1,warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',sample:true,date:ago(0),time:'09:00',done:false});save();render()};
 
-function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.innerHTML='';const span=document.createElement('span');span.textContent=text;d.appendChild(span);const ts=document.createElement('div');ts.className='muted';ts.style.cssText='font-size:10px;margin-top:6px;letter-spacing:.12em';ts.textContent=(who==='jarvis'?'J.A.R.V.I.S.':'YOU')+' · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});d.appendChild(ts);$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;if(who==='jarvis'&&typeof speak==='function')speak(text)}
+function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.innerHTML='';const span=document.createElement('span');span.textContent=text;d.appendChild(span);const ts=document.createElement('div');ts.className='muted';ts.style.cssText='font-size:10px;margin-top:6px;letter-spacing:.12em';ts.textContent=(who==='jarvis'?'J.A.R.V.I.S.':'YOU')+' · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:true});d.appendChild(ts);$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;if(who==='jarvis'&&typeof speak==='function')speak(text)}
+// Clock questions are answered locally and instantly, never sent to the brain.
+window.jarvisClockReply=function(text){
+ const low=String(text||'').toLowerCase().trim();
+ if(/\b(due|bill|task|reminder|remind|meeting|appointment|routine|alarm)\b/.test(low))return null;
+ const now=new Date();
+ if(/\b(what(?:'s| is)?\s+(?:the\s+)?(?:current\s+)?time|what time is it|current time|tell me the time)\b/.test(low))return `It's ${now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}, Sir.`;
+ if(/\b(what(?:'s| is)?\s+(?:today'?s\s+)?date|what day is (?:it|today)|today'?s date)\b/.test(low))return `Today is ${now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}, Sir.`;
+ return null;
+};
 async function jarvisReply(q){
+ const clock=window.jarvisClockReply(q);if(clock)return clock;
  const text=q.toLowerCase();
  let m=text.match(/add (.+?) every (\d+) days?/);
  if(m){state.routines.push({id:crypto.randomUUID(),name:m[1].trim().replace(/\b\w/g,c=>c.toUpperCase()),interval:Number(m[2]),lastDone:isoDate(new Date()),notifyTime:'09:00'});save();render();return `Done. I added ${m[1].trim()} every ${m[2]} days and will notify you on the ideal day.`}
@@ -682,9 +732,12 @@ $('#moneyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);s
 
 // Group A pack v20: weather, dates, shopping, notes, study, budgets, voice, theme, backup
 state.dates=state.dates||[];state.shopping=state.shopping||[];state.notes=state.notes||[];state.study=state.study||[];state.budgets=state.budgets||{};
-function jarvisVoice(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/en[-_]GB/i.test(v.lang)&&/male|daniel|george|arthur|brian/i.test(v.name))||vs.find(v=>/google uk english male/i.test(v.name))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/google us english/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){return null}}
-function speakFluent(text){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const clean=text.replace(/https?:\S+/g,'').replace(/,/g,'');const u=new SpeechSynthesisUtterance(clean);const v=jarvisVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=1.05;u.pitch=0.9;speechSynthesis.speak(u)}catch(e){}}
-if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>jarvisVoice();
+// Calm, measured British delivery — the phone voice, tuned (no cloud voice).
+function voiceScore(v){let s=0;if(/en[-_]GB/i.test(v.lang))s+=60;else if(/^en/i.test(v.lang))s+=20;if(/\bmale\b|daniel|george|arthur|brian|ryan|thomas/i.test(v.name))s+=30;if(/female|zira|samantha|aria|jenny|libby|sonia/i.test(v.name))s-=40;if(/google/i.test(v.name))s+=8;return s}
+function jarvisVoice(){try{const vs=speechSynthesis.getVoices();if(state.setup.voiceName){const chosen=vs.find(v=>v.name===state.setup.voiceName);if(chosen)return chosen}return vs.filter(v=>/^en/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a))[0]||vs[0]||null}catch(e){return null}}
+function populateVoicePicker(){try{const sel=document.getElementById('voiceSel');if(!sel||!('speechSynthesis' in window))return;const cur=state.setup.voiceName||'';const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));sel.innerHTML='<option value="">Automatic — British male</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');sel.value=vs.some(v=>v.name===cur)?cur:''}catch(e){}}
+function speakFluent(text,after){try{if(!('speechSynthesis' in window)){if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoContinue)setTimeout(window.jarvisConvoContinue,350);return}if(window.jarvisConvoAbortRec)window.jarvisConvoAbortRec();if(window.jarvisConvoActive&&window.jarvisConvoShow)window.jarvisConvoShow('JARVIS is speaking…');speechSynthesis.cancel();const token=(window.__speechToken=(window.__speechToken||0)+1);const clean=String(text).replace(/https?:\S+/g,'').replace(/J\.A\.R\.V\.I\.S\./gi,'Jarvis').replace(/\s*[—–]\s*/g,', ').replace(/\s+/g,' ').trim();const v=jarvisVoice();const parts=(clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[clean]).map(p=>p.trim()).filter(Boolean);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=0.95;u.pitch=0.88;if(i===parts.length-1){const done=()=>{if(window.__speechToken!==token)return;if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoContinue)setTimeout(window.jarvisConvoContinue,350)};u.onend=done;u.onerror=done}speechSynthesis.speak(u)})}catch(e){}}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>populateVoicePicker();populateVoicePicker()}
 function speak(text){if(state.setup.voice)speakFluent(text)}
 async function loadWeather(){
  const el=$('#weather');if(!el)return;
@@ -694,7 +747,7 @@ async function loadWeather(){
  else show(38.98,-94.67);
 }
 function renderA(){
- const nd=state.dates.filter(d=>daysUntil(d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];const ndd=document.getElementById('nextDateDays');if(ndd)ndd.textContent=nd?daysUntil(nd.date)+' days':'—';const nds=document.getElementById('nextDateSub');if(nds)nds.textContent=nd?nd.name:'Next event';
+ const nd=state.dates.filter(d=>daysUntil(d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];const ndd=document.getElementById('nextDateDays');if(ndd)ndd.textContent=nd?daysUntil(nd.date):'—';const nds=document.getElementById('nextDateSub');if(nds)nds.textContent=nd?(daysUntil(nd.date)===0?'Today · ':daysUntil(nd.date)===1?'Tomorrow · ':daysUntil(nd.date)+' days · ')+nd.name:'No dates yet';
  $('#dateList').innerHTML=state.dates.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=>{const n=daysUntil(d.date);return '<div class="item"><span><strong>'+esc(d.name)+'</strong>'+(d.category?' ('+esc(d.category)+')':'')+' · '+fmt(d.date)+' · '+(n<0?Math.abs(n)+' days ago':n===0?'TODAY':'in '+n+' days')+'</span><button class="danger" onclick="delA(\'dates\',\''+d.id+'\')">Delete</button></div>'}).join('')||'<p class="muted">No important dates yet.</p>';
  $('#shopList').innerHTML=state.shopping.map(i=>'<div class="item"><span>'+(i.done?'<s>'+esc(i.name)+(i.qty?' × '+esc(i.qty):'')+'</s>':esc(i.name)+(i.qty?' × '+esc(i.qty):''))+'</span><div class="actions"><button onclick="toggleShop(\''+i.id+'\')">'+(i.done?'Undo':'Got it')+'</button><button class="danger" onclick="delA(\'shopping\',\''+i.id+'\')">Delete</button></div></div>').join('')||'<p class="muted">List is empty.</p>';
  $('#noteList').innerHTML=state.notes.slice().reverse().map(n=>'<div class="item"><span style="flex:1">'+esc(n.text)+'<br><span class="muted">'+n.date+'</span></span><div class="actions"><button class="secondary" onclick="editNote(\''+n.id+'\')">Edit</button><button class="danger" onclick="delA(\'notes\',\''+n.id+'\')">Delete</button></div></div>').join('')||'<p class="empty">No notes yet.</p>';
@@ -707,7 +760,7 @@ function renderA(){
  $('#budgetList').innerHTML=Object.entries(state.budgets).map(([c,lim])=>{const spent=cats[c]||0;const pct=Math.min(100,Math.round(spent/lim*100));
   return '<div class="item"><span><strong>'+c+'</strong>: $'+spent+' / $'+lim+' ('+pct+'%)'+(spent>lim?' — OVER BUDGET, Boss':'')+'<div class="progress '+(spent>lim?'over':pct>=80?'warn':'')+'"><span style="width:'+pct+'%"></span></div></span><button class="danger" onclick="delBudget(\''+c+'\')">Remove</button></div>'}).join('')||'<p class="muted">No budgets set. JARVIS will warn you before you overspend.</p>';
  const vt=$('#voiceToggle');if(vt)vt.checked=!!state.setup.voice;
- const ac=$('#accentSel');if(ac&&state.setup.accent){ac.value=state.setup.accent;document.documentElement.style.setProperty('--cyan',state.setup.accent)}
+ const ac=$('#accentSel');if(ac&&state.setup.accent){ac.value=state.setup.accent;applyAccent(state.setup.accent)}
 }
 window.delA=(k,id)=>{if(!confirm('Delete this item, Sir?'))return;state[k]=state[k].filter(x=>x.id!==id);save();render();renderA()};
 window.toggleShop=id=>{const i=state.shopping.find(x=>x.id===id);if(i)i.done=!i.done;save();renderA()};
@@ -719,8 +772,11 @@ $('#noteForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);st
 $('#studyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.study.push({id:crypto.randomUUID(),topic:f.get('topic'),minutes:Number(f.get('minutes')),date:isoDate(new Date())});save();e.target.reset();renderA()};
 $('#budgetForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.budgets[f.get('category')]=Number(f.get('limit'));save();e.target.reset();renderA()};
 $('#voiceToggle').onchange=e=>{state.setup.voice=e.target.checked;save();if(e.target.checked)speak('Voice online, Sir. I will speak my replies now.')};
-$('#accentSel').onchange=e=>{state.setup.accent=e.target.value;save();document.documentElement.style.setProperty('--cyan',e.target.value)};
-$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},state,{setup:Object.assign({},state.setup,{brainKey:undefined})}),null,2)],{type:'application/json'}));a.download='jarvis-backup.json';a.click()};
+$('#voiceSel').onchange=e=>{state.setup.voiceName=e.target.value;save();speakFluent('Good evening, Sir. All systems are online, and I am at your service.')};
+$('#voiceTestBtn').onclick=()=>speakFluent('Good evening, Sir. All systems are online, and I am at your service.');
+function applyAccent(v){const map={'#35d3ff':['#36CFFF','#77D6FF','#A6E6FF'],'#ffb020':['#F39A43','#FFB547','#FFD29A'],'#7CFC98':['#42D9A1','#7CFC98','#B8FFD9'],'#c792ff':['#c792ff','#d8b4fe','#eadcff']};const s=map[v]||map['#35d3ff'];const r=document.documentElement.style;r.setProperty('--cyan',s[0]);r.setProperty('--ice',s[1]);r.setProperty('--highlight',s[2])}
+$('#accentSel').onchange=e=>{state.setup.accent=e.target.value;save();applyAccent(e.target.value)};
+$('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},state,{setup:Object.assign({},state.setup,{brainKey:undefined,brainVerified:undefined})}),null,2)],{type:'application/json'}));a.download='jarvis-backup.json';a.click()};
 $('#importFile').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const data=JSON.parse(t);if(!data||typeof data!=='object'||!Array.isArray(data.routines))throw 0;if(!confirm('Import will REPLACE current JARVIS data. Continue, Sir?'))return;state=data;save();render();renderMoney();renderA();alert('Backup restored, Sir.')}catch(err){alert('That file is not a valid JARVIS backup. Nothing was changed.')}})};
 loadWeather();renderA();
 
@@ -751,7 +807,8 @@ window.addEventListener('offline',()=>setCore('warning','OFFLINE'));window.addEv
 
 
 window.shiftMonth=d=>{window._showAllMoney=false;const cur=window._moneyMonth||isoDate(new Date()).slice(0,7);const dt=new Date(cur+'-02');dt.setMonth(dt.getMonth()+d);window._moneyMonth=isoDate(dt).slice(0,7);renderMoney();renderA()};
-window.quickPrompt=q=>{$('#chatInput').value=q;$('#chatForm').requestSubmit()};
+window.quickPrompt=(q,fillOnly)=>{const i=$('#chatInput');i.value=q;if(fillOnly){i.focus()}else $('#chatForm').requestSubmit()};
+setInterval(()=>{const b=document.getElementById('stopVoiceBtn');if(b)b.style.display=(window.jarvisConvoActive||('speechSynthesis' in window&&speechSynthesis.speaking))?'':'none'},600);
 window.editItem=(kind,id)=>{const x=state[kind].find(i=>i.id===id);if(!x)return;
  if(kind==='routines'){const n=prompt('Routine name',x.name);if(n)x.name=n;const iv=prompt('Every how many days?',x.interval);if(iv&&+iv>0)x.interval=+iv}
  if(kind==='bills'){const n=prompt('Bill name',x.name);if(n)x.name=n;const a=prompt('Amount $',x.amount);if(a&&+a>=0)x.amount=+a;const nd=prompt('Next due date (YYYY-MM-DD)',x.nextDue||isoDate(billDue(x)));if(nd&&/^\d{4}-\d{2}-\d{2}$/.test(nd)){x.nextDue=nd;x.dueDay=parseLocalDate(nd).getDate()}const rm=prompt('Repeats every how many months? 1=monthly, 3, 6, 12=yearly, 0=one-time',repeatMonths(x));if(rm!==null&&[0,1,3,6,12].includes(+rm))x.repeatMonths=+rm;const wd=prompt('Warn days before',x.warnDays??3);if(wd&&+wd>=0)x.warnDays=+wd}
@@ -759,7 +816,7 @@ window.editItem=(kind,id)=>{const x=state[kind].find(i=>i.id===id);if(!x)return;
  save();render()};
 
 
-window.toast=msg=>{const t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:300;background:#102337;color:#A6E6FF;border:1px solid #36CFFF88;border-radius:99px;padding:10px 18px;font-size:13px;letter-spacing:.06em;box-shadow:0 0 20px #36CFFF44';document.body.appendChild(t);setTimeout(()=>t.remove(),2400)};
+window.toast=msg=>{const t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:50%;bottom:150px;transform:translateX(-50%);max-width:92vw;text-align:center;z-index:300;background:#102337;color:#A6E6FF;border:1px solid #36CFFF88;border-radius:99px;padding:10px 18px;font-size:13px;letter-spacing:.06em;box-shadow:0 0 20px #36CFFF44';document.body.appendChild(t);setTimeout(()=>t.remove(),2400)};
 document.addEventListener('submit',()=>setTimeout(()=>toast('Saved, Sir.'),50),true);
 const cs=document.getElementById('clearSampleBtn');if(cs)cs.onclick=()=>{['routines','bills','tasks'].forEach(k=>state[k]=state[k].filter(x=>!x.sample));save();render();toast('Sample data cleared.')};
 window.editMoney=id=>{const m=state.money.find(x=>x.id===id);if(!m)return;const n=prompt('Description',m.name);if(n)m.name=n;const a=prompt('Amount $',m.amount);if(a&&+a>=0)m.amount=+a;save();renderMoney();renderA()};
@@ -798,7 +855,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  const cancel=()=>{if(timer)clearTimeout(timer)};
  btn.addEventListener('pointerdown',start);
  ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,cancel));
- btn.addEventListener('click',e=>{if(longPressed){e.stopImmediatePropagation();e.preventDefault();longPressed=false}},true);
+ btn.addEventListener('click',e=>{if(longPressed){e.stopImmediatePropagation();e.preventDefault();longPressed=false}else if(window.jarvisConvoActive&&window.jarvisStopConversation){e.stopImmediatePropagation();e.preventDefault();window.jarvisStopConversation()}},true);
  btn.addEventListener('contextmenu',e=>e.preventDefault());
  function say(t){speakFluent(t)}
  function parseAmount(s){const m=s.replace(/,/g,'').match(/\$?\s*(\d+(?:\.\d{1,2})?)\s*(?:dollars?|bucks?)?/i);if(m)return Number(m[1]);
@@ -810,6 +867,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    const low=text.toLowerCase();
    let amount=parseAmount(low); if(amount!==null&&amount<10&&/\$\d\.\d\d/.test(low)&&!/cent/.test(low)&&/\b(earnings|earning|income|salary|earned|expense|expenses|spent|paid|cost|bought)\b/.test(low))amount=Math.round(amount*100);
    const done=msg=>{save();try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}if(navigator.vibrate)navigator.vibrate([60,40,60]);say(msg)};
+   const clock=window.jarvisClockReply&&window.jarvisClockReply(text);if(clock){say(clock);return true}
    // Reminder / task: "remind me to unsubscribe Netflix on December 25" / "add task ... tomorrow at 7 pm"
    if(/\b(remind|reminder|notify me|alert me|ping me|wake me|tell me to|remember to|don'?t let me forget|add (a )?task|create (a )?task|set (a |an )?(reminder|alarm|task)|schedule)\b/.test(low)){
      let title=text.replace(/^.*?\b(?:set (?:a |an )?(?:reminder|alarm|task)|create (?:a )?reminder|add (?:a )?task|remind me|notify me|alert me|ping me|wake me|tell me|remember|schedule)\b\s*(?:to\s+)?/i,'').trim();
@@ -883,16 +941,69 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    done('Added, Boss: '+what+', '+amount+' dollars, today.');
    return true;
  };
+ // Conversation mode: long-press once, then JARVIS listens again after every reply.
+ let convoRec=null,convoTimer=null,convoWatchdog=null;
+ const convoPill=document.createElement('div');
+ convoPill.style.cssText='position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:290;background:#102337;color:#A6E6FF;border:1px solid #36CFFF;border-radius:99px;padding:10px 18px;font-size:13px;letter-spacing:.08em;box-shadow:0 0 20px #36CFFF66;display:none;max-width:92vw;text-align:center;cursor:pointer';
+ document.body.appendChild(convoPill);
+ convoPill.addEventListener('click',()=>{if(window.jarvisConvoActive&&window.jarvisStopConversation)window.jarvisStopConversation()});
+ const coreWrap=document.querySelector('.core-wrap');
+ if(coreWrap)coreWrap.addEventListener('click',()=>{if(window.jarvisConvoActive&&window.jarvisStopConversation)window.jarvisStopConversation()});
+ function convoShow(text){convoPill.textContent=text;convoPill.style.display=text?'block':'none'}
+ window.jarvisConvoShow=convoShow;
+ function convoClearTimers(){if(convoTimer)clearTimeout(convoTimer);if(convoWatchdog)clearTimeout(convoWatchdog);convoTimer=convoWatchdog=null}
+ window.jarvisConvoAbortRec=function(){if(convoRec){const r=convoRec;convoRec=null;try{r.onresult=r.onerror=r.onend=null;r.abort()}catch(e){}}};
+ function convoEnd(spoken){
+  window.jarvisConvoActive=false;convoClearTimers();window.jarvisConvoAbortRec();convoShow('');
+  try{setCore('idle','SYSTEMS ONLINE')}catch(e){}
+  if(spoken)say(spoken);
+ }
+ window.jarvisStopConversation=function(){
+  if(!window.jarvisConvoActive){try{speechSynthesis.cancel()}catch(e){}return}
+  window.jarvisConvoActive=false;convoClearTimers();window.jarvisConvoAbortRec();convoShow('');
+  try{speechSynthesis.cancel()}catch(e){}
+  try{setCore('idle','SYSTEMS ONLINE')}catch(e){}
+  try{toast('Conversation ended, Sir.')}catch(e){}
+ };
+ function convoListen(){
+  if(!window.jarvisConvoActive)return;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){convoEnd('Voice input is not supported in this browser yet, Sir.');return}
+  window.jarvisConvoAbortRec();convoClearTimers();
+  if(navigator.vibrate)navigator.vibrate(40);
+  try{setCore('listening','LISTENING')}catch(e){}
+  convoShow('● Listening — tap orb to stop');
+  const rec=new SR();convoRec=rec;rec.lang='en-US';rec.interimResults=false;
+  let heard=false;
+  convoTimer=setTimeout(()=>{if(window.jarvisConvoActive&&!heard)convoEnd('Standing by, Sir.')},8000);
+  rec.onerror=e=>{
+   if(convoRec!==rec||!window.jarvisConvoActive)return;
+   if(e&&(e.error==='no-speech'||e.error==='aborted'))convoEnd('Standing by, Sir.');
+   else convoEnd('Sorry Sir, I could not hear that. Standing by.');
+  };
+  rec.onresult=e=>{
+   if(convoRec!==rec||!window.jarvisConvoActive)return;
+   heard=true;convoClearTimers();convoRec=null;
+   const t=e.results[0][0].transcript.trim();
+   if(/^(stop|stop voice|stop listening|that'?s all|that is all|goodbye|bye|end conversation|never mind)[.!]?$/i.test(t)){convoEnd('Standing by, Sir.');return}
+   convoShow('JARVIS is thinking…');
+   try{setCore('thinking','THINKING')}catch(err){}
+   // Safety net: if a reply somehow produces no speech, listen again instead of hanging.
+   // Never reopen the mic while JARVIS is speaking, or it would hear itself.
+   const watchdog=()=>{if(!window.jarvisConvoActive||convoRec)return;if('speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending)){convoWatchdog=setTimeout(watchdog,5000);return}convoListen()};
+   convoWatchdog=setTimeout(watchdog,30000);
+   if(window.jarvisBrain)window.jarvisBrain(t,true);else window.jarvisAction(t);
+  };
+  try{rec.start()}catch(e){convoEnd('Sorry Sir, I could not open the microphone. Standing by.')}
+ }
+ window.jarvisConvoContinue=function(){if(window.jarvisConvoActive)convoListen()};
  window.voiceEntry=function(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){alert('Voice input is not supported in this browser yet, Sir.');return}
+  window.jarvisConvoActive=true;
+  try{speechSynthesis.cancel()}catch(e){}
   if(navigator.vibrate)navigator.vibrate(80);
-  try{setCore('listening','LISTENING')}catch(e){}
-  const rec=new SR();rec.lang='en-US';rec.interimResults=false;
-  rec.onend=()=>{try{setCore('idle','SYSTEMS ONLINE')}catch(e){}};
-  rec.onerror=()=>{say('Sorry Sir, I could not hear that.')};
-  rec.onresult=e=>{const t=e.results[0][0].transcript.trim();if(window.jarvisBrain)window.jarvisBrain(t,true);else window.jarvisAction(t)};
-  try{rec.start()}catch(e){}
+  convoListen();
  };
 })();
 </script>
@@ -908,17 +1019,48 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
 </script>
 
 <script>
-// JARVIS Brain v59: free Gemini, free-safe (words only, private data stays on phone)
+// JARVIS Brain v60: free Gemini, free-safe (words only, private data stays on phone)
 (function(){
- const status=()=>{const el=document.getElementById('brainStatus');if(el)el.textContent=state.setup.brainKey?'Brain connected, Sir. JARVIS understands any phrasing. Free-safe mode on.':'No brain connected yet. JARVIS uses built-in commands.'};
- const saveBtn=document.getElementById('brainSave'),rmBtn=document.getElementById('brainRemove'),keyIn=document.getElementById('brainKey');
- if(saveBtn)saveBtn.onclick=()=>{const k=keyIn.value.trim();if(!k){toast('Paste your key first, Sir.');return}state.setup.brainKey=k;save();keyIn.value='';status();toast('Brain connected, Sir.')};
- if(rmBtn)rmBtn.onclick=()=>{delete state.setup.brainKey;save();status();toast('Brain key removed, Boss.')};
+ let replacing=false;
+ const saveBtn=document.getElementById('brainSave'),rmBtn=document.getElementById('brainRemove'),keyIn=document.getElementById('brainKey'),formEl=document.getElementById('brainForm'),replaceBtn=document.getElementById('brainReplace'),cancelBtn=document.getElementById('brainCancel');
+ const status=()=>{
+  const el=document.getElementById('brainStatus');const connected=!!state.setup.brainKey;
+  if(el)el.textContent=!connected?'No brain connected yet. JARVIS uses built-in commands.':state.setup.brainVerified?'Brain connected and verified, Sir. JARVIS understands any phrasing. Free-safe mode on.':'Brain key saved, Sir. It will be verified on first use. Free-safe mode on.';
+  const showForm=!connected||replacing;
+  if(formEl)formEl.style.display=showForm?'':'none';
+  if(saveBtn)saveBtn.style.display=showForm?'':'none';
+  if(replaceBtn)replaceBtn.style.display=connected&&!replacing?'':'none';
+  if(cancelBtn)cancelBtn.style.display=connected&&replacing?'':'none';
+  if(rmBtn)rmBtn.style.display=connected?'':'none';
+ };
+ if(replaceBtn)replaceBtn.onclick=()=>{replacing=true;status();if(keyIn)keyIn.focus()};
+ if(cancelBtn)cancelBtn.onclick=()=>{replacing=false;if(keyIn)keyIn.value='';status()};
+ async function callGemini(key,prompt,json){
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json',temperature:0.2}:{temperature:0,maxOutputTokens:8}})});
+  if(!res.ok){const err=new Error('brain '+res.status);err.status=res.status;throw err}
+  return res.json();
+ }
+ if(saveBtn)saveBtn.onclick=async()=>{
+  const k=keyIn.value.trim();if(!k){toast('Paste your key first, Sir.');return}
+  saveBtn.disabled=true;const el=document.getElementById('brainStatus');if(el)el.textContent='Testing brain connection, Sir…';
+  try{
+   await callGemini(k,'Reply with only: OK',false);
+   state.setup.brainKey=k;state.setup.brainVerified=true;replacing=false;save();keyIn.value='';status();toast('Brain connected and verified, Sir.');
+  }catch(e){
+   if(e&&e.status===429){state.setup.brainKey=k;state.setup.brainVerified=true;replacing=false;save();keyIn.value='';status();toast('Key verified, Sir, but the free limit is reached today.')}
+   else if(e&&[400,401,403].includes(e.status)){replacing=!!state.setup.brainKey;status();toast('That key was rejected, Sir. Check you copied the whole key.')}
+   else{replacing=!!state.setup.brainKey;status();toast('Could not reach Gemini, Sir. Key not saved — try again online.')}
+  }
+  saveBtn.disabled=false;
+ };
+ if(rmBtn)rmBtn.onclick=()=>{delete state.setup.brainKey;delete state.setup.brainVerified;replacing=false;save();status();toast('Brain key removed, Boss.')};
  status();
  async function ask(text){
   const key=state.setup.brainKey;if(!key)return null;
-  const today=new Date().toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-  const prompt=`You are J.A.R.V.I.S., a personal assistant. Address the user as Sir or Boss. Today is ${today}. The user said: "${text}"
+  const now=new Date();
+  const today=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const timeNow=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  const prompt=`You are J.A.R.V.I.S., a personal assistant. Address the user as Sir or Boss. Today is ${today}. The current local time is ${timeNow}. If asked the time or date, use exactly that. The user said: "${text}"
 Decide if this is an action to record or a question/chat.
 Respond with ONLY valid JSON, no markdown:
 {"reply":"short spoken-style reply","action":null}
@@ -929,9 +1071,10 @@ or action one of:
 {"type":"routine","name":"Head bath","intervalDays":3}
 {"type":"bill","name":"Rent","amount":900,"dueDay":1,"repeatMonths":1}
 Rules: amount is a plain number of dollars. "one twenty five" means 125. If an action lacks an amount, action null and reply asks how much. Never invent amounts or dates not implied. Keep reply under 40 words.`;
-  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',temperature:0.2}})});
-  if(!res.ok)throw new Error('brain '+res.status);
-  const data=await res.json();
+  let data;
+  try{data=await callGemini(key,prompt,true)}
+  catch(e){if(e&&e.status===429&&!state.setup.brainVerified){state.setup.brainVerified=true;save();status()}throw e}
+  if(!state.setup.brainVerified){state.setup.brainVerified=true;save();status()}
   const txt=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
   return JSON.parse(txt);
  }
@@ -944,21 +1087,47 @@ Rules: amount is a plain number of dollars. "one twenty five" means 125. If an a
   else if(a.type==='bill'&&a.amount>0)window.jarvisAction('add bill '+(a.name||'Bill')+' '+a.amount+' due on the '+(a.dueDay||1));
  }
  window.jarvisBrain=async function(text,spoken){
+  const clock=window.jarvisClockReply&&window.jarvisClockReply(text);
+  if(clock){if(spoken){try{speakFluent(clock)}catch(e){}}else addBubble(clock);return}
   if(!state.setup.brainKey){window.jarvisAction(text);return}
   try{setCore('thinking','THINKING')}catch(e){}
   try{
    const r=await ask(text);
    if(r&&r.action)execute(r.action);
-   else if(r&&r.reply){if(spoken){try{speakFluent(r.reply)}catch(e){}try{toast(r.reply)}catch(e){}}else addBubble(r.reply)}
+   else if(r&&r.reply){if(spoken){try{speakFluent(r.reply)}catch(e){}}else addBubble(r.reply)}
    else throw new Error('empty');
   }catch(e){
-   // Brain unreachable: fall back to built-in commands, never lose the entry
-   if(spoken)window.jarvisAction(text);
-   else{try{const r=await jarvisReply(text);addBubble(r)}catch(err){addBubble('Brain unreachable, Sir. Built-in commands still work.')}}
+   // Limit / rejected key: say so plainly, then fall back so no entry is lost
+   const notice=e&&e.status===429?'Brain limit reached for today, Sir — built-in commands still work, and the brain returns after the daily reset.':e&&[400,401,403].includes(e.status)?'Brain key was rejected, Sir — check it in Settings. Built-in commands still work.':null;
+   if(spoken){if(notice){try{speakFluent(e.status===429?'Brain limit reached today, Sir. Built-in commands still work.':'Brain key rejected, Sir. Built-in commands still work.',()=>window.jarvisAction(text))}catch(err){window.jarvisAction(text)}}else window.jarvisAction(text)}
+   else{
+    if(notice)addBubble(notice);
+    try{const r=await jarvisReply(text);if(!notice||!/^I can help with routines/.test(r))addBubble(r)}catch(err){if(!notice)addBubble('Brain unreachable, Sir. Built-in commands still work.')}
+   }
   }
   try{setCore('idle','SYSTEMS ONLINE')}catch(e){}
  };
 })();
+</script>
+<script>
+// v60 layout: Tasks segmented tabs + Money collapsible sections
+window.showSeg=function(name){
+ ['tasks','shopping','notes','study'].forEach(s=>{const el=document.getElementById('seg-'+s);if(el)el.style.display=s===name?'':'none'});
+ document.querySelectorAll('.seg-bar button').forEach(b=>b.classList.toggle('active',b.dataset.seg===name));
+ try{state.setup.tasksSeg=name;save()}catch(e){}
+};
+showSeg((typeof state!=='undefined'&&state.setup.tasksSeg)||'tasks');
+document.querySelectorAll('#tab-money .card').forEach(card=>{
+ const h2=card.querySelector('h2');if(!h2)return;
+ const title=h2.textContent.trim();
+ if(!/Accountant|Monthly budgets|Bills & expenses/.test(title))return;
+ card.classList.add('collapse-card');
+ const body=document.createElement('div');body.className='collapse-body';
+ while(h2.nextSibling)body.appendChild(h2.nextSibling);
+ card.appendChild(body);
+ if(/Accountant|Monthly budgets/.test(title))card.classList.add('closed');
+ h2.addEventListener('click',()=>card.classList.toggle('closed'));
+});
 </script>
 </body>
 </html>
