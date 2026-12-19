@@ -482,7 +482,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 69</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 70</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -1295,8 +1295,8 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  };
  if(replaceBtn)replaceBtn.onclick=()=>{replacing=true;status();if(keyIn)keyIn.focus()};
  if(cancelBtn)cancelBtn.onclick=()=>{replacing=false;if(keyIn)keyIn.value='';status()};
- async function callGemini(key,prompt,json){
-  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json',temperature:0.2}:{temperature:0,maxOutputTokens:8}})});
+ async function callGemini(key,prompt,json,maxTokens){
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json',temperature:0.2}:{temperature:0.3,maxOutputTokens:maxTokens||8}})});
   if(!res.ok){const err=new Error('brain '+res.status);err.status=res.status;throw err}
   return res.json();
  }
@@ -1360,8 +1360,8 @@ Rules: amount is a plain number of dollars including cents; "thirty seven dollar
  window.jarvisBrainArticle=async function(title,text){
   const key=state.setup.brainKey;if(!key)return null;
   const prompt='Rewrite this news article as a readable newspaper story in 4 to 5 short paragraphs. Use only facts in the article text; never invent scores, numbers, quotes, or details. If the text is thin, write fewer paragraphs. Headline: '+title+'\n\nArticle text:\n'+String(text).slice(0,9000);
-  const d=await callGemini(key,prompt,false);
-  return d.candidates[0].content.parts.map(p=>p.text||'').join('').trim()||null;
+  const d=await callGemini(key,prompt,false,1400);
+  return d.candidates[0].content.parts.map(p=>p.text||'').join('').replace(/\*\*/g,'').trim()||null;
  };
  window.jarvisBrain=async function(text,spoken){
   const clock=window.jarvisClockReply&&window.jarvisClockReply(text);
@@ -1451,7 +1451,7 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
   if(/log in|sign up|create account|forgot password|enable javascript|are you a robot|captcha/i.test(article.slice(0,600)))throw new Error('garbled');
   return article;
  }
- function render(stories){(stories||[]).forEach(s=>{if(s.body&&/log in|sign up|onboarding/i.test(s.body.slice(0,800)))s.body=''})
+ function render(stories){(stories||[]).forEach(s=>{if(s.body&&(/log in|sign up|onboarding/i.test(s.body.slice(0,800))||s.body.length<200))s.body=''})
   if(!listEl)return;
   if(!stories||!stories.length){listEl.innerHTML='<p class="muted">No feed yet. Tap Refresh and JARVIS will gather the last 24 hours.</p>';return}
   listEl.innerHTML=stories.map((s,i)=>`<div class="news-item"><div class="news-meta"><span class="pill">${esc((CATS.find(c=>c.id===s.cat)||{}).label||s.cat)}${s.explore?' · Explore':''}</span><span class="muted">${esc(s.source||'')} · ${ago(s.ts)}</span></div><a class="news-title" href="${esc(s.url)}" target="_blank" rel="noopener" data-news-open="${i}">${esc(s.title)}</a><div class="news-body clamped" id="newsBody${i}">${s.body?s.body.split(/\n\s*\n/).map(par=>`<p>${esc(par)}</p>`).join(''):`<p>${esc(s.summary||'Tap Show more and JARVIS will fetch the full story.')}</p>`}</div><button type="button" class="news-expand" data-news-expand="${i}">Show more</button><div class="news-actions"><button type="button" class="secondary" data-news-more="${i}">More like this</button><button type="button" class="secondary" data-news-less="${i}">Less</button></div></div>`).join('');
