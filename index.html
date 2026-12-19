@@ -429,6 +429,9 @@ nav button.active{border-radius:16px}
 /* floating dock: complete outline visible */
 nav{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;border:1px solid #2A4A66;border-radius:24px;box-shadow:0 14px 34px #000c;padding-top:8px!important;padding-bottom:8px!important}
 #scrollWrap{padding-bottom:136px!important}
+input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2377D6FF' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:42px!important}
+/* seg labels centred in their capsule slots */
+.seg-bar button{display:flex!important;align-items:center;justify-content:center;text-align:center;padding-left:2px!important;padding-right:2px!important}
 /* v66 audit round 2 */
 .briefing-head,.brief-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .briefing-head h2,.brief-head h2{white-space:nowrap;font-size:15px!important}
@@ -478,7 +481,7 @@ input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webki
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 67</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 68</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -1447,7 +1450,7 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
   if(/log in|sign up|create account|forgot password|enable javascript|are you a robot|captcha/i.test(article.slice(0,600)))throw new Error('garbled');
   return article;
  }
- function render(stories){
+ function render(stories){(stories||[]).forEach(s=>{if(s.body&&/log in|sign up|onboarding/i.test(s.body.slice(0,800)))s.body=''})
   if(!listEl)return;
   if(!stories||!stories.length){listEl.innerHTML='<p class="muted">No feed yet. Tap Refresh and JARVIS will gather the last 24 hours.</p>';return}
   listEl.innerHTML=stories.map((s,i)=>`<div class="news-item"><div class="news-meta"><span class="pill">${esc((CATS.find(c=>c.id===s.cat)||{}).label||s.cat)}${s.explore?' · Explore':''}</span><span class="muted">${esc(s.source||'')} · ${ago(s.ts)}</span></div><a class="news-title" href="${esc(s.url)}" target="_blank" rel="noopener" data-news-open="${i}">${esc(s.title)}</a><div class="news-body clamped" id="newsBody${i}">${s.body?s.body.split(/\n\s*\n/).map(par=>`<p>${esc(par)}</p>`).join(''):`<p>${esc(s.summary||'Tap Show more and JARVIS will fetch the full story.')}</p>`}</div><button type="button" class="news-expand" data-news-expand="${i}">Show more</button><div class="news-actions"><button type="button" class="secondary" data-news-more="${i}">More like this</button><button type="button" class="secondary" data-news-less="${i}">Less</button></div></div>`).join('');
@@ -1502,9 +1505,9 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
   });
  }
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
- let refreshing=false;
+ let refreshing=false,refreshStarted=0;
  async function refresh(){
-  if(refreshing)return;refreshing=true;
+  if(refreshing&&Date.now()-refreshStarted<75000)return;refreshing=true;refreshStarted=Date.now();
   const btn=document.getElementById('newsRefresh');
   const totalSteps=9;let step=0;
   const progress=label=>{step++;const pct=Math.round(step/totalSteps*100);if(statusEl)statusEl.textContent='Gathering the last 24 hours, Sir… '+pct+'%';if(btn){btn.disabled=true;btn.textContent='Gathering… '+pct+'%'}};
