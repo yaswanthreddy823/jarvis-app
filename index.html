@@ -409,13 +409,29 @@ header{padding-top:6px}
 .briefing-title{font-size:15px!important;letter-spacing:.03em}
 nav button{min-height:0!important;padding:6px 2px!important}
 nav button.active{border-radius:14px}
+
 #gearBtn{width:38px;height:38px;top:10px;right:10px;opacity:.92}
+/* v64 phone-width fixes */
+#scrollWrap{padding-bottom:124px!important}
+nav{padding-left:12px!important;padding-right:12px!important}
+nav button{height:56px;align-self:center}
+nav button.active{border-radius:16px}
+#gearBtn{position:absolute}
+.home-icon{display:inline-block;overflow:visible;margin-right:4px}
+.page-sub{white-space:nowrap;font-size:10px!important;letter-spacing:.08em}
+.seg-bar button{flex:1 1 0;min-width:0}
+.actions>button,.actions>label{white-space:nowrap;font-size:11px!important;padding-left:8px!important;padding-right:8px!important}
+#tab-routines .card,#tab-tasks .card{min-height:180px}
+/* floating dock: complete outline visible */
+nav{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;border:1px solid #2A4A66;border-radius:24px;box-shadow:0 14px 34px #000c;padding-top:8px!important;padding-bottom:8px!important}
+#scrollWrap{padding-bottom:136px!important}
+
 
 
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 63</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 64</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -467,7 +483,7 @@ nav button.active{border-radius:14px}
   <div class="card chat-card"><p class="muted">Ask anything, or tell JARVIS to add an entry, reminder, routine, or bill.</p>
   <div class="quick-row"><button class="secondary" onclick="quickPrompt('How is the weather today?')">Weather</button><button class="secondary" onclick="quickPrompt('What is due today?')">Due today</button><button class="secondary" onclick="quickPrompt('What bills are coming up?')">Bills</button><button class="secondary" onclick="quickPrompt('How is my money this month?')">Money</button><button class="secondary" onclick="quickPrompt('Search ',true)">Search</button><button class="secondary" onclick="quickPrompt('Suggest head bath frequency')">Suggest</button><button class="secondary" id="stopVoiceBtn" style="display:none" onclick="window.jarvisStopConversation?window.jarvisStopConversation():speechSynthesis.cancel()">Stop voice</button></div>
   <div id="chatLog" class="chat-log"><div class="bubble jarvis">Good day. I am JARVIS. Ask me what is due, or tell me to add a routine, bill, or task.</div></div>
-  <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask JARVIS anything…" autocomplete="off"><button type="button" class="secondary" id="micBtn" title="Voice"><svg viewBox="0 0 48 48" class="mic-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"><rect x="19" y="7" width="10" height="20" rx="5"/><path d="M13 22a11 11 0 0 0 22 0"/><line x1="24" y1="33" x2="24" y2="41"/><line x1="17" y1="41" x2="31" y2="41"/></g></svg></button><button>Send</button></form></div>
+  <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask JARVIS…" autocomplete="off"><button type="button" class="secondary" id="micBtn" title="Voice"><svg viewBox="0 0 48 48" class="mic-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"><rect x="19" y="7" width="10" height="20" rx="5"/><path d="M13 22a11 11 0 0 0 22 0"/><line x1="24" y1="33" x2="24" y2="41"/><line x1="17" y1="41" x2="31" y2="41"/></g></svg></button><button>Send</button></form></div>
 </section>
 
 <section id="tab-setup"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">System Settings</div><div class="page-sub">Configuration · Make JARVIS yours</div></div></div>
