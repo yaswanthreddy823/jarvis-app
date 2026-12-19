@@ -351,10 +351,60 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 .news-actions{display:flex;gap:8px;margin-top:8px}.news-actions button{flex:1;padding:7px 10px!important;font-size:12px}
 .chip{margin:4px 4px 4px 0;padding:8px 12px!important;font-size:12px;background:#0E2C47;color:#8FB6D6;border:1px solid #2A4A66}
 .chip.on{background:linear-gradient(180deg,#77D6FF,#36CFFF);color:#032033;border-color:#A6E6FF}
+#interestChips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#interestChips .chip{margin:0;width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;border-radius:14px;line-height:1.25}
+#interestChips .chip .w{flex:none;font-weight:800;font-size:11px;padding:2px 7px;border-radius:999px;background:rgba(3,32,51,.16)}
+#interestChips .chip:not(.on) .w{background:rgba(143,182,214,.14);color:#7896AA}
+/* visual spacing audit: no touching/mismatched button pairs */
+.actions{gap:8px}.actions>button,.actions>label{flex:1;text-align:center}
+.collapse-form>button{width:100%;margin-top:10px}
+.chat-form{display:flex;gap:8px;align-items:stretch}.chat-form input{flex:1;min-width:0}.chat-form button{flex:none;display:flex;align-items:center;justify-content:center}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px}.pill-row .pill{margin:0}
+label.secondary{border-radius:99px!important;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.05em;display:flex!important;align-items:center;justify-content:center}
+.month-row{display:flex;gap:8px;align-items:center}.month-row button{flex:1}
+
+input[type=checkbox]{vertical-align:-2px;margin-right:8px}
+/* v62 visual audit fixes */
+#gearBtn{width:42px;height:42px;background:rgba(8,35,56,.92);border:1px solid #35d3ff66;border-radius:50%;box-shadow:0 4px 14px #0009}
+#scrollWrap{padding-bottom:96px!important}
+nav button{justify-content:center;min-height:52px}
+nav button svg{height:24px}
+nav button.active{background:#35d3ff1f;border-radius:16px}
+.core-wrap{width:min(330px,82vw)}
+header{padding-top:6px}
+.briefing-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.briefing-title{white-space:nowrap;font-size:17px!important}
+.ready-pill{flex:none}
+.brief-line .bi{width:24px;font-size:16px!important;text-align:center}
+.home-grid .home-card{display:flex;flex-direction:column}
+.home-title{min-height:40px;line-height:1.25}
+.home-num{margin-top:auto}
+#weather{white-space:nowrap;font-size:12px}
+.empty{padding:12px!important}
+.page-head{padding-right:52px}
+.page-title{white-space:nowrap;font-size:24px!important}
+.page-sub{letter-spacing:.1em;line-height:1.5}
+.back-btn{display:flex;align-items:center;justify-content:center;padding:0 0 3px!important;flex:none}
+.seg-bar{margin:10px 2px}
+.seg-bar button{background:#0E2C47;color:#8FB6D6;border:1px solid #2A4A66;box-shadow:none}
+.seg-bar button.active{background:linear-gradient(180deg,#77D6FF,#36CFFF);color:#032033}
+.quick-row{mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.bubble{max-width:92%}
+.month-row button{flex:0 0 84px!important}
+#monthLabel{flex:1;text-align:center;white-space:nowrap}
+#tab-money .grid .card{min-height:0}
+.collapse-card>h2{justify-content:flex-start!important;gap:8px;text-align:left}
+.collapse-card>h2::after{margin-left:auto;font-size:20px}
+#updateBtn{width:100%}
+#setupForm{display:block}
+#tab-setup .actions{margin-top:12px}
+.check-row{display:flex!important;align-items:center;gap:8px;margin:8px 0}
+.card{overflow-wrap:break-word}
+
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 61</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 62</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -362,17 +412,17 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
     <div class="home-card" onclick="showTab('money')" role="button"><div class="home-label">BILLS DUE SOON</div><div class="home-num" id="billCount">00</div><div class="home-sub blue" id="billSub">Next: —</div></div>
   </div>
   <div class="home-card briefing-card"><div class="briefing-head"><div class="briefing-title">DAILY INTELLIGENCE<br>BRIEFING</div><span class="ready-pill" id="readyPill">READY</span></div><div id="briefingLines"></div><div id="briefing" style="margin-top:10px"></div></div>
-  <div class="card"><h2>Morning Intelligence</h2><p class="muted" id="newsStatus">Your personalised last 24 hours.</p><div id="newsList"></div><button type="button" class="secondary add-btn" id="newsRefresh">Refresh briefing</button></div>
   <div class="home-grid">
     <div class="home-card"><div class="home-title"><span class="home-icon">◐</span> WEATHER</div><div class="home-num" id="weatherTemp">--°</div><div class="home-sub" id="weather">Local conditions</div></div>
     <div class="home-card"><div class="home-title"><span class="home-icon">▦</span> IMPORTANT<br>DATES</div><div class="home-num" id="nextDateDays">—</div><div class="home-sub" id="nextDateSub">Next event</div></div>
   </div>
   <button class="talk-pill" onclick="window.voiceEntry?window.voiceEntry():showTab('ai')"><svg viewBox="0 0 48 48" style="width:26px;height:26px;vertical-align:-6px" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="3" stroke-linecap="round"><rect x="19" y="6" width="10" height="22" rx="5"/><path d="M12 22a12 12 0 0 0 24 0"/><line x1="24" y1="34" x2="24" y2="42"/><line x1="16" y1="42" x2="32" y2="42"/></g></svg> TALK TO JARVIS <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
   <div class="card"><h2>Important dates</h2><div id="dateList"></div><button type="button" class="secondary add-btn" onclick="toggleForm('dateForm',this)">+ Add date</button><form id="dateForm" class="collapse-form"><label>What?<input required name="name" placeholder="EAD expiry / Birthday"></label><label>Date<input required name="date" type="date"></label><label>Category<input name="category" placeholder="Birthday / Exam"></label><button>Add date</button></form></div>
+  <div class="card"><h2>Intelligence Feed</h2><p class="muted" id="newsStatus">Your personalised last 24 hours.</p><div id="newsList"></div><button type="button" class="secondary add-btn" id="newsRefresh">Refresh feed</button></div>
 </section>
 
 <section id="tab-routines"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">Routines</div><div class="page-sub">Health & ideal days</div></div></div>
-  <div class="card"><h2>Routines</h2><p class="muted">JARVIS calculates the ideal due day from the gap you choose. Tap a routine for actions.</p><div id="routineList"></div>
+  <div class="card"><p class="muted">JARVIS calculates the ideal due day from the gap you choose. Tap a routine for actions.</p><div id="routineList"></div>
   <button type="button" class="secondary add-btn" onclick="toggleForm('routineForm',this)">+ Add routine</button><form id="routineForm" class="collapse-form"><label>Routine name<input required name="name" placeholder="Head bath"></label><label>Every how many days?<input required name="interval" type="number" min="1" value="3"></label><label>Last done<input required name="lastDone" type="date"></label><label>Notify at<input name="notifyTime" type="time" value="09:00"></label><button>Add routine</button></form></div>
 </section>
 
@@ -403,7 +453,7 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
 </section>
 
 <section id="tab-ai"><div class="page-head"><button class="back-btn" onclick="showTab('today')" aria-label="Back home">‹</button><div><div class="page-title">AI Console</div><div class="page-sub">Talk to JARVIS</div></div></div>
-  <div class="card chat-card"><h2>Talk to JARVIS</h2><p class="muted">Ask anything, or tell JARVIS to add an entry, reminder, routine, or bill.</p>
+  <div class="card chat-card"><p class="muted">Ask anything, or tell JARVIS to add an entry, reminder, routine, or bill.</p>
   <div class="quick-row"><button class="secondary" onclick="quickPrompt('How is the weather today?')">Weather</button><button class="secondary" onclick="quickPrompt('What is due today?')">Due today</button><button class="secondary" onclick="quickPrompt('What bills are coming up?')">Bills</button><button class="secondary" onclick="quickPrompt('How is my money this month?')">Money</button><button class="secondary" onclick="quickPrompt('Search ',true)">Search</button><button class="secondary" onclick="quickPrompt('Suggest head bath frequency')">Suggest</button><button class="secondary" id="stopVoiceBtn" style="display:none" onclick="window.jarvisStopConversation?window.jarvisStopConversation():speechSynthesis.cancel()">Stop voice</button></div>
   <div id="chatLog" class="chat-log"><div class="bubble jarvis">Good day. I am JARVIS. Ask me what is due, or tell me to add a routine, bill, or task.</div></div>
   <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask JARVIS anything…" autocomplete="off"><button type="button" class="secondary" id="micBtn" title="Voice"><svg viewBox="0 0 48 48" class="mic-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2.4" stroke-linecap="round"><rect x="19" y="7" width="10" height="20" rx="5"/><path d="M13 22a11 11 0 0 0 22 0"/><line x1="24" y1="33" x2="24" y2="41"/><line x1="17" y1="41" x2="31" y2="41"/></g></svg></button><button>Send</button></form></div>
@@ -415,12 +465,11 @@ nav button[data-tab="ai"]{transform:translateY(-8px)}
   <div class="actions" style="justify-content:flex-start"><button class="secondary" id="setupEdit" type="button" style="display:none">Edit setup</button></div>
   <form id="setupForm"><label>What should JARVIS call you?<input name="name" placeholder="Your name"></label><label>Morning briefing time<input name="briefingTime" type="time" value="08:00"></label><label>Quiet hours start<input name="quietStart" type="time" value="22:00"></label><label>Quiet hours end<input name="quietEnd" type="time" value="07:00"></label><div class="actions" style="justify-content:flex-start"><button>Save setup</button><button class="secondary" id="setupCancel" type="button" style="display:none">Cancel</button></div></form></div>
   <div class="card"><h2>JARVIS Brain (free)</h2><p class="muted" id="brainStatus">No brain connected yet. JARVIS uses built-in commands.</p><div id="brainForm"><p class="muted">Get a free key at aistudio.google.com → Get API key. Paste it here — it is stored only on this phone, never uploaded. Free-safe mode: your words go to Gemini; bills, money and tasks stay on this phone.</p><label>Gemini API key<input id="brainKey" type="password" placeholder="Paste key here" autocomplete="off"></label></div><div class="actions" style="justify-content:flex-start"><button id="brainSave" type="button">Connect brain</button><button id="brainReplace" type="button" class="secondary" style="display:none">Replace key</button><button id="brainCancel" type="button" class="secondary" style="display:none">Cancel</button><button id="brainRemove" type="button" class="danger" style="display:none">Remove key</button></div></div>
-  <div class="card"><h2>JARVIS interests</h2><p class="muted">What your morning briefing follows. Numbers show how strongly JARVIS weights each topic — it learns from More/Less on stories. Tap to turn a topic on or off.</p><div id="interestChips"></div></div>
-  <div class="card"><h2>Voice & appearance</h2><label><input type="checkbox" id="voiceToggle" style="width:auto"> JARVIS speaks replies aloud</label><label>JARVIS voice<select id="voiceSel"><option value="">Automatic — British male</option></select></label><div class="actions" style="justify-content:flex-start"><button class="secondary" id="voiceTestBtn" type="button">Test voice</button></div><p class="muted">Calm British delivery. If every voice sounds robotic, install English (UK) voice data in Android Settings → Accessibility → Text-to-speech output.</p><label>Accent color<select id="accentSel"><option value="#35d3ff">Cyan</option><option value="#ffb020">Orange</option><option value="#7CFC98">Green</option><option value="#c792ff">Purple</option></select></label></div>
-  <div class="card"><h2>Your data</h2><p class="muted">Backup everything JARVIS knows, or restore it on a new phone.</p><div class="actions" style="justify-content:flex-start"><button id="exportBtn">Export backup</button><label class="secondary" style="display:inline-block;padding:10px 14px;border:1px solid #35d3ff66;border-radius:8px;cursor:pointer">Import backup<input type="file" id="importFile" accept=".json" style="display:none"></label></div></div>
+  <div class="card"><h2>JARVIS interests</h2><p class="muted">What your intelligence feed follows. Numbers show how strongly JARVIS weights each topic — it learns from More/Less on stories. Tap to turn a topic on or off.</p><div id="interestChips"></div></div>
+  <div class="card"><h2>Voice & appearance</h2><label class="check-row"><input type="checkbox" id="voiceToggle" style="width:auto"> <span>JARVIS speaks replies aloud</span></label><label>JARVIS voice<select id="voiceSel"><option value="">Automatic — British male</option></select></label><div class="actions" style="justify-content:flex-start"><button class="secondary" id="voiceTestBtn" type="button">Test voice</button></div><p class="muted">Calm British delivery. If every voice sounds robotic, install English (UK) voice data in Android Settings → Accessibility → Text-to-speech output.</p><label>Accent color<select id="accentSel"><option value="#35d3ff">Cyan</option><option value="#ffb020">Orange</option><option value="#7CFC98">Green</option><option value="#c792ff">Purple</option></select></label></div>
+  <div class="card"><h2>Your data</h2><p class="muted">Backup everything JARVIS knows, or restore it on a new phone.</p><div class="actions" style="justify-content:flex-start"><button id="exportBtn">Export backup</button><label class="secondary" style="padding:10px 14px;border:1px solid #3D7CA8;background:#0E2C47;color:#BFE9FF;cursor:pointer">Import backup<input type="file" id="importFile" accept=".json" style="display:none"></label></div></div>
   <div class="card"><h2>App update</h2><p class="muted">Pull down from the top of any page to refresh, or tap below.</p><button id="updateBtn">Check for update</button></div>
-  <div class="card"><h2>Sample data</h2><p class="muted">Load example routine, bill, and task to see how JARVIS works.</p><button class="secondary" id="sampleBtn">Load sample data</button> <button class="danger" id="clearSampleBtn">Clear sample data</button><p class="muted">Sample items are marked and can be cleared without touching your real data.</p></div>
-  <div class="card"><h2>Coming modules</h2><p><span class="pill">Job search</span> <span class="pill">Email alerts</span> <span class="pill">Calendar</span> <span class="pill">Documents & renewals</span> <span class="pill">Smart home</span></p><p class="muted">Each module is added one step at a time, only when you choose it.</p></div>
+  <div class="card"><h2>Coming modules</h2><p class="pill-row"><span class="pill">Job search</span> <span class="pill">Email alerts</span> <span class="pill">Calendar</span> <span class="pill">Documents & renewals</span> <span class="pill">Smart home</span></p><p class="muted">Each module is added one step at a time, only when you choose it.</p></div>
 </section>
 </main></div>
 <nav><button data-tab="today" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span>Today</span></button><button data-tab="routines" style="position:relative"><i class="badge" id="badge-routines"></i><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v4h-4"/></svg><span>Routines</span></button><button data-tab="ai"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(60 12 12)"/></svg><span>AI</span></button><button data-tab="tasks" style="position:relative"><i class="badge" id="badge-tasks"></i><svg viewBox="0 0 24 24"><path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M13 20h7M4 20l2 2 4-4"/></svg><span>Tasks</span></button><button data-tab="money" style="position:relative"><i class="badge" id="badge-money"></i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.7-1-4.8-1.2-4.8 1 0 2.8 5.6 1.4 5.6 4 0 2.3-4.3 2-5.3.8"/></svg><span>Money</span></button>
@@ -491,7 +540,7 @@ function showTab(tab,push=true){
  $$('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
  $$('main section').forEach(sec=>sec.classList.toggle('active',sec.id==='tab-'+tab));
  if(push)history.pushState({tab},'','#'+tab);
- document.body.classList.toggle('on-home',tab==='today');window.scrollTo(0,0);const wrap=document.getElementById('scrollWrap');if(wrap)wrap.scrollTop=0;
+ document.body.classList.toggle('on-home',tab==='today');const gb=document.getElementById('gearBtn');if(gb)gb.style.display=tab==='setup'?'none':'flex';window.scrollTo(0,0);const wrap=document.getElementById('scrollWrap');if(wrap)wrap.scrollTop=0;
 }
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.__taskActionHash=(location.hash.match(/#task-(?:done|snooze)=.+/)||[])[0]||'';const startTab=(location.hash||'#today').slice(1);const validTabs=['today','routines','bills','tasks','money','ai','setup'];const initialTab=validTabs.includes(startTab)?startTab:'today';history.replaceState({tab:initialTab},'','#'+initialTab);showTab(initialTab,false);
@@ -516,7 +565,6 @@ $('#setupCancel').onclick=()=>{setupEditing=false;render()};
 $('#setupForm').onsubmit=e=>{e.preventDefault();state.setup=Object.assign({},state.setup,Object.fromEntries(new FormData(e.target)));setupEditing=false;save();render();toast('Setup saved, Sir.')};
 document.getElementById('gearBtn').onclick=()=>showTab('setup');
 $('#enableNotif').onclick=async()=>{if('Notification' in window){await Notification.requestPermission();render();checkAlerts()}};
-$('#sampleBtn').onclick=()=>{const today=new Date();const ago=n=>{const d=new Date(today);d.setDate(d.getDate()-n);return isoDate(d)};state.routines.push({id:crypto.randomUUID(),name:'Head bath',sample:true,interval:3,lastDone:ago(3),notifyTime:'09:00'});state.bills.push({id:crypto.randomUUID(),name:'Phone bill',sample:true,amount:50,nextDue:ago(-3),repeatMonths:1,warnDays:3});state.tasks.push({id:crypto.randomUUID(),title:'Review today\'s plan',sample:true,date:ago(0),time:'09:00',done:false});save();render()};
 
 function addBubble(text,who='jarvis'){const d=document.createElement('div');d.className='bubble '+who;d.innerHTML='';const span=document.createElement('span');span.textContent=text;d.appendChild(span);const ts=document.createElement('div');ts.className='muted';ts.style.cssText='font-size:10px;margin-top:6px;letter-spacing:.12em';ts.textContent=(who==='jarvis'?'J.A.R.V.I.S.':'YOU')+' · '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:true});d.appendChild(ts);$('#chatLog').appendChild(d);$('#chatLog').scrollTop=$('#chatLog').scrollHeight;if(who==='jarvis'&&typeof speak==='function')speak(text)}
 // Clock questions are answered locally and instantly, never sent to the brain.
@@ -827,7 +875,6 @@ window.editItem=(kind,id)=>{const x=state[kind].find(i=>i.id===id);if(!x)return;
 
 window.toast=msg=>{const t=document.createElement('div');t.textContent=msg;t.style.cssText='position:fixed;left:50%;bottom:150px;transform:translateX(-50%);max-width:92vw;text-align:center;z-index:300;background:#102337;color:#A6E6FF;border:1px solid #36CFFF88;border-radius:99px;padding:10px 18px;font-size:13px;letter-spacing:.06em;box-shadow:0 0 20px #36CFFF44';document.body.appendChild(t);setTimeout(()=>t.remove(),2400)};
 document.addEventListener('submit',()=>setTimeout(()=>toast('Saved, Sir.'),50),true);
-const cs=document.getElementById('clearSampleBtn');if(cs)cs.onclick=()=>{['routines','bills','tasks'].forEach(k=>state[k]=state[k].filter(x=>!x.sample));save();render();toast('Sample data cleared.')};
 window.editMoney=id=>{const m=state.money.find(x=>x.id===id);if(!m)return;const n=prompt('Description',m.name);if(n)m.name=n;const a=prompt('Amount $',m.amount);if(a&&+a>=0)m.amount=+a;save();renderMoney();renderA()};
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
@@ -1097,7 +1144,7 @@ Rules: amount is a plain number of dollars. "one twenty five" means 125. If an a
  }
  window.jarvisBrainSummarize=async function(items){
   const key=state.setup.brainKey;if(!key)return null;
-  const prompt='Summarise each news headline in one short sentence for a morning briefing. Return only JSON: {"summaries":["...", "..."]} with exactly '+items.length+' items in order. Headlines:\n'+items.map((s,i)=>(i+1)+'. ['+s.cat+'] '+s.title).join('\n');
+  const prompt='Summarise each news headline in one short sentence for a personal intelligence feed. Return only JSON: {"summaries":["...", "..."]} with exactly '+items.length+' items in order. Headlines:\n'+items.map((s,i)=>(i+1)+'. ['+s.cat+'] '+s.title).join('\n');
   const d=await callGemini(key,prompt,true);
   const raw=d.candidates[0].content.parts.map(p=>p.text||'').join('');
   const parsed=JSON.parse(raw.replace(/```json|```/g,'').trim());
@@ -1147,13 +1194,13 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
 });
 </script>
 <script>
-// v61 Morning Intelligence: personalised last-24h briefing, learns on-device
+// v61 Intelligence Feed: personalised last-24h news, learns on-device
 (function(){
  const CATS=[
-  {id:'ai',label:'AI & ML',w:3,hn:'artificial intelligence LLM OpenAI Anthropic',kw:['ai','llm','openai','anthropic','gemini','chatgpt','machine learning','model','agent','nvidia']},
-  {id:'tech',label:'Tech',w:2,hn:'technology software',kw:['software','app','phone','apple','google','microsoft','chip','internet']},
-  {id:'jobs',label:'Jobs',w:2,hn:'hiring jobs careers',kw:['hiring','jobs','layoff','career','workforce','employment']},
-  {id:'aws',label:'AWS & Cloud',w:2,hn:'AWS cloud',kw:['aws','amazon web','cloud','azure','kubernetes']},
+  {id:'ai',label:'AI & ML',w:3,hn:'AI',kw:['ai','llm','openai','anthropic','gemini','chatgpt','machine learning','model','agent','nvidia']},
+  {id:'tech',label:'Tech',w:2,hn:'Google',kw:['software','app','phone','apple','google','microsoft','chip','internet']},
+  {id:'jobs',label:'Jobs',w:2,hn:'hiring',kw:['hiring','jobs','layoff','career','workforce','employment']},
+  {id:'aws',label:'AWS & Cloud',w:2,hn:'AWS',kw:['aws','amazon web','cloud','azure','kubernetes']},
   {id:'finance',label:'Finance',w:1.5,kw:['stock','market','inflation','federal reserve','economy','bank','investor','shares']},
   {id:'cricket',label:'Cricket',w:1.5,kw:['cricket','ipl','wicket','test match','odi','t20']},
   {id:'india',label:'India',w:1.5,kw:['india','indian','delhi','mumbai','modi','hyderabad','bengaluru']},
@@ -1162,8 +1209,8 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
   {id:'kansas',label:'Kansas',w:1,kw:['kansas','overland park','kansas city','wichita','topeka']},
   {id:'movies',label:'Movies',w:1,kw:['movie','film','netflix','box office','actor','cinema','series']},
   {id:'fitness',label:'Fitness',w:1,kw:['fitness','health','workout','diet','sleep','doctor','exercise']},
-  {id:'science',label:'Science',w:1.5,hn:'science space research',kw:['science','space','nasa','research','planet','climate','discovery']},
-  {id:'business',label:'Business',w:1.5,hn:'startup business funding',kw:['startup','funding','revenue','company','merger','acquisition','ceo']},
+  {id:'science',label:'Science',w:1.5,hn:'space',kw:['science','space','nasa','research','planet','climate','discovery']},
+  {id:'business',label:'Business',w:1.5,hn:'startup',kw:['startup','funding','revenue','company','merger','acquisition','ceo']},
   {id:'cars',label:'Cars',w:0,kw:['car','vehicle','ev ','tesla','automotive']}
  ];
  state.setup.interests=state.setup.interests||{};
@@ -1173,12 +1220,12 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
  function ago(ts){const m=Math.max(1,Math.round((Date.now()-ts)/60000));return m<60?m+'m ago':Math.round(m/60)+'h ago'}
  function classify(title,fallback){
   const t=' '+title.toLowerCase()+' ';let best=fallback,bestScore=0;
-  CATS.forEach(c=>{if(weight(c.id)<=0)return;let s=0;c.kw.forEach(k=>{if(t.includes(k))s++});if(s>bestScore){bestScore=s;best=c.id}});
+  CATS.forEach(c=>{if(weight(c.id)<=0)return;let s=0;c.kw.forEach(k=>{const hit=k.includes(' ')?t.includes(k):new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(t);if(hit)s++});if(s>bestScore){bestScore=s;best=c.id}});
   return best;
  }
  function render(stories){
   if(!listEl)return;
-  if(!stories||!stories.length){listEl.innerHTML='<p class="muted">No briefing yet. Tap Refresh and JARVIS will gather the last 24 hours.</p>';return}
+  if(!stories||!stories.length){listEl.innerHTML='<p class="muted">No feed yet. Tap Refresh and JARVIS will gather the last 24 hours.</p>';return}
   listEl.innerHTML=stories.map((s,i)=>`<div class="news-item"><div class="news-meta"><span class="pill">${esc((CATS.find(c=>c.id===s.cat)||{}).label||s.cat)}${s.explore?' · Explore':''}</span><span class="muted">${esc(s.source||'')} · ${ago(s.ts)}</span></div><a class="news-title" href="${esc(s.url)}" target="_blank" rel="noopener" data-news-open="${i}">${esc(s.title)}</a>${s.summary?`<p class="muted news-sum">${esc(s.summary)}</p>`:''}<div class="news-actions"><button type="button" class="secondary" data-news-more="${i}">More like this</button><button type="button" class="secondary" data-news-less="${i}">Less</button></div></div>`).join('');
   listEl.querySelectorAll('[data-news-more]').forEach(b=>b.onclick=()=>feedback(stories[+b.dataset.newsMore],0.5));
   listEl.querySelectorAll('[data-news-less]').forEach(b=>b.onclick=()=>feedback(stories[+b.dataset.newsLess],-0.5));
@@ -1186,12 +1233,12 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
  }
  function feedback(story,delta,silent){
   if(!story)return;const id=story.cat;
-  state.setup.interests[id]=Math.max(0,Math.min(5,weight(id)+delta));save();renderInterests();
-  if(!silent)toast(delta>0?'Noted, Sir. More '+(CATS.find(c=>c.id===id)||{}).label+' in your briefing.':'Noted, Sir. Less of that.');
+  state.setup.interests[id]=delta<0?Math.max(0.2,weight(id)+delta):Math.min(5,weight(id)+delta);save();renderInterests();
+  if(!silent)toast(delta>0?'Noted, Sir. More '+(CATS.find(c=>c.id===id)||{}).label+' in your feed.':'Noted, Sir. Less of that.');
  }
  async function fetchHN(cat,since){
   const q=encodeURIComponent(cat.hn);
-  const r=await fetch(`https://hn.algolia.com/api/v1/search?query=${q}&tags=story&hitsPerPage=8&numericFilters=created_at_i>${since},points>3`);
+  const r=await fetch(`https://hn.algolia.com/api/v1/search?query=${q}&tags=story&hitsPerPage=12&numericFilters=created_at_i>${since},points>2`);
   if(!r.ok)throw new Error('hn');
   const d=await r.json();
   return (d.hits||[]).filter(h=>h.title&&h.url).map(h=>({title:h.title,url:h.url,source:'Hacker News',ts:h.created_at_i*1000,cat:classify(h.title,cat.id),points:h.points||0}));
@@ -1207,23 +1254,46 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
    return {title:a.title,url:a.url,source:a.domain||'News',ts,cat:classify(a.title,fallback),points:10};
   });
  }
+ async function fetchRSS(query,fallback){
+  const feed='https://news.google.com/rss/search?q='+encodeURIComponent(query+' when:1d')+'&hl=en-US&gl=US&ceid=US:en';
+  const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feed));
+  if(!r.ok)throw new Error('rss '+r.status);
+  const d=await r.json();
+  return (d.items||[]).filter(a=>a.title&&a.link).map(a=>{
+   const parts=String(a.title).split(' - ');const source=parts.length>1?parts.pop():'Google News';
+   return {title:parts.join(' - '),url:a.link,source,ts:Date.parse(a.pubDate)||Date.now(),cat:classify(a.title,fallback),points:15};
+  });
+ }
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ let refreshing=false;
  async function refresh(){
-  if(statusEl)statusEl.textContent='Gathering the last 24 hours, Sir…';
+  if(refreshing)return;refreshing=true;
+  const btn=document.getElementById('newsRefresh');
+  const totalSteps=8;let step=0;
+  const progress=label=>{step++;const pct=Math.round(step/totalSteps*100);if(statusEl)statusEl.textContent='Gathering the last 24 hours, Sir… '+pct+'%';if(btn){btn.disabled=true;btn.textContent='Gathering… '+pct+'%'}};
+  if(btn){btn.disabled=true;btn.textContent='Gathering… 0%'}
+  if(statusEl)statusEl.textContent='Gathering the last 24 hours, Sir… 0%';
+  try{
   const since=Math.floor(Date.now()/1000)-86400;
   let all=[];
   const hnCats=CATS.filter(c=>c.hn&&weight(c.id)>0);
   const hnResults=await Promise.allSettled(hnCats.map(c=>fetchHN(c,since)));
-  hnResults.forEach(r=>{if(r.status==='fulfilled')all=all.concat(r.value)});
+  hnResults.forEach(r=>{if(r.status==='fulfilled')all=all.concat(r.value)});progress();
   const groups=[
-   ['(cricket OR India OR "Indian cricket")','india'],
-   ['(Kansas OR "Kansas City" OR "United States")','us'],
-   ['("stock market" OR inflation OR "Federal Reserve" OR economy)','finance'],
-   ['(movies OR Netflix OR fitness OR health)','movies']
+   ['artificial intelligence OR OpenAI OR Anthropic OR Gemini','ai'],
+   ['cricket OR India','india'],
+   ['Kansas OR "Kansas City"','kansas'],
+   ['"stock market" OR inflation OR economy','finance'],
+   ['movies OR Netflix OR fitness OR health','movies'],
+   ['world news OR "United States"','world']
   ];
   for(const [q,fb] of groups){
-   try{all=all.concat(await fetchGDELT(q,fb))}catch(e){}
-   await sleep(5200);
+   try{all=all.concat(await fetchRSS(q,fb))}catch(e){}
+   progress();
+   await sleep(400);
+  }
+  if(all.length<10){
+   try{all=all.concat(await fetchGDELT('(cricket OR India OR Kansas OR "artificial intelligence")','world'))}catch(e){}
   }
   const seen=new Set();
   all=all.filter(s=>{const k=s.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,80);if(seen.has(k))return false;seen.add(k);return weight(s.cat)>0});
@@ -1236,20 +1306,35 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
   if(window.jarvisBrainSummarize&&state.setup.brainKey&&picked.length){
    try{const sums=await window.jarvisBrainSummarize(picked);if(sums)picked.forEach((s,i)=>s.summary=sums[i]||'')}catch(e){}
   }
-  state.newsBrief={at:Date.now(),stories:picked};save();render(picked);
-  if(statusEl)statusEl.textContent=picked.length?`Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · learns from More/Less`:'Could not gather news right now, Sir. Try Refresh again.';
+  progress();
+  if(picked.length){
+   state.newsBrief={at:Date.now(),stories:picked};save();render(picked);
+   if(statusEl)statusEl.textContent=`Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · ${picked.length} stories · learns from More/Less`;
+  }else if(state.newsBrief&&state.newsBrief.stories&&state.newsBrief.stories.length){
+   render(state.newsBrief.stories);
+   if(statusEl)statusEl.textContent='Could not gather fresh news, Sir. Kept your last feed.';
+  }else{
+   render([]);
+   if(statusEl)statusEl.textContent='Could not gather news right now, Sir. Try Refresh again.';
+  }
+  }catch(e){
+   if(statusEl)statusEl.textContent='Could not gather news right now, Sir. Try Refresh again.';
+  }finally{
+   refreshing=false;const b=document.getElementById('newsRefresh');if(b){b.disabled=false;b.textContent='Refresh feed'}
+  }
  }
  window.jarvisNewsRefresh=refresh;
  const btn=document.getElementById('newsRefresh');if(btn)btn.onclick=refresh;
  function renderInterests(){
   const el=document.getElementById('interestChips');if(!el)return;
-  el.innerHTML=CATS.map(c=>`<button type="button" class="chip ${weight(c.id)>0?'on':''}" data-interest="${c.id}">${esc(c.label)}${weight(c.id)>0?' · '+weight(c.id).toFixed(1):''}</button>`).join('');
+  el.innerHTML=[...CATS].sort((a,b)=>weight(b.id)-weight(a.id)).map(c=>`<button type="button" class="chip ${weight(c.id)>0?'on':''}" data-interest="${c.id}"><span>${esc(c.label)}</span><span class="w">${weight(c.id)>0?weight(c.id).toFixed(1):'Off'}</span></button>`).join('');
   el.querySelectorAll('[data-interest]').forEach(b=>b.onclick=()=>{const id=b.dataset.interest;state.setup.interests[id]=weight(id)>0?0:1.5;save();renderInterests()});
  }
  window.jarvisRenderInterests=renderInterests;renderInterests();
  if(state.newsBrief&&state.newsBrief.stories){render(state.newsBrief.stories);if(statusEl)statusEl.textContent='Last updated '+ago(state.newsBrief.at)+' · learns from More/Less'}
  else render([]);
- if(!state.newsBrief||Date.now()-state.newsBrief.at>3*3600000){setTimeout(()=>{if(navigator.onLine)refresh().catch(()=>{})},1500)}
+ if(!state.newsBrief||Date.now()-state.newsBrief.at>3600000){setTimeout(()=>{if(navigator.onLine)refresh().catch(()=>{})},1500)}
+ setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine&&(!state.newsBrief||Date.now()-state.newsBrief.at>3600000))refresh().catch(()=>{})},15*60000);
 })();
 </script>
 </body>
