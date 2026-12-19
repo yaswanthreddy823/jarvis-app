@@ -429,6 +429,42 @@ nav button.active{border-radius:16px}
 /* floating dock: complete outline visible */
 nav{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;border:1px solid #2A4A66;border-radius:24px;box-shadow:0 14px 34px #000c;padding-top:8px!important;padding-bottom:8px!important}
 #scrollWrap{padding-bottom:136px!important}
+/* v66 audit round 2 */
+.briefing-head,.brief-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.briefing-head h2,.brief-head h2{white-space:nowrap;font-size:15px!important}
+.weather-range,.weather-line{white-space:nowrap}
+.due-card,.stat-card{text-align:left}
+section .card{min-height:0}
+#tab-routines .card,#tab-tasks .card{min-height:180px}
+.money-sec-head,.collapse-head{padding-left:0!important;margin-left:0!important}
+#exportBtn,#importBtn{flex:1}
+.coming-pill,.module-pill{opacity:.65;pointer-events:none}
+.interests-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav button.active .nav-label{font-weight:800}
+/* v66 small-mistake audit fixes */
+form label{margin-top:6px}
+form{gap:14px!important}
+.news-expand{padding-left:0!important;margin-top:2px}
+.month-row,.money-month{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}
+.empty,.empty-pill{border:1px dashed #2A4A66;border-radius:14px;padding:14px;text-align:center;color:#91AFC7}
+.card h2{text-align:left}
+.collapse-head{display:flex;justify-content:space-between;align-items:center;width:100%}
+button{min-height:42px}
+.seg-bar button{min-height:38px}
+/* v66: native controls visible on dark */
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#77D6FF 50%),linear-gradient(135deg,#77D6FF 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px!important}
+select option{background:#071728;color:#EAF6FF}
+input::placeholder,textarea::placeholder{color:#7896AA;opacity:1}
+input[type="checkbox"]{accent-color:#36CFFF;width:18px;height:18px}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{filter:invert(85%);opacity:.7}
+input::-webkit-search-cancel-button{filter:invert(85%)}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #071728 inset;-webkit-text-fill-color:#EAF6FF;caret-color:#EAF6FF}
+button:disabled{opacity:.55;color:#032033}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#2A4A66;border-radius:99px}::-webkit-scrollbar-track{background:transparent}
+/* v66: visible date/time picker icons on dark background */
+:root{color-scheme:dark}
+input[type="date"],input[type="time"],input[type="month"]{color-scheme:dark}
+input[type="date"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator{filter:invert(85%) sepia(30%) saturate(400%) hue-rotate(160deg);opacity:1;cursor:pointer}
 /* v65: seg capsule, gear fade, chip row */
 .seg-bar{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#071728;border:1px solid #2A4A66;border-radius:99px;padding:4px;margin:10px 2px}
 .seg-bar button{width:100%;min-width:0;padding:8px 2px!important;font-size:11px!important;white-space:nowrap;border-radius:99px!important}
@@ -442,7 +478,7 @@ nav{left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-ins
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 65</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 66</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -873,7 +909,7 @@ $('#voiceTestBtn').onclick=()=>speakFluent('Good evening, Sir. All systems are o
 function applyAccent(v){const map={'#35d3ff':['#36CFFF','#77D6FF','#A6E6FF'],'#ffb020':['#F39A43','#FFB547','#FFD29A'],'#7CFC98':['#42D9A1','#7CFC98','#B8FFD9'],'#c792ff':['#c792ff','#d8b4fe','#eadcff']};const s=map[v]||map['#35d3ff'];const r=document.documentElement.style;r.setProperty('--cyan',s[0]);r.setProperty('--ice',s[1]);r.setProperty('--highlight',s[2])}
 $('#accentSel').onchange=e=>{state.setup.accent=e.target.value;save();applyAccent(e.target.value)};
 $('#exportBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},state,{setup:Object.assign({},state.setup,{brainKey:undefined,brainVerified:undefined})}),null,2)],{type:'application/json'}));a.download='jarvis-backup.json';a.click()};
-$('#importFile').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const data=JSON.parse(t);if(!data||typeof data!=='object'||!Array.isArray(data.routines))throw 0;if(!confirm('Import will REPLACE current JARVIS data. Continue, Sir?'))return;state=data;save();render();renderMoney();renderA();alert('Backup restored, Sir.')}catch(err){alert('That file is not a valid JARVIS backup. Nothing was changed.')}})};
+$('#importFile').onchange=e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const data=JSON.parse(t);if(!data||typeof data!=='object'||!Array.isArray(data.routines))throw 0;if(!confirm('Import will REPLACE current JARVIS data. Continue, Sir?'))return;state=data;save();render();renderMoney();renderA();toast('Backup restored, Sir.')}catch(err){toast('That file is not a valid JARVIS backup. Nothing was changed.')}})};
 loadWeather();renderA();
 
 
@@ -893,8 +929,8 @@ window.addEventListener('offline',()=>setCore('warning','OFFLINE'));window.addEv
    try{const r=await fetch('./index.html?u='+Date.now(),{cache:'no-store'});const t=await r.text();
      const m=t.match(/Version (\d+) · AI Core/);const cur=document.body.innerHTML.match(/Version (\d+) · AI Core/);
      if(m&&cur&&Number(m[1])>Number(cur[1])){location.reload();return}
-     if(manual)alert('JARVIS is up to date, Sir.');
-   }catch(e){if(manual)alert('Could not check for updates. Check your connection.')}
+     if(manual)toast('JARVIS is up to date, Sir.');
+   }catch(e){if(manual)toast('Could not check for updates. Check your connection.')}
  }
  document.getElementById('updateBtn').onclick=()=>checkUpdate(true);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate(false)});
@@ -942,6 +978,120 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
 </script>
 
 <script>
+// v66 basics: one CRUD engine for voice, typing and brain actions. Matching is local; entry data never leaves the phone.
+(function(){
+ const cols=['money','tasks','bills','routines','shopping','notes','study'];
+ let undoSnap=null;
+ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+ const money=n=>'$'+Number(n).toFixed(2);
+ function snapshot(){undoSnap=JSON.stringify(cols.map(c=>state[c]||[]))}
+ function refresh(){save();try{render()}catch(e){}try{renderMoney()}catch(e){}try{renderA()}catch(e){}}
+ function find(list,match,extra){
+  let items=(list||[]).slice();
+  if(extra)items=items.filter(extra);
+  if(!match)return items;
+  const m=norm(match);const toks=m.split(' ').filter(t=>t.length>2);
+  const scored=items.map(x=>{const name=norm(x.name||x.title||x.text||x.topic);let s=0;if(name.includes(m))s+=10;toks.forEach(t=>{if(name.includes(t))s+=2});return{x,s}}).filter(o=>o.s>0).sort((a,b)=>b.s-a.s);
+  if(!scored.length)return[];
+  const top=scored[0].s;return scored.filter(o=>o.s>=top-1).map(o=>o.x);
+ }
+ function pick(list,match,extra,label){
+  const hits=find(list,match,extra);
+  if(!hits.length)return{err:'I could not find that '+label+', Sir. Nothing was changed.'};
+  if(hits.length>1&&match&&!/last|latest|recent/.test(norm(match)))return{err:'I found '+hits.length+' matching '+label+'s, Sir: '+hits.slice(0,3).map(x=>(x.name||x.title||x.text)+' '+(x.amount?money(x.amount):'')+' '+(x.date||'')).join('; ')+'. Tell me which one and I will do it.'};
+  return{item:hits[hits.length-1]};
+ }
+ window.jarvisCrud=function(a){
+  if(!a||!a.type)return null;
+  if(a.type==='undo'){
+   if(!undoSnap)return'Nothing to undo, Sir.';
+   const data=JSON.parse(undoSnap);cols.forEach((c,i)=>state[c]=data[i]);undoSnap=null;refresh();return'Undone, Sir. Back to how it was.';
+  }
+  snapshot();
+  const today=isoDate(new Date());
+  try{
+  if(a.type==='income'||a.type==='expense'||a.type==='add_money'){
+   const amount=Number(a.amount);if(!(amount>0))return'How much was it, Sir? Nothing was added.';
+   const date=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today;
+   const name=a.what||a.name||(a.type==='income'?'Income':'Expense');
+   const dup=(state.money||[]).find(x=>norm(x.name)===norm(name)&&Math.abs(Number(x.amount)-amount)<0.005&&x.date===date);
+   if(dup&&!a.force)return'That looks like a duplicate, Sir: '+name+' '+money(amount)+' on '+date+' is already there. Say add it anyway if it is separate.';
+   state.money.push({id:crypto.randomUUID(),type:a.type==='income'?'income':'expense',name:name,amount:amount,category:a.category||(a.type==='income'?'Income':'Other'),date:date});
+   refresh();return'Added, Sir: '+name+', '+money(amount)+', '+(date===today?'today':date)+'.';
+  }
+  if(a.type==='delete_money'||a.type==='edit_money'){
+   const extra=x=>(!a.date||x.date===a.date)&&(!a.amount||Math.abs(Number(x.amount)-Number(a.amount))<0.01);
+   const r=pick(state.money,a.match||a.what,extra,'entry');if(r.err)return r.err;
+   if(a.type==='delete_money'){state.money=state.money.filter(x=>x.id!==r.item.id);refresh();return'Deleted, Sir: '+r.item.name+' '+money(r.item.amount)+' from '+r.item.date+'. Say undo if that was wrong.'}
+   const old=r.item.amount;
+   if(a.newAmount>0)r.item.amount=Number(a.newAmount);
+   if(/^\d{4}-\d{2}-\d{2}$/.test(a.newDate||''))r.item.date=a.newDate;
+   if(a.newName)r.item.name=a.newName;
+   if(a.category)r.item.category=a.category;
+   refresh();return'Updated, Sir: '+r.item.name+' is now '+money(r.item.amount)+' on '+r.item.date+(old!==r.item.amount?' (was '+money(old)+')':'')+'.';
+  }
+  if(a.type==='query_money'){
+   let items=(state.money||[]).filter(x=>(!a.match||norm(x.name).includes(norm(a.match))||norm(x.category).includes(norm(a.match)))&&(!a.from||x.date>=a.from)&&(!a.to||x.date<=a.to));
+   const exp=items.filter(x=>x.type!=='income').reduce((s,x)=>s+Number(x.amount),0);
+   const inc=items.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount),0);
+   return items.length+' matching entries, Sir. Expenses '+money(exp)+(inc?', income '+money(inc):'')+'. Latest: '+items.slice(-3).map(x=>x.name+' '+money(x.amount)+' '+x.date).join('; ')+'.';
+  }
+  if(a.type==='reminder'||a.type==='add_task'){
+   const date=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today;
+   state.tasks.push({id:crypto.randomUUID(),title:a.title||a.name||'Reminder',date:date,time:a.time||'09:00',done:false});
+   refresh();try{checkAlerts()}catch(e){}return'Reminder set, Sir: '+(a.title||a.name)+', '+date+' at '+(a.time||'09:00')+'.';
+  }
+  if(['complete_task','delete_task','reschedule_task'].includes(a.type)){
+   const r=pick(state.tasks,a.match||a.title,x=>!x.done,'task');if(r.err)return r.err;
+   if(a.type==='complete_task'){r.item.done=true;refresh();return'Done, Sir: '+r.item.title+' marked complete.'}
+   if(a.type==='delete_task'){state.tasks=state.tasks.filter(x=>x.id!==r.item.id);refresh();return'Deleted, Sir: '+r.item.title+'. Say undo if that was wrong.'}
+   if(/^\d{4}-\d{2}-\d{2}$/.test(a.newDate||''))r.item.date=a.newDate;
+   if(a.newTime)r.item.time=a.newTime;
+   refresh();return'Moved, Sir: '+r.item.title+' is now '+r.item.date+' at '+r.item.time+'.';
+  }
+  if(a.type==='bill'||a.type==='add_bill'){
+   const amount=Number(a.amount);if(!(amount>0))return'How much is the bill, Sir?';
+   let due;
+   if(/^\d{4}-\d{2}-\d{2}$/.test(a.date||''))due=a.date;
+   else{const now=new Date();let d=new Date(now.getFullYear(),now.getMonth(),Math.min(a.dueDay||now.getDate(),28));if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(a.dueDay||now.getDate(),28));due=isoDate(d)}
+   state.bills.push({id:crypto.randomUUID(),name:a.name||'Bill',amount:amount,nextDue:due,dueDay:Number(due.slice(8)),repeatMonths:a.repeatMonths||1,warnDays:3});
+   refresh();return'Bill added, Sir: '+(a.name||'Bill')+' '+money(amount)+' due '+due+'.';
+  }
+  if(['pay_bill','delete_bill','edit_bill'].includes(a.type)){
+   const r=pick(state.bills,a.match||a.name,null,'bill');if(r.err)return r.err;
+   if(a.type==='pay_bill'){window.paidBill(r.item.id);refresh();return'Paid, Sir: '+r.item.name+' '+money(r.item.amount)+' logged as an expense.'}
+   if(a.type==='delete_bill'){state.bills=state.bills.filter(x=>x.id!==r.item.id);refresh();return'Deleted, Sir: '+r.item.name+' bill. Say undo if that was wrong.'}
+   if(a.newAmount>0)r.item.amount=Number(a.newAmount);
+   if(/^\d{4}-\d{2}-\d{2}$/.test(a.newDate||'')){r.item.nextDue=a.newDate;r.item.dueDay=Number(a.newDate.slice(8))}
+   refresh();return'Updated, Sir: '+r.item.name+' bill is '+money(r.item.amount)+' due '+r.item.nextDue+'.';
+  }
+  if(a.type==='routine'||a.type==='add_routine'){
+   state.routines.push({id:crypto.randomUUID(),name:a.name||'Routine',interval:a.intervalDays||1,lastDone:today,notifyTime:'09:00'});
+   refresh();return'Routine added, Sir: '+(a.name||'Routine')+' every '+(a.intervalDays||1)+' days.';
+  }
+  if(['done_routine','delete_routine','edit_routine'].includes(a.type)){
+   const r=pick(state.routines,a.match||a.name,null,'routine');if(r.err)return r.err;
+   if(a.type==='done_routine'){r.item.lastDone=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today;if(r.item.alternate&&r.item.lastProduct)r.item.lastProduct=r.item.alternate.find(x=>x!==r.item.lastProduct)||r.item.lastProduct;refresh();return'Done, Sir: '+r.item.name+' marked done '+(r.item.lastDone===today?'today':r.item.lastDone)+'.'}
+   if(a.type==='delete_routine'){state.routines=state.routines.filter(x=>x.id!==r.item.id);refresh();return'Deleted, Sir: '+r.item.name+' routine. Say undo if that was wrong.'}
+   if(a.intervalDays>0)r.item.interval=a.intervalDays;
+   refresh();return'Updated, Sir: '+r.item.name+' every '+r.item.interval+' days.';
+  }
+  if(a.type==='add_shopping'){state.shopping.push({id:crypto.randomUUID(),name:a.name||a.item,qty:a.qty||'',done:false});refresh();return'Added to shopping, Sir: '+(a.name||a.item)+'.'}
+  if(a.type==='done_shopping'||a.type==='delete_shopping'){
+   const r=pick(state.shopping,a.match||a.name,null,'shopping item');if(r.err)return r.err;
+   if(a.type==='done_shopping'){r.item.done=true;refresh();return'Got it, Sir: '+r.item.name+' checked off.'}
+   state.shopping=state.shopping.filter(x=>x.id!==r.item.id);refresh();return'Removed from shopping, Sir: '+r.item.name+'.';
+  }
+  if(a.type==='add_note'){state.notes.push({id:crypto.randomUUID(),text:a.text||a.name,date:new Date().toLocaleDateString()});refresh();return'Note saved, Sir.'}
+  if(a.type==='delete_note'){const r=pick(state.notes,a.match||a.text,null,'note');if(r.err)return r.err;state.notes=state.notes.filter(x=>x.id!==r.item.id);refresh();return'Note deleted, Sir. Say undo if that was wrong.'}
+  if(a.type==='log_study'){state.study.push({id:crypto.randomUUID(),topic:a.topic||a.name||'Study',minutes:Number(a.minutes)||30,date:/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today});refresh();return'Study logged, Sir: '+(a.topic||'Study')+' '+(Number(a.minutes)||30)+' minutes.'}
+  return null;
+  }catch(e){return'Something went wrong doing that, Sir. Nothing was changed.'}
+ };
+})();
+</script>
+
+<script>
 // Long-press AI orb: voice entry (expense / income / task reminder)
 (function(){
  const btn=document.querySelector('nav button[data-tab="ai"]');if(!btn)return;
@@ -963,6 +1113,18 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    let amount=parseAmount(low); if(amount!==null&&amount<10&&/\$\d\.\d\d/.test(low)&&!/cent/.test(low)&&/\b(earnings|earning|income|salary|earned|expense|expenses|spent|paid|cost|bought)\b/.test(low))amount=Math.round(amount*100);
    const done=msg=>{save();try{renderMoney()}catch(e){}try{render()}catch(e){}try{renderA()}catch(e){}if(navigator.vibrate)navigator.vibrate([60,40,60]);say(msg)};
    const clock=window.jarvisClockReply&&window.jarvisClockReply(text);if(clock){say(clock);return true}
+   // v66 basics fallback: undo / delete / edit / paid / done / shopping / note, with yesterday dates
+   const yest=(()=>{const d=new Date();d.setDate(d.getDate()-1);return isoDate(d)})();
+   const dateWord=/\byesterday\b/.test(low)?yest:isoDate(new Date());
+   const crudSay=a=>{const m=window.jarvisCrud(a);if(m)done(m);return true};
+   if(/^\s*(undo|undo that|take that back)\b/.test(low))return crudSay({type:'undo'});
+   let bm;
+   if(bm=low.match(/\bdelete\b.*\b(fuel|grocer\w*|food|rent|income|earnings|expense|entry)\b/))return crudSay({type:'delete_money',match:bm[1],date:/yesterday/.test(low)?yest:undefined,amount:amount||undefined});
+   if(bm=low.match(/\b(?:edit|change)\b.*\b(fuel|grocer\w*|food|rent)\b.*\bto\s+\$?(\d+(?:\.\d{1,2})?)/))return crudSay({type:'edit_money',match:bm[1],newAmount:Number(bm[2])});
+   if(bm=low.match(/\b(?:paid|pay)\b.*\b(rent|emi|insurance|car|electricity|internet|phone)\b.*\bbill\b/)||low.match(/\b(rent|emi|insurance|car)\s+bill\s+(?:is\s+)?paid\b/))return crudSay({type:'pay_bill',match:bm[1]});
+   if(bm=low.match(/\b(head bath|workout|exercise|medicine)\b.*\b(done|finished|completed)\b/)||low.match(/\b(?:done|finished)\b.*\b(head bath|workout|exercise|medicine)\b/))return crudSay({type:'done_routine',match:bm[1],date:dateWord});
+   if(bm=text.match(/\badd\s+(.+?)\s+to\s+(?:the\s+)?shopping(?:\s+list)?\b/i))return crudSay({type:'add_shopping',name:bm[1].trim()});
+   if(bm=text.match(/\b(?:note|remember)\s*[:,-]?\s+(.+)/i)&&/\bnote\b/.test(low))return crudSay({type:'add_note',text:bm[1].trim()});
    // Reminder / task: "remind me to unsubscribe Netflix on December 25" / "add task ... tomorrow at 7 pm"
    if(/\b(remind|reminder|notify me|alert me|ping me|wake me|tell me to|remember to|don'?t let me forget|add (a )?task|create (a )?task|set (a |an )?(reminder|alarm|task)|schedule)\b/.test(low)){
      let title=text.replace(/^.*?\b(?:set (?:a |an )?(?:reminder|alarm|task)|create (?:a )?reminder|add (?:a )?task|remind me|notify me|alert me|ping me|wake me|tell me|remember|schedule)\b\s*(?:to\s+)?/i,'').trim();
@@ -1032,8 +1194,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
      let t=text.trim();t=t.charAt(0).toUpperCase()+t.slice(1);
      state.tasks.push({id:crypto.randomUUID(),title:t,date:isoDate(new Date()),time:'09:00',done:false});
      done('Added as a task for today, Boss: '+t+'.');return}
-   state.money.push({id:crypto.randomUUID(),type:income?'income':'expense',name:what,amount:amount,category:cat,date:isoDate(new Date())});
-   done('Added, Boss: '+what+', '+amount+' dollars, today.');
+   const msg=window.jarvisCrud({type:income?'income':'expense',what:what,amount:amount,category:cat,date:dateWord});done(msg||('Added, Boss: '+what+', '+amount+' dollars.'));
    return true;
  };
  // Conversation mode: long-press once, then JARVIS listens again after every reply.
@@ -1094,7 +1255,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  window.jarvisConvoContinue=function(){if(window.jarvisConvoActive)convoListen()};
  window.voiceEntry=function(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){alert('Voice input is not supported in this browser yet, Sir.');return}
+  if(!SR){toast('Voice input is not supported in this browser yet, Sir.');return}
   window.jarvisConvoActive=true;
   try{speechSynthesis.cancel()}catch(e){}
   if(navigator.vibrate)navigator.vibrate(80);
@@ -1160,12 +1321,22 @@ Decide if this is an action to record or a question/chat.
 Respond with ONLY valid JSON, no markdown:
 {"reply":"short spoken-style reply","action":null}
 or action one of:
-{"type":"income","amount":125,"what":"Earnings"}
-{"type":"expense","amount":38,"what":"Fuel"}
+{"type":"income","amount":125.50,"what":"Earnings","date":"2026-12-18"}
+{"type":"expense","amount":37.28,"what":"Fuel","category":"Transport","date":"2026-12-18"}
+{"type":"delete_money","match":"fuel","date":"2026-12-18","amount":37.28}
+{"type":"edit_money","match":"fuel","amount":37,"newAmount":38}
+{"type":"query_money","match":"fuel","from":"2026-12-01","to":"2026-12-19"}
 {"type":"reminder","title":"Unsubscribe Netflix","date":"2026-12-25","time":"09:00"}
-{"type":"routine","name":"Head bath","intervalDays":3}
+{"type":"complete_task","match":"Netflix"} {"type":"delete_task","match":"Netflix"} {"type":"reschedule_task","match":"Netflix","newDate":"2026-12-26","newTime":"09:00"}
 {"type":"bill","name":"Rent","amount":900,"dueDay":1,"repeatMonths":1}
-Rules: amount is a plain number of dollars. "one twenty five" means 125. If an action lacks an amount, action null and reply asks how much. Never invent amounts or dates not implied. Keep reply under 40 words.`;
+{"type":"pay_bill","match":"rent"} {"type":"edit_bill","match":"rent","newAmount":950} {"type":"delete_bill","match":"rent"}
+{"type":"routine","name":"Head bath","intervalDays":3}
+{"type":"done_routine","match":"head bath"} {"type":"edit_routine","match":"head bath","intervalDays":2} {"type":"delete_routine","match":"head bath"}
+{"type":"add_shopping","name":"Milk","qty":"2"} {"type":"done_shopping","match":"milk"} {"type":"delete_shopping","match":"milk"}
+{"type":"add_note","text":"..."} {"type":"delete_note","match":"..."}
+{"type":"log_study","topic":"AWS","minutes":45,"date":"2026-12-19"}
+{"type":"undo"}
+Rules: amount is a plain number of dollars including cents; "thirty seven dollars twenty eight" means 37.28, "one twenty five" means 125. Always include the date the user meant: yesterday, last Friday, December 14 all become YYYY-MM-DD; today only if no other date is implied. For delete/edit/complete/pay, match is the item name the user referred to. Correction phrases like "no I meant 38" mean edit_money on the last mentioned entry. If an action lacks an amount, action null and reply asks how much. Never invent amounts or dates not implied. Keep reply under 40 words.`;
   let data;
   try{data=await callGemini(key,prompt,true)}
   catch(e){if(e&&e.status===429&&!state.setup.brainVerified){state.setup.brainVerified=true;save();status()}throw e}
@@ -1173,14 +1344,7 @@ Rules: amount is a plain number of dollars. "one twenty five" means 125. If an a
   const txt=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
   return JSON.parse(txt);
  }
- function execute(a){
-  if(!a||!a.type)return;
-  if(a.type==='income'&&a.amount>0)window.jarvisAction('earnings '+a.amount+' dollars '+(a.what||''));
-  else if(a.type==='expense'&&a.amount>0)window.jarvisAction('spent '+a.amount+' dollars on '+(a.what||'expense'));
-  else if(a.type==='reminder'&&a.title){let d='';if(a.date){const p=a.date.split('-');const mn=['January','February','March','April','May','June','July','August','September','October','November','December'][Number(p[1])-1];if(mn)d=' on '+mn+' '+Number(p[2])}window.jarvisAction('remind me to '+a.title+d)}
-  else if(a.type==='routine'&&a.name)window.jarvisAction('add routine '+a.name+' every '+(a.intervalDays||1)+' days');
-  else if(a.type==='bill'&&a.amount>0)window.jarvisAction('add bill '+(a.name||'Bill')+' '+a.amount+' due on the '+(a.dueDay||1));
- }
+ function execute(a){return window.jarvisCrud?window.jarvisCrud(a):null}
  window.jarvisBrainSummarize=async function(items){
   const key=state.setup.brainKey;if(!key)return null;
   const prompt='Summarise each news headline in one short sentence for a personal intelligence feed. Return only JSON: {"summaries":["...", "..."]} with exactly '+items.length+' items in order. Headlines:\n'+items.map((s,i)=>(i+1)+'. ['+s.cat+'] '+s.title).join('\n');
@@ -1202,7 +1366,7 @@ Rules: amount is a plain number of dollars. "one twenty five" means 125. If an a
   try{setCore('thinking','THINKING')}catch(e){}
   try{
    const r=await ask(text);
-   if(r&&r.action)execute(r.action);
+   if(r&&r.action){const msg=execute(r.action)||r.reply||'Done, Sir.';if(spoken){try{speakFluent(msg)}catch(e){}}else addBubble(msg)}
    else if(r&&r.reply){if(spoken){try{speakFluent(r.reply)}catch(e){}}else addBubble(r.reply)}
    else throw new Error('empty');
   }catch(e){
@@ -1263,10 +1427,23 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
  const weight=id=>Number(state.setup.interests[id]||0);
  const listEl=document.getElementById('newsList'),statusEl=document.getElementById('newsStatus');
  function ago(ts){const m=Math.max(1,Math.round((Date.now()-ts)/60000));return m<60?m+'m ago':Math.round(m/60)+'h ago'}
- function classify(title,fallback){
+ function classify(title,fallback,trustFallback){
   const t=' '+title.toLowerCase()+' ';let best=fallback,bestScore=0;
   CATS.forEach(c=>{if(weight(c.id)<=0)return;let s=0;c.kw.forEach(k=>{const hit=k.includes(' ')?t.includes(k):new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(t);if(hit)s++});if(s>bestScore){bestScore=s;best=c.id}});
-  return best;
+  return bestScore>0?best:(trustFallback?fallback:'none');
+ }
+ async function fetchBody(s){
+  const r=await fetch('https://r.jina.ai/'+s.url);
+  if(!r.ok)throw new Error('fetch '+r.status);
+  let text=await r.text();
+  text=text.replace(/^Title:.*$/m,'').replace(/^URL Source:.*$/m,'').replace(/^Markdown Content:\s*/m,'');
+  const paras=text.split(/\n\s*\n/).map(x=>x.replace(/[#>*_`\[\]()]/g,'').trim()).filter(x=>x.length>80||/\b\d{1,3}\s*[-\/]\s*\d{1,2}\b|\b\d+\s*(runs|wickets|overs)\b/i.test(x)).slice(0,10);
+  let article=paras.join('\n\n');
+  if(window.jarvisBrainArticle&&state.setup.brainKey&&article){
+   try{const rewritten=await window.jarvisBrainArticle(s.title,article);if(rewritten)article=rewritten}catch(e){}
+  }
+  if(!article)throw new Error('empty');
+  return article;
  }
  function render(stories){
   if(!listEl)return;
@@ -1279,18 +1456,8 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
    if(s.body)return;
    body.innerHTML='<p class="muted">Fetching the full story, Sir…</p>';
    try{
-    const r=await fetch('https://r.jina.ai/'+s.url);
-    if(!r.ok)throw new Error('fetch '+r.status);
-    let text=await r.text();
-    text=text.replace(/^Title:.*$/m,'').replace(/^URL Source:.*$/m,'').replace(/^Markdown Content:\s*/m,'');
-    const paras=text.split(/\n\s*\n/).map(x=>x.replace(/[#>*_`\[\]()]/g,'').trim()).filter(x=>x.length>80).slice(0,14);
-    let article=paras.join('\n\n');
-    if(window.jarvisBrainArticle&&state.setup.brainKey&&article){
-     try{const rewritten=await window.jarvisBrainArticle(s.title,article);if(rewritten)article=rewritten}catch(e){}
-    }
-    if(!article)throw new Error('empty');
-    s.body=article;save();
-    body.innerHTML=article.split(/\n\s*\n/).map(par=>`<p>${esc(par)}</p>`).join('');
+    s.body=await fetchBody(s);save();
+    body.innerHTML=s.body.split(/\n\s*\n/).map(par=>`<p>${esc(par)}</p>`).join('');
    }catch(e){
     body.innerHTML=`<p>${esc(s.summary||'')}</p><p class="muted">Could not fetch the full story from this source, Sir. Tap the headline to read it at ${esc(s.source||'the source')}.</p>`;
    }
@@ -1309,7 +1476,7 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
   const r=await fetch(`https://hn.algolia.com/api/v1/search?query=${q}&tags=story&hitsPerPage=12&numericFilters=created_at_i>${since},points>2`);
   if(!r.ok)throw new Error('hn');
   const d=await r.json();
-  return (d.hits||[]).filter(h=>h.title&&h.url).map(h=>({title:h.title,url:h.url,source:'Hacker News',ts:h.created_at_i*1000,cat:classify(h.title,cat.id),points:h.points||0}));
+  return (d.hits||[]).filter(h=>h.title&&h.url).map(h=>({title:h.title,url:h.url,source:'Hacker News',ts:h.created_at_i*1000,cat:classify(h.title,cat.id,true),points:h.points||0}));
  }
  async function fetchGDELT(query,fallback){
   const q=encodeURIComponent(query+' sourcelang:english');
@@ -1337,7 +1504,7 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
  async function refresh(){
   if(refreshing)return;refreshing=true;
   const btn=document.getElementById('newsRefresh');
-  const totalSteps=8;let step=0;
+  const totalSteps=9;let step=0;
   const progress=label=>{step++;const pct=Math.round(step/totalSteps*100);if(statusEl)statusEl.textContent='Gathering the last 24 hours, Sir… '+pct+'%';if(btn){btn.disabled=true;btn.textContent='Gathering… '+pct+'%'}};
   if(btn){btn.disabled=true;btn.textContent='Gathering… 0%'}
   if(statusEl)statusEl.textContent='Gathering the last 24 hours, Sir… 0%';
@@ -1349,7 +1516,8 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
   hnResults.forEach(r=>{if(r.status==='fulfilled')all=all.concat(r.value)});progress();
   const groups=[
    ['artificial intelligence OR OpenAI OR Anthropic OR Gemini','ai'],
-   ['cricket OR India','india'],
+   ['cricket match report score OR India cricket','cricket'],
+   ['India news','india'],
    ['Kansas OR "Kansas City"','kansas'],
    ['"stock market" OR inflation OR economy','finance'],
    ['movies OR Netflix OR fitness OR health','movies'],
@@ -1364,7 +1532,13 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
    try{all=all.concat(await fetchGDELT('(cricket OR India OR Kansas OR "artificial intelligence")','world'))}catch(e){}
   }
   const seen=new Set();
-  all=all.filter(s=>{const k=s.title.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().slice(0,80);if(seen.has(k))return false;seen.add(k);return weight(s.cat)>0});
+  const keptTitles=[];
+  all=all.filter(s=>{
+   if(s.cat==='none'||weight(s.cat)<=0)return false;
+   const toks=new Set(s.title.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(t=>t.length>3));
+   for(const prev of keptTitles){let inter=0;toks.forEach(t=>{if(prev.has(t))inter++});const union=new Set([...toks,...prev]).size;if(union&&inter/union>0.45)return false}
+   keptTitles.push(toks);return true;
+  });
   all.forEach(s=>{const ageH=Math.max(0,(Date.now()-s.ts)/3600000);s.score=weight(s.cat)*(1+Math.min(s.points,100)/50)*Math.max(0.3,1-ageH/36)});
   all.sort((a,b)=>b.score-a.score);
   const picked=[],perCat={};
@@ -1374,6 +1548,9 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
   if(window.jarvisBrainSummarize&&state.setup.brainKey&&picked.length){
    try{const sums=await window.jarvisBrainSummarize(picked);if(sums)picked.forEach((s,i)=>s.summary=sums[i]||'')}catch(e){}
   }
+  progress();
+  if(statusEl)statusEl.textContent='Fetching full stories, Sir…';
+  await Promise.allSettled(picked.map(async s=>{try{s.body=await fetchBody(s)}catch(e){s.body=''}}));
   progress();
   if(picked.length){
    state.newsBrief={at:Date.now(),stories:picked};save();render(picked);
