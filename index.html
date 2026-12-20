@@ -482,7 +482,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 77</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 78</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -542,7 +542,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
   <div class="card"><h2>Settings</h2><p class="muted" id="setupSummary">Answer these once and JARVIS becomes yours. You can change everything later.</p>
   <div class="actions" style="justify-content:flex-start"><button class="secondary" id="setupEdit" type="button" style="display:none">Edit setup</button></div>
   <form id="setupForm"><label>What should JARVIS call you?<input name="name" placeholder="Your name"></label><label>Morning briefing time<input name="briefingTime" type="time" value="08:00"></label><label>Quiet hours start<input name="quietStart" type="time" value="22:00"></label><label>Quiet hours end<input name="quietEnd" type="time" value="07:00"></label><div class="actions" style="justify-content:flex-start"><button>Save setup</button><button class="secondary" id="setupCancel" type="button" style="display:none">Cancel</button></div></form></div>
-  <div class="card"><h2>JARVIS Brain (free)</h2><p class="muted" id="brainStatus">No brain connected yet. JARVIS uses built-in commands.</p><div id="brainForm"><p class="muted">Get a free key at aistudio.google.com → Get API key. Paste it here — it is stored only on this phone, never uploaded. Your words go to Gemini. When you ask about money or what is due, a short summary (totals and latest names) also goes to Gemini so JARVIS can phrase the answer naturally; your full records stay on this phone.</p><label>Gemini API key<input id="brainKey" type="password" placeholder="Paste key here" autocomplete="off"></label></div><div class="actions" style="justify-content:flex-start"><button id="brainSave" type="button">Connect brain</button><button id="brainReplace" type="button" class="secondary" style="display:none">Replace key</button><button id="brainCancel" type="button" class="secondary" style="display:none">Cancel</button><button id="brainRemove" type="button" class="danger" style="display:none">Remove key</button></div></div>
+  <div class="card"><h2>JARVIS Brain (free)</h2><p class="muted" id="brainStatus">No brain connected yet. JARVIS uses built-in commands.</p><div id="brainForm"><p class="muted">Get a free key at aistudio.google.com → Get API key. Paste it here — it is stored only on this phone, never uploaded. Your words go to Gemini. When JARVIS answers a question — money, bills, routines, shopping, notes, study, weather, due items — a short summary of that answer (totals, names, dates) also goes to Gemini so it can phrase the reply naturally; your full records stay on this phone. Confirmations like "added" never leave the phone.</p><label>Gemini API key<input id="brainKey" type="password" placeholder="Paste key here" autocomplete="off"></label></div><div class="actions" style="justify-content:flex-start"><button id="brainSave" type="button">Connect brain</button><button id="brainReplace" type="button" class="secondary" style="display:none">Replace key</button><button id="brainCancel" type="button" class="secondary" style="display:none">Cancel</button><button id="brainRemove" type="button" class="danger" style="display:none">Remove key</button></div></div>
   <div class="card"><h2>JARVIS interests</h2><p class="muted">What your intelligence feed follows. Numbers show how strongly JARVIS weights each topic — it learns from More/Less on stories. Tap to turn a topic on or off.</p><div id="interestChips"></div></div>
   <div class="card"><h2>Voice & appearance</h2><label class="check-row"><input type="checkbox" id="voiceToggle" style="width:auto"> <span>JARVIS speaks replies aloud</span></label><label>JARVIS voice<select id="voiceSel"><option value="">Automatic — British male</option></select></label><div class="actions" style="justify-content:flex-start"><button class="secondary" id="voiceTestBtn" type="button">Test voice</button></div><p class="muted">Calm British delivery. If every voice sounds robotic, install English (UK) voice data in Android Settings → Accessibility → Text-to-speech output.</p><label>Accent color<select id="accentSel"><option value="#35d3ff">Cyan</option><option value="#ffb020">Orange</option><option value="#7CFC98">Green</option><option value="#c792ff">Purple</option></select></label></div>
   <div class="card"><h2>Your data</h2><p class="muted">Backup everything JARVIS knows, or restore it on a new phone.</p><div class="actions" style="justify-content:flex-start"><button id="exportBtn">Export backup</button><label class="secondary" style="padding:10px 14px;border:1px solid #3D7CA8;background:#0E2C47;color:#BFE9FF;cursor:pointer">Import backup<input type="file" id="importFile" accept=".json" style="display:none"></label></div></div>
@@ -655,7 +655,7 @@ window.jarvisClockReply=function(text){
  if(/\b(what(?:'s| is)?\s+(?:today'?s\s+)?date|what day is (?:it|today)|today'?s date)\b/.test(low))return `Today is ${now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}, Sir.`;
  return null;
 };
-async function jarvisReply(q){
+async function jarvisReplyLocal(q){
  const clock=window.jarvisClockReply(q);if(clock)return clock;
  const text=q.toLowerCase();
  let m=text.match(/add (.+?) every (\d+) days?/);
@@ -685,8 +685,16 @@ async function jarvisReply(q){
    const top=Object.entries(cats).sort((x,y)=>y[1]-x[1])[0];
    const mf=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});return [new Date().toLocaleDateString(undefined,{month:'long'})+' so far, Sir','Income: '+mf(inc),'Expenses: '+mf(out),'Balance: '+mf(bal)+(inc?' — you kept '+rate+'% of income':''),...(top?['Biggest expense: '+top[0]+' — '+mf(top[1])]:[]),month.length+' entries logged.'].join('\n');
  }
+ if(text.includes('shopping'))return window.jarvisCrud?window.jarvisCrud({type:'query_shopping'}):'Shopping list is clear, Sir.';
+ if(text.includes('note'))return window.jarvisCrud?window.jarvisCrud({type:'query_notes'}):'No notes saved yet, Sir.';
+ if(text.includes('study')||text.includes('studied'))return window.jarvisCrud?window.jarvisCrud({type:'query_study'}):'No study logged yet, Sir.';
+ if(text.includes('task'))return window.jarvisCrud?window.jarvisCrud({type:'query_tasks'}):'No open tasks, Sir.';
+ let sm=text.match(/^search\s+(.+)/);if(sm&&window.webSearch)return window.webSearch(sm[1].trim());
+ sm=text.match(/^suggest\s+(.+\b(?:frequency|how often)\b.*)/);if(sm&&window.webSuggest)return window.webSuggest(sm[1].trim().replace(/\s+frequency$/,''));
  return 'I can help with money, routines, bills, tasks, shopping, notes, and your daily briefing, Sir. Try: “How is my money this month?” or “What is due today?”';
 }
+// All local answers (except confirmations/errors, guarded inside) are Gemini-phrased with locked facts.
+async function jarvisReply(q){const r=await jarvisReplyLocal(q);if(window.jarvisPhraseAnswer)return window.jarvisPhraseAnswer(r,q);return r}
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';if(window.jarvisBrain&&state.setup.brainKey){window.jarvisBrain(v,false);return}if(window.jarvisAction&&/\b(remind|reminder|notify me|alert me|ping me|earnings|earned|income|salary|fuel|grocer|spent|paid|cost|bought|routine|bill)\b/i.test(v)&&/\d|one|two|three|four|five|six|seven|eight|nine|ten|hundred|remind|routine/i.test(v)){window.jarvisAction(v);addBubble('Done, Sir.');return}setCore('thinking','THINKING');const typing=document.createElement('div');typing.className='bubble jarvis';typing.textContent='J.A.R.V.I.S. is thinking…';$('#chatLog').appendChild(typing);setTimeout(async()=>{const r=await jarvisReply(v);typing.remove();addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
 $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addBubble('Voice input is not supported in this browser yet. Type your command instead.');return}const rec=new SR();rec.lang='en-US';setCore('listening','LISTENING');rec.onend=()=>setCore('idle','SYSTEMS ONLINE');rec.onerror=()=>setCore('idle','SYSTEMS ONLINE');rec.onresult=e=>{$('#chatInput').value=e.results[0][0].transcript;$('#chatForm').requestSubmit()};rec.start()};
 
@@ -1068,6 +1076,58 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    if(b.length){lines.push('Bills:');b.forEach(x=>lines.push('• '+x))}
    return lines.join('\n');
   }
+  if(a.type==='query_bills'){
+   if(!(state.bills||[]).length)return'No bills saved yet, Sir.';
+   const lines=['Bills, Sir:'];
+   state.bills.slice().sort((x,y)=>billDue(x)-billDue(y)).forEach(b=>lines.push('• '+b.name+' — '+money(b.amount)+' · due '+humanDate(isoDate(billDue(b)))));
+   return lines.join('\n');
+  }
+  if(a.type==='query_routines'){
+   if(!(state.routines||[]).length)return'No routines saved yet, Sir.';
+   const lines=['Routines, Sir:'];
+   state.routines.forEach(r=>lines.push('• '+r.name+' — every '+r.interval+(r.interval===1?' day':' days')+' · next '+humanDate(isoDate(routineDue(r)))));
+   return lines.join('\n');
+  }
+  if(a.type==='query_shopping'){
+   const open=(state.shopping||[]).filter(x=>!x.done);
+   if(!open.length)return'Shopping list is clear, Sir. Nothing to buy.';
+   const lines=['Shopping list, Sir:'];
+   open.forEach(x=>lines.push('• '+x.name+(x.qty?' — qty '+x.qty:'')));
+   return lines.join('\n');
+  }
+  if(a.type==='query_notes'){
+   if(!(state.notes||[]).length)return'No notes saved yet, Sir.';
+   const lines=['Your notes, Sir:'];
+   state.notes.slice(-5).forEach(n=>lines.push('• '+n.text));
+   return lines.join('\n');
+  }
+  if(a.type==='query_study'){
+   if(!(state.study||[]).length)return'No study logged yet, Sir.';
+   const todayMins=state.study.filter(x=>x.date===today).reduce((t,x)=>t+Number(x.minutes||0),0);
+   const totalMins=state.study.reduce((t,x)=>t+Number(x.minutes||0),0);
+   const lines=['Study, Sir:','Today: '+todayMins+' minutes','Total: '+Math.floor(totalMins/60)+'h '+(totalMins%60)+'m','Latest:'];
+   state.study.slice(-5).reverse().forEach(x=>lines.push('• '+(x.topic||'Study')+' — '+Number(x.minutes||0)+' minutes · '+humanDate(x.date)));
+   return lines.join('\n');
+  }
+  if(a.type==='query_tasks'){
+   const open=(state.tasks||[]).filter(x=>!x.done).sort((x,y)=>String(x.date).localeCompare(String(y.date)));
+   if(!open.length)return'No open tasks, Sir. All clear.';
+   const lines=['Open tasks, Sir:'];
+   open.slice(0,7).forEach(t=>lines.push('• '+t.title+' — '+humanDate(t.date)+(t.time?' at '+fmtTime12(t.time):'')));
+   return lines.join('\n');
+  }
+  if(a.type==='query_weather'){
+   const w=document.getElementById('weather');const txt=w?w.textContent.trim():'';
+   if(!txt||/loading|Local conditions|unavailable/i.test(txt))return'Weather is still loading, Sir. Check the Weather card on Home in a moment.';
+   const lines=['Weather, Sir:'];
+   txt.split('·').map(x=>x.trim()).filter(Boolean).forEach(x=>lines.push(x));
+   return lines.join('\n');
+  }
+  if(a.type==='query_briefing'){
+   const due=window.jarvisCrud({type:'query_due',days:0});
+   const w=window.jarvisCrud({type:'query_weather'});
+   return 'Briefing, Sir:\n'+due.replace(/^Due, Sir:\n?/,'')+(!/still loading/.test(w)?'\n'+w.replace(/^Weather, Sir:\n?/,'Weather:\n'):'');
+  }
   if(a.type==='reminder'||a.type==='add_task'){
    const date=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today;
    state.tasks.push({id:crypto.randomUUID(),title:a.title||a.name||'Reminder',date:date,time:a.time||'09:00',done:false});
@@ -1268,7 +1328,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
     const t=(parsed.transcript||'').trim();
     if(/^(stop|stop voice|that'?s all|goodbye|bye|never mind)[.!]?$/i.test(t)){convoEnd('Standing by, Sir.');return}
     convoShow('JARVIS is thinking…');
-    if(parsed.action&&window.jarvisCrud){let msg=window.jarvisCrud(parsed.action)||parsed.reply||'Done, Sir.';if(['query_money','query_due'].includes(parsed.action.type)&&window.jarvisPhraseAnswer){window.jarvisPhraseAnswer(msg,parsed.transcript||'').then(m=>{try{speakFluent(m)}catch(e){}})}else{try{speakFluent(msg)}catch(e){}}}
+    if(parsed.action&&window.jarvisCrud){let msg=window.jarvisCrud(parsed.action)||parsed.reply||'Done, Sir.';if(/^query_/.test(parsed.action.type)&&window.jarvisPhraseAnswer){window.jarvisPhraseAnswer(msg,parsed.transcript||'').then(m=>{try{speakFluent(m)}catch(e){}})}else{try{speakFluent(msg)}catch(e){}}}
     else if(parsed.reply){try{speakFluent(parsed.reply)}catch(e){}}
     else if(t&&window.jarvisBrain)window.jarvisBrain(t,true);
    },err=>{
@@ -1326,13 +1386,13 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
 </script>
 
 <script>
-// JARVIS Brain: free Gemini. Words go to Gemini; query summaries (totals/latest names) go for natural phrasing, numbers locked+verified locally, full records stay on phone
+// JARVIS Brain: free Gemini. Words go to Gemini; answer summaries go for natural phrasing (all answers except confirmations), numbers locked+verified locally, full records stay on phone
 (function(){
  let replacing=false;
  const saveBtn=document.getElementById('brainSave'),rmBtn=document.getElementById('brainRemove'),keyIn=document.getElementById('brainKey'),formEl=document.getElementById('brainForm'),replaceBtn=document.getElementById('brainReplace'),cancelBtn=document.getElementById('brainCancel');
  const status=()=>{
   const el=document.getElementById('brainStatus');const connected=!!state.setup.brainKey;
-  if(el)el.textContent=!connected?'No brain connected yet. JARVIS uses built-in commands.':state.setup.brainVerified?'Brain connected and verified, Sir. JARVIS understands any phrasing; money/due summaries are phrased by Gemini with numbers locked on this phone.':'Brain key saved, Sir. It will be verified on first use.';
+  if(el)el.textContent=!connected?'No brain connected yet. JARVIS uses built-in commands.':state.setup.brainVerified?'Brain connected and verified, Sir. JARVIS understands any phrasing; answers are phrased by Gemini with numbers locked and verified on this phone; confirmations stay local.':'Brain key saved, Sir. It will be verified on first use.';
   const showForm=!connected||replacing;
   if(formEl)formEl.style.display=showForm?'':'none';
   if(saveBtn)saveBtn.style.display=showForm?'':'none';
@@ -1368,7 +1428,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
   const today=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   const timeNow=now.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
   const prompt=`You are J.A.R.V.I.S., a personal assistant. Address the user as Sir or Boss. Today is ${today}. The current local time is ${timeNow}. If asked the time or date, use exactly that. The user said: "${text}"
-Database schema you query/write: money entries have fields name, amount, type (income or expense), category, date. Tasks have title, date, time, done. Bills have name, amount, dueDay, repeatMonths. Routines have name, intervalDays, lastDone. Shopping has name, qty, done. Notes have text. Study has topic, minutes, date. For a question about totals, return query_money with match expense/income/category and from/to dates; the phone sums matching rows and answers. Decide if this is an action to record or a question/chat.
+Database schema you query/write: money entries have fields name, amount, type (income or expense), category, date. Tasks have title, date, time, done. Bills have name, amount, dueDay, repeatMonths. Routines have name, intervalDays, lastDone. Shopping has name, qty, done. Notes have text. Study has topic, minutes, date. For a question about totals, return query_money with match expense/income/category and from/to dates; the phone sums matching rows and answers. Questions about bills, routines, shopping list, notes, study, tasks, weather, due items or briefing must return the matching query_bills/query_routines/query_shopping/query_notes/query_study/query_tasks/query_weather/query_due/query_briefing action — never answer those from memory, the phone has the real data. Decide if this is an action to record or a question/chat.
 Respond with ONLY valid JSON, no markdown:
 {"reply":"short spoken-style reply","action":null}
 or action one of:
@@ -1386,7 +1446,7 @@ or action one of:
 {"type":"add_shopping","name":"Milk","qty":"2"} {"type":"done_shopping","match":"milk"} {"type":"delete_shopping","match":"milk"}
 {"type":"add_note","text":"..."} {"type":"delete_note","match":"..."}
 {"type":"log_study","topic":"AWS","minutes":45,"date":"2026-12-19"}
-{"type":"query_due","days":1} {"type":"undo"}
+{"type":"query_due","days":1} {"type":"query_bills"} {"type":"query_routines"} {"type":"query_shopping"} {"type":"query_notes"} {"type":"query_study"} {"type":"query_tasks"} {"type":"query_weather"} {"type":"query_briefing"} {"type":"undo"}
 Rules: amount is a plain number of dollars including cents; "thirty seven dollars twenty eight" means 37.28, "one twenty five" means 125. Always include the date the user meant: yesterday, last Friday, December 14 all become YYYY-MM-DD; today only if no other date is implied. For delete/edit/complete/pay, match is the item name the user referred to. Any phrasing means the same: 'spent 30 at grocery store' is expense Groceries 30 today; 'filled tank 30' is expense Fuel 30. Correction phrases like 'mistakenly said 30, it is 35, update it' or 'no I meant 38' mean edit_money with amount=old amount, newAmount=corrected amount, match=item named or last mentioned type. If an action lacks an amount, action null and reply asks how much. Never invent amounts or dates not implied. Keep reply under 40 words, in short clean lines with human dates (Dec 19, today) and comma-formatted amounts; never raw ISO dates or semicolon lists.`;
   let data;
   try{data=await callGemini(key,prompt,true)}
@@ -1419,7 +1479,7 @@ Rules: amount is a plain number of dollars including cents; "thirty seven dollar
      const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});
      const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
      const now=new Date();const today=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-     const prompt='You are J.A.R.V.I.S. Today is '+today+'. Listen to the audio. The speaker has an Indian English accent. Transcribe exactly, then decide action. Database: money(name,amount,type income/expense,category,date), tasks, bills, routines, shopping, notes, study. Return ONLY JSON {"transcript":"...","reply":"short reply","action":null} action shapes: {"type":"income","amount":140,"what":"Income","date":"YYYY-MM-DD"} {"type":"expense","amount":30,"what":"Groceries","category":"Food","date":"YYYY-MM-DD"} {"type":"edit_money","match":"income","amount":140,"newAmount":143} {"type":"delete_money","match":"fuel","date":"YYYY-MM-DD"} {"type":"query_money","match":"expenses","from":"YYYY-MM-DD","to":"YYYY-MM-DD"} {"type":"query_due","days":1} {"type":"reminder","title":"...","date":"YYYY-MM-DD","time":"09:00"} {"type":"complete_task","match":"..."} {"type":"pay_bill","match":"rent"} {"type":"done_routine","match":"head bath"} {"type":"add_shopping","name":"Milk"} {"type":"undo"}. Questions must return query actions, never reminder/task. Never invent amounts.';
+     const prompt='You are J.A.R.V.I.S. Today is '+today+'. Listen to the audio. The speaker has an Indian English accent. Transcribe exactly, then decide action. Database: money(name,amount,type income/expense,category,date), tasks, bills, routines, shopping, notes, study. Return ONLY JSON {"transcript":"...","reply":"short reply","action":null} action shapes: {"type":"income","amount":140,"what":"Income","date":"YYYY-MM-DD"} {"type":"expense","amount":30,"what":"Groceries","category":"Food","date":"YYYY-MM-DD"} {"type":"edit_money","match":"income","amount":140,"newAmount":143} {"type":"delete_money","match":"fuel","date":"YYYY-MM-DD"} {"type":"query_money","match":"expenses","from":"YYYY-MM-DD","to":"YYYY-MM-DD"} {"type":"query_due","days":1} {"type":"query_bills"} {"type":"query_routines"} {"type":"query_shopping"} {"type":"query_notes"} {"type":"query_study"} {"type":"query_tasks"} {"type":"query_weather"} {"type":"query_briefing"} {"type":"reminder","title":"...","date":"YYYY-MM-DD","time":"09:00"} {"type":"complete_task","match":"..."} {"type":"pay_bill","match":"rent"} {"type":"done_routine","match":"head bath"} {"type":"add_shopping","name":"Milk"} {"type":"undo"}. Questions must return query actions, never reminder/task. Never invent amounts.';
      const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inlineData:{mimeType:blob.type,data:b64}}]}],generationConfig:{responseMimeType:'application/json',temperature:0.1}})});
      if(!res.ok)throw new Error('ears '+res.status);
      const d=await res.json();const txt=d.candidates[0].content.parts.map(x=>x.text||'').join('');
@@ -1448,15 +1508,24 @@ Rules: amount is a plain number of dollars including cents; "thirty seven dollar
  // Natural phrasing with locked numbers: local answer is the fact sheet; Gemini only rewords.
  function phraseNumbers(t){return (String(t).match(/-?\$?[\d,]+(?:\.\d+)?%?/g)||[]).map(x=>x.replace(/[$,%]/g,'')).filter(x=>x!==''&&x!=='-').map(Number).filter(x=>!isNaN(x))}
  function phraseVerify(facts,reply){
-  if(!reply||reply.length<10||reply.length>900)return false;
+  facts=String(facts);
+  if(!reply||reply.length<10||reply.length>Math.max(900,facts.length*1.5+200))return false;
   const allowed=phraseNumbers(facts);
   const nums=phraseNumbers(reply);
-  if(nums.some(n=>!allowed.some(a=>Math.abs(a-n)<0.005)))return false; // invented/altered number
-  const money=(String(facts).match(/\$[\d,]+(?:\.\d+)?/g)||[]).map(x=>Number(x.replace(/[$,]/g,'')));
-  if(money.some(m=>!nums.some(n=>Math.abs(n-m)<0.005)))return false; // key figure dropped
-  const names=String(facts).split('\n').filter(l=>l.trim().startsWith('•')).map(l=>l.replace('•','').split('—')[0].trim()).filter(Boolean);
+  if(nums.some(n=>!allowed.some(a=>Math.abs(a-n)<0.005)))return false; // invented/altered number (amounts, temps, %, counts, dates)
+  // Key figures must survive: every $ amount, % and degree temperature in the facts
+  const keyFigs=(facts.match(/\$[\d,]+(?:\.\d+)?|-?[\d,]+(?:\.\d+)?%|-?[\d,]+(?:\.\d+)?°F?/g)||[]).map(x=>Number(x.replace(/[$,%°F]/g,'')));
+  if(keyFigs.some(m=>!nums.some(n=>Math.abs(n-m)<0.005)))return false; // key figure dropped
+  const names=facts.split('\n').filter(l=>l.trim().startsWith('•')).map(l=>l.replace('•','').split('—')[0].trim()).filter(Boolean);
   const low=reply.toLowerCase();
   if(names.some(n=>!low.includes(n.toLowerCase())))return false; // item dropped/renamed
+  // Human dates in facts (Dec 19) must survive as Dec 19 / December 19
+  const months={jan:'january',feb:'february',mar:'march',apr:'april',may:'may',jun:'june',jul:'july',aug:'august',sep:'september',oct:'october',nov:'november',dec:'december'};
+  const dates=facts.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})\b/g)||[];
+  if(dates.some(d=>{const m=d.split(' ');return !low.includes(d.toLowerCase())&&!low.includes(months[m[0].toLowerCase()]+' '+m[1])}))return false;
+  // Source URLs must survive verbatim
+  const urls=facts.match(/https?:\/\/[^\s]+/g)||[];
+  if(urls.some(u=>!reply.includes(u)))return false;
   if(/\d{4}-\d{2}-\d{2}/.test(reply))return false; // raw ISO date
   return true;
  }
@@ -1464,17 +1533,22 @@ Rules: amount is a plain number of dollars including cents; "thirty seven dollar
  window.jarvisPhraseAnswer=async function(facts,question){
   const key=state.setup.brainKey;
   if(!key||!navigator.onLine||!facts)return facts;
+  if(window.__brainLimitedDay===new Date().toDateString())return facts; // limit already hit today: no extra call
+  // Confirmations, errors and verbatim search results stay short, local and instant.
+  if(/^(Added|Deleted|Updated|Paid|Done|Moved|Got it|Removed|Reminder set|Bill added|Routine added|Note saved|Note deleted|Study logged|Undone|Shampoo routine|Added as a task|That looks like a duplicate|I could not find|How much|Nothing to undo|Something went wrong|Brain limit|Brain key|Brain unreachable|Weather is still loading|Here is what I found|I could not reach|I searched)/.test(String(facts).trim()))return facts;
   const addr=['Sir','Boss','Chief'][Math.floor(Math.random()*3)];
   const tone=['warm and pleased','calm and matter-of-fact','lightly witty','brief and crisp','encouraging'][Math.floor(Math.random()*5)];
-  const prompt='You are J.A.R.V.I.S., a personal assistant. The user asked: "'+String(question||'')+'"\nBelow are exact facts computed on the phone. Phrase the answer naturally in your own words, '+tone+', addressing the user as '+addr+'. Vary the wording; do not use a fixed template. React to the context (healthy balance, heavy spending, busy day) in one short clause if it fits.\nSTRICT RULES: use ONLY the numbers, dates, names and amounts in the facts, copied exactly (comma amounts like $1,295.64, human dates like Dec 19 or today). Never invent, round, convert or drop a figure or item. No ISO dates, no semicolon lists, no markdown. Concise: short clean lines, bullets allowed for lists.\n\nFACTS:\n'+facts;
+  const prompt='You are J.A.R.V.I.S., a personal assistant. The user asked: "'+String(question||'')+'"\nBelow are exact facts computed on the phone. Phrase the answer naturally in your own words, '+tone+', addressing the user as '+addr+'. Vary the wording; do not use a fixed template. React to the context (healthy balance, heavy spending, busy day, cold weather, clear list) in one short clause if it fits.\nSTRICT RULES: use ONLY the numbers, dates, names and amounts in the facts, copied exactly (comma amounts like $1,295.64, temperatures like 38°F, human dates like Dec 19 or today, any URL verbatim). Never invent, round, convert (no °F to °C) or drop a figure, item, date or link. No ISO dates, no semicolon lists, no markdown. Concise: short clean lines, bullets allowed for lists.\n\nFACTS:\n'+facts;
   try{
-   const d=await Promise.race([callGemini(key,prompt,false,320,0.85),new Promise((_,rej)=>setTimeout(()=>rej(new Error('phrase timeout')),6000))]);
+   const d=await Promise.race([callGemini(key,prompt,false,420,0.85),new Promise((_,rej)=>setTimeout(()=>rej(new Error('phrase timeout')),6000))]);
    const reply=d.candidates[0].content.parts.map(x=>x.text||'').join('').replace(/\*\*/g,'').trim();
    return phraseVerify(facts,reply)?reply:facts;
   }catch(e){return facts}
  };
  window.jarvisBrain=async function(text,spoken){
   const clock=window.jarvisClockReply&&window.jarvisClockReply(text);
+  const sm=String(text).trim().match(/^(search)\s+(.+)/i)||String(text).trim().match(/^(suggest)\s+(.+\b(?:frequency|how often)\b.*)/i);
+  if(sm&&window.webSearch&&window.webSuggest){try{setCore('thinking','THINKING')}catch(e){}const raw=sm[1].toLowerCase()==='search'?await window.webSearch(sm[2].trim()):await window.webSuggest(sm[2].trim().replace(/\s+frequency$/i,''));const msg=await window.jarvisPhraseAnswer(raw,text);if(spoken){try{speakFluent(msg)}catch(e){}}else addBubble(msg);try{setCore('idle','SYSTEMS ONLINE')}catch(e){}return}
   if(clock){if(spoken){try{speakFluent(clock)}catch(e){}}else addBubble(clock);return}
   if(!state.setup.brainKey){window.jarvisAction(text);return}
   try{setCore('thinking','THINKING')}catch(e){}
@@ -1482,11 +1556,12 @@ Rules: amount is a plain number of dollars including cents; "thirty seven dollar
    const r=await ask(text);
    state.setup.lastBrain='answered '+(r&&r.action?r.action.type:'chat')+' '+new Date().toLocaleTimeString();save();
    if(r&&r.action&&/^(what|how|when|show|tell|list)\b/i.test(text)&&['reminder','add_task'].includes(r.action.type)){const msg=await window.jarvisPhraseAnswer(window.jarvisCrud({type:'query_money',match:'expenses'})||r.reply,text);if(spoken){try{speakFluent(msg)}catch(e){}}else addBubble(msg)}
-   else if(r&&r.action){let msg=execute(r.action)||r.reply||'Done, Sir.';if(['query_money','query_due'].includes(r.action.type))msg=await window.jarvisPhraseAnswer(msg,text);if(spoken){try{speakFluent(msg)}catch(e){}}else addBubble(msg)}
+   else if(r&&r.action){let msg=execute(r.action)||r.reply||'Done, Sir.';if(/^query_/.test(r.action.type))msg=await window.jarvisPhraseAnswer(msg,text);if(spoken){try{speakFluent(msg)}catch(e){}}else addBubble(msg)}
    else if(r&&r.reply){if(spoken){try{speakFluent(r.reply)}catch(e){}}else addBubble(r.reply)}
    else throw new Error('empty');
   }catch(e){
    // Limit / rejected key: say so plainly, then fall back so no entry is lost
+   if(e&&(e.status===429||[400,401,403].includes(e.status)))window.__brainLimitedDay=new Date().toDateString();
    const notice=e&&e.status===429?'Brain limit reached for today, Sir — built-in commands still work, and the brain returns after the daily reset.':e&&[400,401,403].includes(e.status)?'Brain key was rejected, Sir — check it in Settings. Built-in commands still work.':null;
    if(spoken){if(notice){try{speakFluent(e.status===429?'Brain limit reached today, Sir. Built-in commands still work.':'Brain key rejected, Sir. Built-in commands still work.',()=>window.jarvisAction(text))}catch(err){window.jarvisAction(text)}}else window.jarvisAction(text)}
    else{
