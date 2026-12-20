@@ -482,7 +482,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 74</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 75</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -1657,7 +1657,7 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
 })();
 </script>
 
-<style id="v74-motion">
+<style id="v75-motion">
 :root{--spring:cubic-bezier(.34,1.56,.64,1)}
 #tabPill{position:absolute;border-radius:16px;background:linear-gradient(180deg,#36CFFF33,#36CFFF14);box-shadow:inset 0 2px 0 var(--cyan),0 0 16px #35d3ff33;transition:left .28s var(--spring),width .28s var(--spring),top .28s var(--spring),height .28s var(--spring);pointer-events:none;z-index:0}
 nav button{position:relative;z-index:1}
@@ -1677,6 +1677,14 @@ button.danger[data-hold]::after{content:"";position:absolute;inset:0;background:
 @keyframes skel{to{background-position:-200% 0}}
 #newsList.fade-in{animation:fadeUp .28s var(--spring) both}
 .btn-progress{position:relative}
+.seg-bar{position:relative}
+#segPill{position:absolute;border-radius:12px;background:linear-gradient(180deg,#77D6FF,#36CFFF);box-shadow:0 0 14px #36CFFF44;transition:left .28s var(--spring),width .28s var(--spring),top .28s var(--spring),height .28s var(--spring);pointer-events:none;z-index:0}
+.seg-bar button{position:relative;z-index:1}
+.seg-bar button.active{background:transparent!important}
+.collapse-form.open{animation:fadeUp .25s var(--spring) both}
+.item.open .e-actions{animation:fadeUp .22s var(--spring) both}
+.chip:active,.quick-row button:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){#segPill{transition:none!important}.collapse-form.open,.item.open .e-actions{animation:none!important}}
 @media(prefers-reduced-motion:reduce){#tabPill,.row-collapse{transition:none!important}#checkDraw.show circle,#checkDraw.show path,.skel,#newsList.fade-in{animation:none!important;stroke-dashoffset:0}}
 </style>
 <div id="checkDraw" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>
@@ -1692,30 +1700,31 @@ const nav=$('nav');let pill=null;
 function movePill(){if(!nav)return;if(!pill){pill=document.createElement('span');pill.id='tabPill';nav.prepend(pill)}const b=nav.querySelector('button.active');if(!b){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.left=b.offsetLeft+'px';pill.style.top=b.offsetTop+'px';pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px'}
 addEventListener('resize',movePill);
 const origShow=window.showTab;
-if(origShow){window.showTab=function(tab,push){const r=origShow(tab,push);requestAnimationFrame(()=>{movePill();const sec=document.getElementById('tab-'+tab);decode(sec?sec.querySelector('.page-title'):$('#greeting'));if(tab==='today')decode($('#greeting'))});return r}}
+if(origShow){window.showTab=function(tab,push){const r=origShow(tab,push);requestAnimationFrame(()=>{movePill();const sec=document.getElementById('tab-'+tab);decode(sec?sec.querySelector('.page-title'):$('#greeting'));if(tab==='today')decode($('#greeting'));if(sec&&!RM)[...sec.querySelectorAll('.card h2')].slice(0,6).forEach((h,i)=>setTimeout(()=>decode(h),i*45))});return r}}
 setTimeout(movePill,60);setTimeout(movePill,600);
 /* 2 odometer */
-['moneyIn','moneyOut','moneyBal','dueCount','billCount'].forEach(id=>{const el=document.getElementById(id);if(!el)return;let prev=parseFloat(el.textContent.replace(/[^0-9.-]/g,''))||0,busy=false;
+['moneyIn','moneyOut','moneyBal','dueCount','billCount','nextDateDays'].forEach(id=>{const el=document.getElementById(id);if(!el)return;let prev=parseFloat(el.textContent.replace(/[^0-9.-]/g,''))||0,busy=false;
  new MutationObserver(()=>{if(busy)return;const txt=el.textContent;const target=parseFloat(txt.replace(/[^0-9.-]/g,''));if(isNaN(target)||target===prev){prev=isNaN(target)?prev:target;return}const from=prev;prev=target;el.setAttribute('aria-label',txt);if(RM)return;busy=true;const money=txt.includes('$'),pad=/^\d\d$/.test(txt.trim()),t0=performance.now();
-  const step=t=>{const k=Math.min(1,(t-t0)/280),e=1-Math.pow(1-k,3),v=from+(target-from)*e;el.textContent=money?'$'+v.toLocaleString(undefined,{maximumFractionDigits:2}):pad?String(Math.round(v)).padStart(2,'0'):String(Math.round(v));if(k<1)requestAnimationFrame(step);else{el.textContent=txt;busy=false}};requestAnimationFrame(step)}).observe(el,{childList:true,characterData:true,subtree:true})});
+  const step=t=>{const k=Math.min(1,(t-t0)/(money?1000:600)),e=1-Math.pow(1-k,3),v=from+(target-from)*e;el.textContent=money?'$'+v.toLocaleString(undefined,{maximumFractionDigits:2}):pad?String(Math.round(v)).padStart(2,'0'):String(Math.round(v));if(k<1)requestAnimationFrame(step);else{el.textContent=txt;busy=false}};requestAnimationFrame(step)}).observe(el,{childList:true,characterData:true,subtree:true})});
 /* 4 checkmark draw */
 function showCheck(){const c=$('#checkDraw');if(!c)return;c.classList.remove('show');void c.offsetWidth;c.classList.add('show');setTimeout(()=>c.classList.remove('show'),RM?300:650)}
 ['doneRoutine','doneTask','paidBill'].forEach(fn=>{const o=window[fn];if(o)window[fn]=function(){const r=o.apply(this,arguments);showCheck();return r}});
-/* 5+6 hold-to-confirm delete with collapse; keyboard click (detail 0) still works */
-let holdTimer=null,holdBtn=null,allowBtn=null;setInterval(()=>$$('button.danger').forEach(b=>{if(/removeItem\(/.test(b.getAttribute('onclick')||'')){b.dataset.hold=1;b.title='Hold to delete'}}),800);
-function isDelete(b){return b&&b.classList.contains('danger')&&/removeItem\(/.test(b.getAttribute('onclick')||'')}
+/* 5+6 hold-to-confirm + collapse on EVERY delete/remove button (removeItem, delMoney, delA, delBudget, Remove key); keyboard click (detail 0) still works */
+const DEL_RE=/removeItem\(|delMoney\(|delA\(|delBudget\(/;
+function isDelete(b){return !!b&&(b.id==='brainRemove'||(b.classList.contains('danger')&&(DEL_RE.test(b.getAttribute('onclick')||'')||/^(delete|remove)$/i.test(b.textContent.trim()))))}
+let holdTimer=null,holdBtn=null,allowBtn=null;
+setInterval(()=>$$('button').forEach(b=>{if(isDelete(b)){b.dataset.hold=1;b.title='Hold to delete'}}),800);
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!isDelete(b))return;b.dataset.hold=1;b.title='Hold to delete';const t0=performance.now();holdBtn=b;
  const tick=()=>{if(holdBtn!==b)return;const k=Math.min(1,(performance.now()-t0)/600);b.style.setProperty('--hold',k);if(k<1)holdTimer=requestAnimationFrame(tick);else{allowBtn=b;b.click()}};holdTimer=requestAnimationFrame(tick)},true);
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>{if(holdBtn&&allowBtn!==holdBtn){cancelAnimationFrame(holdTimer);holdBtn.style.setProperty('--hold',0);holdBtn=null}},true));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!isDelete(b))return;
  if(e.detail>0&&allowBtn!==b){e.preventDefault();e.stopPropagation();if(!RM)b.animate([{transform:'translateX(0)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:180});return}
- allowBtn=null;holdBtn=null;
- const m=(b.getAttribute('onclick')||'').match(/removeItem\('([^']+)','([^']+)'\)/);if(!m)return;
- e.preventDefault();e.stopPropagation();
- const row=b.closest('.item')||b.parentElement;
- const finish=()=>{const oc=window.confirm;window.confirm=()=>true;try{window.removeItem(m[1],m[2])}finally{window.confirm=oc}};
- if(RM||!row){finish();return}
- row.style.height=row.offsetHeight+'px';requestAnimationFrame(()=>{row.classList.add('row-collapse');row.style.height='0px';row.style.margin='0';row.style.paddingTop='0';row.style.paddingBottom='0'});setTimeout(finish,270)},true);
+ if(b.dataset.collapsing)return; /* final click passes through to original handler */
+ const row=b.closest('.item');
+ if(RM||!row){allowBtn=null;holdBtn=null;const oc=window.confirm;window.confirm=()=>true;setTimeout(()=>window.confirm=oc,0);return}
+ e.preventDefault();e.stopPropagation();b.dataset.collapsing=1;
+ row.style.height=row.offsetHeight+'px';requestAnimationFrame(()=>{row.classList.add('row-collapse');row.style.height='0px';row.style.margin='0';row.style.paddingTop='0';row.style.paddingBottom='0'});
+ setTimeout(()=>{allowBtn=b;const oc=window.confirm;window.confirm=()=>true;try{b.click()}finally{window.confirm=oc;allowBtn=null;holdBtn=null;delete b.dataset.collapsing}},270)},true);
 /* 7 skeleton handoff + 8 button progress (refresh) */
 const origRefresh=window.jarvisNewsRefresh;
 if(origRefresh){window.jarvisNewsRefresh=async function(){const list=$('#newsList'),btn=$('#newsRefresh');
@@ -1726,6 +1735,34 @@ if(origRefresh){window.jarvisNewsRefresh=async function(){const list=$('#newsLis
 /* 8 connect brain progress->checkmark */
 const bs=$('#brainSave');
 if(bs){bs.addEventListener('click',()=>{bs.classList.add('btn-progress');const iv=setInterval(()=>{if(!bs.disabled){clearInterval(iv);bs.classList.remove('btn-progress');const st=$('#brainStatus');if(st&&/verified|limit is reached/.test(st.textContent)){bs.textContent='✓ Connected';setTimeout(()=>bs.textContent='Connect brain',1200)}}},150);setTimeout(()=>clearInterval(iv),15000)})}
+/* v75 same-kind uniformity */
+/* checkmark: shopping got-it + reminder snooze (done/paid already) */
+const oShop=window.toggleShop;if(oShop)window.toggleShop=function(id){const it=(typeof state!=='undefined'&&state.shopping||[]).find(x=>x.id===id);const was=it&&it.done;const r=oShop.apply(this,arguments);if(it&&!was&&it.done)showCheck();return r};
+const oSnooze=window.snoozeTask;if(oSnooze)window.snoozeTask=function(){const r=oSnooze.apply(this,arguments);showCheck();return r};
+/* checkmark on every Add/Save form submit (not chat) */
+$$('form').forEach(f=>{if(f.id==='chatForm')return;f.addEventListener('submit',()=>setTimeout(showCheck,60))});
+/* seg pill glide like dock */
+const seg=$('.seg-bar');let segPill=null;
+function moveSeg(){if(!seg)return;if(!segPill){segPill=document.createElement('span');segPill.id='segPill';seg.prepend(segPill)}const b=seg.querySelector('button.active');if(!b){segPill.style.opacity=0;return}segPill.style.opacity=1;segPill.style.left=b.offsetLeft+'px';segPill.style.top=b.offsetTop+'px';segPill.style.width=b.offsetWidth+'px';segPill.style.height=b.offsetHeight+'px'}
+const oSeg=window.showSeg;if(oSeg)window.showSeg=function(n){const r=oSeg(n);requestAnimationFrame(moveSeg);return r};
+addEventListener('resize',moveSeg);setTimeout(moveSeg,80);setTimeout(moveSeg,700);
+/* edit buttons: row flash, same everywhere */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||RM)return;const oc=b.getAttribute('onclick')||'';
+ if(/editItem\(|editMoney\(|editNote\(/.test(oc)||['setupEdit','brainReplace'].includes(b.id)){const row=b.closest('.item')||b.closest('.card');if(row)row.animate([{boxShadow:'0 0 0 #36CFFF00'},{boxShadow:'0 0 22px #36CFFF66'},{boxShadow:'0 0 0 #36CFFF00'}],{duration:280,easing:'ease-out'})}
+ /* More/Less, Show more/less/all: pop */
+ if(/^(more like this|less|show more|show less|show all)$/i.test(b.textContent.trim()))b.animate([{transform:'scale(.92)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:220,easing:'cubic-bezier(.34,1.56,.64,1)'});
+ /* interest chips: pop the re-rendered chip */
+ if(b.dataset&&b.dataset.interest){const id=b.dataset.interest;setTimeout(()=>{const nb=document.querySelector('[data-interest="'+id+'"]');if(nb)nb.animate([{transform:'scale(.94)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:220,easing:'cubic-bezier(.34,1.56,.64,1)'})},30)}
+},true);
+/* voice toggle squash */
+const vt=$('#voiceToggle');if(vt)vt.addEventListener('change',()=>{if(!RM)vt.animate([{transform:'scaleX(1.35) scaleY(.8)'},{transform:'scaleX(.9) scaleY(1.1)'},{transform:'scale(1)'}],{duration:260,easing:'cubic-bezier(.34,1.56,.64,1)'})});
+/* month prev/next: label slides in direction, list fades */
+const oShift=window.shiftMonth;if(oShift)window.shiftMonth=function(d){const r=oShift(d);if(!RM){const l=$('#monthLabel');if(l)l.animate([{transform:'translateX('+(d>0?14:-14)+'px)',opacity:.3},{transform:'translateX(0)',opacity:1}],{duration:240,easing:'cubic-bezier(.34,1.56,.64,1)'});const ml=$('#moneyList');if(ml)ml.animate([{opacity:.35},{opacity:1}],{duration:240})}return r};
+/* toast slide-up + stack offset */
+const oToast=window.toast;if(oToast)window.toast=function(msg){const r=oToast(msg);const t=document.body.lastElementChild;if(t&&t.textContent===msg){const n=[...document.body.children].filter(x=>x!==t&&x.style&&x.style.zIndex==='300').length;if(n)t.style.bottom=(150+n*52)+'px';if(!RM)t.animate([{transform:'translate(-50%,16px)',opacity:0},{transform:'translate(-50%,0)',opacity:1}],{duration:260,easing:'cubic-bezier(.34,1.56,.64,1)'})}return r};
+/* progress->checkmark for Test/Export/Update/Enable like Refresh/Connect */
+['voiceTestBtn','exportBtn','updateBtn','enableNotif'].forEach(id=>{const b=document.getElementById(id);if(!b)return;b.addEventListener('click',()=>{if(b.dataset.busy)return;b.dataset.busy=1;const old=b.textContent;b.textContent='… '+old;setTimeout(()=>{b.textContent='✓ '+old;setTimeout(()=>{b.textContent=old;delete b.dataset.busy},800)},450)})});
+
 })();
 </script>
 </body>
