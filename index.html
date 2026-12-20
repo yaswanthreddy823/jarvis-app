@@ -21,7 +21,7 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1
 nav{position:fixed;left:0;right:0;bottom:0;background:#071827f2;backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;justify-content:center;gap:6px;padding:10px}nav button{background:transparent;color:var(--muted)}nav button.active{color:var(--cyan);background:#35d3ff18}
 section{display:none}section.active{display:block}.pill{display:inline-block;padding:3px 9px;border-radius:999px;background:#35d3ff1c;color:var(--cyan);font-size:12px;font-weight:700}
 
-.chat-log{display:grid;gap:10px;margin:14px 0;max-height:52vh;overflow:auto;padding-right:4px}.bubble{max-width:86%;padding:12px 14px;border-radius:16px;line-height:1.45}.bubble.jarvis{background:#35d3ff18;border:1px solid #35d3ff44;justify-self:start;border-bottom-left-radius:4px}.bubble.user{background:#ffc857;color:#241a00;justify-self:end;border-bottom-right-radius:4px;font-weight:600}.chat-form{display:grid;grid-template-columns:1fr auto auto;gap:8px}.chat-card{min-height:60vh}
+.chat-log{display:grid;gap:10px;margin:14px 0;max-height:52vh;overflow:auto;padding-right:4px}.bubble{max-width:86%;padding:12px 14px;border-radius:16px;line-height:1.45;white-space:pre-line}.bubble.jarvis{background:#35d3ff18;border:1px solid #35d3ff44;justify-self:start;border-bottom-left-radius:4px}.bubble.user{background:#ffc857;color:#241a00;justify-self:end;border-bottom-right-radius:4px;font-weight:600}.chat-form{display:grid;grid-template-columns:1fr auto auto;gap:8px}.chat-card{min-height:60vh}
 @media(max-width:640px){h1{font-size:23px}.orb{width:76px;height:76px}nav{gap:2px}nav button{padding:9px 8px;font-size:13px}.item{align-items:flex-start;flex-direction:column}.actions{justify-content:flex-start}}
 
 /* ===== J.A.R.V.I.S. HUD v4 ===== */
@@ -482,7 +482,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 76</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 77</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -542,7 +542,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
   <div class="card"><h2>Settings</h2><p class="muted" id="setupSummary">Answer these once and JARVIS becomes yours. You can change everything later.</p>
   <div class="actions" style="justify-content:flex-start"><button class="secondary" id="setupEdit" type="button" style="display:none">Edit setup</button></div>
   <form id="setupForm"><label>What should JARVIS call you?<input name="name" placeholder="Your name"></label><label>Morning briefing time<input name="briefingTime" type="time" value="08:00"></label><label>Quiet hours start<input name="quietStart" type="time" value="22:00"></label><label>Quiet hours end<input name="quietEnd" type="time" value="07:00"></label><div class="actions" style="justify-content:flex-start"><button>Save setup</button><button class="secondary" id="setupCancel" type="button" style="display:none">Cancel</button></div></form></div>
-  <div class="card"><h2>JARVIS Brain (free)</h2><p class="muted" id="brainStatus">No brain connected yet. JARVIS uses built-in commands.</p><div id="brainForm"><p class="muted">Get a free key at aistudio.google.com → Get API key. Paste it here — it is stored only on this phone, never uploaded. Free-safe mode: your words go to Gemini; bills, money and tasks stay on this phone.</p><label>Gemini API key<input id="brainKey" type="password" placeholder="Paste key here" autocomplete="off"></label></div><div class="actions" style="justify-content:flex-start"><button id="brainSave" type="button">Connect brain</button><button id="brainReplace" type="button" class="secondary" style="display:none">Replace key</button><button id="brainCancel" type="button" class="secondary" style="display:none">Cancel</button><button id="brainRemove" type="button" class="danger" style="display:none">Remove key</button></div></div>
+  <div class="card"><h2>JARVIS Brain (free)</h2><p class="muted" id="brainStatus">No brain connected yet. JARVIS uses built-in commands.</p><div id="brainForm"><p class="muted">Get a free key at aistudio.google.com → Get API key. Paste it here — it is stored only on this phone, never uploaded. Your words go to Gemini. When you ask about money or what is due, a short summary (totals and latest names) also goes to Gemini so JARVIS can phrase the answer naturally; your full records stay on this phone.</p><label>Gemini API key<input id="brainKey" type="password" placeholder="Paste key here" autocomplete="off"></label></div><div class="actions" style="justify-content:flex-start"><button id="brainSave" type="button">Connect brain</button><button id="brainReplace" type="button" class="secondary" style="display:none">Replace key</button><button id="brainCancel" type="button" class="secondary" style="display:none">Cancel</button><button id="brainRemove" type="button" class="danger" style="display:none">Remove key</button></div></div>
   <div class="card"><h2>JARVIS interests</h2><p class="muted">What your intelligence feed follows. Numbers show how strongly JARVIS weights each topic — it learns from More/Less on stories. Tap to turn a topic on or off.</p><div id="interestChips"></div></div>
   <div class="card"><h2>Voice & appearance</h2><label class="check-row"><input type="checkbox" id="voiceToggle" style="width:auto"> <span>JARVIS speaks replies aloud</span></label><label>JARVIS voice<select id="voiceSel"><option value="">Automatic — British male</option></select></label><div class="actions" style="justify-content:flex-start"><button class="secondary" id="voiceTestBtn" type="button">Test voice</button></div><p class="muted">Calm British delivery. If every voice sounds robotic, install English (UK) voice data in Android Settings → Accessibility → Text-to-speech output.</p><label>Accent color<select id="accentSel"><option value="#35d3ff">Cyan</option><option value="#ffb020">Orange</option><option value="#7CFC98">Green</option><option value="#c792ff">Purple</option></select></label></div>
   <div class="card"><h2>Your data</h2><p class="muted">Backup everything JARVIS knows, or restore it on a new phone.</p><div class="actions" style="justify-content:flex-start"><button id="exportBtn">Export backup</button><label class="secondary" style="padding:10px 14px;border:1px solid #3D7CA8;background:#0E2C47;color:#BFE9FF;cursor:pointer">Import backup<input type="file" id="importFile" accept=".json" style="display:none"></label></div></div>
@@ -585,24 +585,24 @@ async function notifyOnce(key,title,body,opts){if(!alertOnce(key))return;if(awai
 function timeReached(hm){const[a,b]=String(hm||'09:00').split(':').map(Number);const n=new Date();return n.getHours()*60+n.getMinutes()>=(a||0)*60+(b||0)}
 function alertOnce(key){state.notified=state.notified||{};const today=isoDate(new Date());if(state.notified[key]===today)return false;const cutoff=isoDate(new Date(Date.now()-30*dayMs));Object.keys(state.notified).forEach(k=>{if(state.notified[k]<cutoff)delete state.notified[k]});return true}
 function markNotified(key){state.notified=state.notified||{};state.notified[key]=isoDate(new Date());save()}
-function checkAlerts(){if(!('Notification' in window)||Notification.permission!=='granted')return;state.routines.forEach(r=>{const due=routineDue(r);const d=daysUntil(due);if(d<=0&&timeReached(r.notifyTime))notifyOnce('routine:'+r.id+':'+isoDate(due),'JARVIS: '+routineLabel(r),d===0?'Due today.':'Overdue — time to do it today.')});state.bills.forEach(b=>{const due=billDue(b);const d=daysUntil(due);if(d<=Number(b.warnDays??3))notifyOnce('bill:'+b.id+':'+isoDate(due),'JARVIS: bill coming up',`${b.name} is due ${d===0?'today':d<0?(-d)+' day(s) ago':'in '+d+' day(s)'}. Get ready.`)});state.tasks.filter(t=>!t.done).forEach(t=>{if(daysUntil(t.date)<=0&&timeReached(t.time))notifyOnce('task:'+t.id+':'+t.date,'JARVIS reminder','Hey Boss, it is time: '+t.title,{data:{taskId:t.id},actions:[{action:'done',title:'Done'},{action:'later',title:'Remind me later'}]})})}
+function checkAlerts(){if(!('Notification' in window)||Notification.permission!=='granted')return;state.routines.forEach(r=>{const due=routineDue(r);const d=daysUntil(due);if(d<=0&&timeReached(r.notifyTime))notifyOnce('routine:'+r.id+':'+isoDate(due),'JARVIS: '+routineLabel(r),d===0?'Due today.':'Overdue — time to do it today.')});state.bills.forEach(b=>{const due=billDue(b);const d=daysUntil(due);if(d<=Number(b.warnDays??3))notifyOnce('bill:'+b.id+':'+isoDate(due),'JARVIS: bill coming up',`${b.name} is due ${d===0?'today':d===1?'tomorrow':d<0?(-d)+((-d)===1?' day ago':' days ago'):'in '+d+' days'}. Get ready.`)});state.tasks.filter(t=>!t.done).forEach(t=>{if(daysUntil(t.date)<=0&&timeReached(t.time))notifyOnce('task:'+t.id+':'+t.date,'JARVIS reminder','Hey Boss, it is time: '+t.title,{data:{taskId:t.id},actions:[{action:'done',title:'Done'},{action:'later',title:'Remind me later'}]})})}
 function render(){
  $('#todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  const titles=['Sir','Boss','Sir','Chief'];const name=state.setup.name||titles[Math.floor(Date.now()/3600000)%titles.length];const h=new Date().getHours();$('#greeting').textContent=`Good ${h<12?'morning':h<18?'afternoon':'evening'}${name?', '+name:''}. Here is your day.`;
  const dueRoutines=state.routines.filter(r=>daysUntil(routineDue(r))<=0);
  const dueTasks=state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0);
  const soonBills=state.bills.filter(b=>daysUntil(billDue(b))<=Number(b.warnDays??3));
- const pad=n=>String(n).padStart(2,'0');$('#dueCount').textContent=pad(dueRoutines.length+dueTasks.length);$('#billCount').textContent=pad(soonBills.length);const ds=document.getElementById('dueSub');if(ds)ds.textContent=(dueRoutines.length+dueTasks.length)?(dueRoutines.length+dueTasks.length)+' require attention':'All clear';const bs=document.getElementById('billSub');if(bs){const nb=state.bills.slice().sort((a,b)=>billDue(a)-billDue(b))[0];bs.textContent=nb?'Next: '+billDue(nb).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'No bills'}const bl=document.getElementById('briefingLines');const wEl=document.getElementById('weather');const wTxt=wEl&&wEl.textContent&&wEl.textContent!=='Local conditions'?wEl.textContent:'';if(bl)bl.innerHTML=`<div class="brief-line"><span class="bi">✓</span><span>${dueTasks.length+dueRoutines.length?dueTasks.length+dueRoutines.length+' item(s) due today':'Nothing due today'}</span></div>`+`<div class="brief-line"><span class="bi">▭</span><span>${soonBills.length?soonBills.length+' upcoming payment(s) need attention':'No upcoming payments need attention'}</span></div>`+(wTxt?`<div class="brief-line"><span class="bi">◐</span><span>${esc(wTxt)}</span></div>`:'');const rp=document.getElementById('readyPill');if(rp){const att=dueTasks.length+dueRoutines.length+soonBills.length;rp.textContent=att?'ATTENTION':'READY';rp.style.background=att?'#4A2E0B':'#0B3D2E';rp.style.color=att?'#FFB547':'#2EE66B'}
+ const pad=n=>String(n).padStart(2,'0');$('#dueCount').textContent=pad(dueRoutines.length+dueTasks.length);$('#billCount').textContent=pad(soonBills.length);const ds=document.getElementById('dueSub');if(ds)ds.textContent=(dueRoutines.length+dueTasks.length)?(dueRoutines.length+dueTasks.length)+((dueRoutines.length+dueTasks.length)===1?' requires attention':' require attention'):'All clear';const bs=document.getElementById('billSub');if(bs){const nb=state.bills.slice().sort((a,b)=>billDue(a)-billDue(b))[0];bs.textContent=nb?'Next: '+billDue(nb).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'No bills'}const bl=document.getElementById('briefingLines');const wEl=document.getElementById('weather');const wTxt=wEl&&wEl.textContent&&wEl.textContent!=='Local conditions'?wEl.textContent:'';if(bl)bl.innerHTML=`<div class="brief-line"><span class="bi">✓</span><span>${dueTasks.length+dueRoutines.length?dueTasks.length+dueRoutines.length+((dueTasks.length+dueRoutines.length)===1?' item due today':' items due today'):'Nothing due today'}</span></div>`+`<div class="brief-line"><span class="bi">▭</span><span>${soonBills.length?soonBills.length+(soonBills.length===1?' upcoming payment needs attention':' upcoming payments need attention'):'No upcoming payments need attention'}</span></div>`+(wTxt?`<div class="brief-line"><span class="bi">◐</span><span>${esc(wTxt)}</span></div>`:'');const rp=document.getElementById('readyPill');if(rp){const att=dueTasks.length+dueRoutines.length+soonBills.length;rp.textContent=att?'ATTENTION':'READY';rp.style.background=att?'#4A2E0B':'#0B3D2E';rp.style.color=att?'#FFB547':'#2EE66B'}
  const _np=('Notification' in window)?Notification.permission:'unsupported';$('#notifStatus').textContent=_np==='granted'?'Notifications are on, Sir.':_np==='denied'?'Notifications are blocked in your browser settings.':_np==='unsupported'?'Notifications are not supported in this browser.':'Not enabled yet.';const _en=document.getElementById('enableNotif');if(_en)_en.style.display=_np==='granted'?'none':'';
  const lines=[];
  dueRoutines.forEach(r=>lines.push(`<div class="item"><div><span class="dot ${daysUntil(routineDue(r))<0?'over':'warn'}"></span><strong>${esc(r.name)}</strong><br>${statusText(daysUntil(routineDue(r)))}</div><button onclick="doneRoutine('${r.id}')">Done</button></div>`));
  dueTasks.forEach(t=>lines.push(`<div class="item"><div><span class="dot ${daysUntil(t.date)<0?'over':'warn'}"></span><strong>${esc(t.title)}</strong><br>${statusText(daysUntil(t.date))}</div><button onclick="doneTask('${t.id}')">Done</button></div>`));
- soonBills.forEach(b=>lines.push(`<div class="item"><div><span class="dot warn"></span><strong>${esc(b.name)}</strong> — $${Number(b.amount).toFixed(2)}<br>${statusText(daysUntil(billDue(b)))} · ${fmt(billDue(b))}</div><button onclick="paidBill('${b.id}')">Paid</button></div>`));
+ soonBills.forEach(b=>lines.push(`<div class="item"><div><span class="dot warn"></span><strong>${esc(b.name)}</strong> — $${Number(b.amount).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}<br>${statusText(daysUntil(billDue(b)))} · ${fmt(billDue(b))}</div><button onclick="paidBill('${b.id}')">Paid</button></div>`));
 
  $('#briefing').innerHTML=lines.length?lines.join(''):'';
  $('#routineList').innerHTML=state.routines.length?state.routines.map(r=>{const d=daysUntil(routineDue(r));const cls=d<0?'over':d===0?'warn':'';const due=routineDue(r).toLocaleDateString(undefined,{month:'short',day:'numeric'});return `<div class="item slim-row" onclick="this.classList.toggle('open')"><span class="ring ${cls}" style="--p:${d<0?100:Math.max(0,Math.min(100,Math.round((r.interval-d)/r.interval*100)))}"><b>${d<0?'!':d+'d'}</b></span><span class="e-name"><strong>${esc(routineLabel(r))}</strong></span><span class="muted">${due}</span><span class="e-actions"><button onclick="event.stopPropagation();doneRoutine('${r.id}')">Done today</button><button class="secondary" onclick="event.stopPropagation();editItem('routines','${r.id}')">Edit</button><button class="danger" onclick="event.stopPropagation();removeItem('routines','${r.id}')">Delete</button></span></div>`}).join(''):'<p class="empty">No routines yet, Sir.</p>';
- $('#billList').innerHTML=state.bills.length?state.bills.slice().sort((a,b)=>billDue(a)-billDue(b)).map(b=>{const d=daysUntil(billDue(b));const cls=d<0?'overdue':d<=Number(b.warnDays??3)?'warn':'';const due=billDue(b).toLocaleDateString(undefined,{month:'short',day:'numeric'});return `<div class="item slim-row ${cls}" onclick="this.classList.toggle('open')"><span class="e-name"><strong>${esc(b.name)}</strong></span><span class="muted">${due}</span><strong>$${Number(b.amount).toFixed(2)}</strong><span class="e-actions"><button onclick="event.stopPropagation();paidBill('${b.id}')">Paid</button><button class="secondary" onclick="event.stopPropagation();editItem('bills','${b.id}')">Edit</button><button class="danger" onclick="event.stopPropagation();removeItem('bills','${b.id}')">Delete</button></span></div>`}).join(''):'<p class="empty">No bills yet, Boss.</p>';
- const taskRow=t=>{const due=parseLocalDate(t.date).toLocaleDateString(undefined,{month:'short',day:'numeric'});return `<div class="item slim-row" onclick="this.classList.toggle('open')"><span class="dot ${t.done?'ok':daysUntil(t.date)<0?'over':daysUntil(t.date)===0?'warn':''}"></span><span class="e-name"><strong>${t.done?'<s>':''}${esc(t.title)}${t.done?'</s>':''}</strong></span><span class="muted">${due}${t.time?' '+t.time:''}</span><span class="e-actions">${t.done?'':`<button onclick="event.stopPropagation();doneTask('${t.id}')">Done</button>`}<button class="secondary" onclick="event.stopPropagation();editItem('tasks','${t.id}')">Edit</button><button class="danger" onclick="event.stopPropagation();removeItem('tasks','${t.id}')">Delete</button></span></div>`};
+ $('#billList').innerHTML=state.bills.length?state.bills.slice().sort((a,b)=>billDue(a)-billDue(b)).map(b=>{const d=daysUntil(billDue(b));const cls=d<0?'overdue':d<=Number(b.warnDays??3)?'warn':'';const due=billDue(b).toLocaleDateString(undefined,{month:'short',day:'numeric'});return `<div class="item slim-row ${cls}" onclick="this.classList.toggle('open')"><span class="e-name"><strong>${esc(b.name)}</strong></span><span class="muted">${due}</span><strong>$${Number(b.amount).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</strong><span class="e-actions"><button onclick="event.stopPropagation();paidBill('${b.id}')">Paid</button><button class="secondary" onclick="event.stopPropagation();editItem('bills','${b.id}')">Edit</button><button class="danger" onclick="event.stopPropagation();removeItem('bills','${b.id}')">Delete</button></span></div>`}).join(''):'<p class="empty">No bills yet, Boss.</p>';
+ const taskRow=t=>{const due=parseLocalDate(t.date).toLocaleDateString(undefined,{month:'short',day:'numeric'});return `<div class="item slim-row" onclick="this.classList.toggle('open')"><span class="dot ${t.done?'ok':daysUntil(t.date)<0?'over':daysUntil(t.date)===0?'warn':''}"></span><span class="e-name"><strong>${t.done?'<s>':''}${esc(t.title)}${t.done?'</s>':''}</strong></span><span class="muted">${due}${t.time?' · '+fmtTime12(t.time):''}</span><span class="e-actions">${t.done?'':`<button onclick="event.stopPropagation();doneTask('${t.id}')">Done</button>`}<button class="secondary" onclick="event.stopPropagation();editItem('tasks','${t.id}')">Edit</button><button class="danger" onclick="event.stopPropagation();removeItem('tasks','${t.id}')">Delete</button></span></div>`};
  const grp=(title,list)=>list.length?'<div class="group-title">'+title+'</div>'+list.map(taskRow).join(''):'';
  $('#taskList').innerHTML=state.tasks.length?(grp('Now',state.tasks.filter(t=>!t.done&&daysUntil(t.date)<=0))+grp('Upcoming',state.tasks.filter(t=>!t.done&&daysUntil(t.date)>0))+grp('Completed',state.tasks.filter(t=>t.done))):'<p class="empty">No tasks yet, Sir.</p>';
  const f=$('#setupForm');Object.entries(state.setup).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v});
@@ -669,13 +669,13 @@ async function jarvisReply(q){
  }
  if(text.includes('due')||text.includes('today')||text.includes('briefing')){
    const r=state.routines.filter(x=>daysUntil(routineDue(x))<=0).map(x=>x.name);
-   const b=state.bills.filter(x=>daysUntil(billDue(x))<=Number(x.warnDays??3)).map(x=>`${x.name} (${daysUntil(billDue(x))} day(s))`);
+   const b=state.bills.filter(x=>daysUntil(billDue(x))<=Number(x.warnDays??3)).map(x=>`${x.name} — ${daysUntil(billDue(x))<=0?'due today':daysUntil(billDue(x))===1?'due tomorrow':'due in '+daysUntil(billDue(x))+' days'}`);
    const t=state.tasks.filter(x=>!x.done&&daysUntil(x.date)<=0).map(x=>x.title);
    if(!r.length&&!b.length&&!t.length)return 'All clear today, '+['Sir','Boss'][Math.floor(Math.random()*2)]+'. No routines, bills, or tasks need attention.';
-   return `Today: ${[...r,...t].join(', ')||'no routines or tasks due'}. Bills coming up: ${b.join(', ')||'none'}.`;
+   return ['Today, Sir:',...([...r,...t].length?[...r,...t].map(x=>'• '+x):['• No routines or tasks due']),'Bills coming up:',...(b.length?b.map(x=>'• '+x):['• None'])].join('\n');
  }
- if(text.includes('bill'))return state.bills.length?state.bills.map(b=>`${b.name}: $${Number(b.amount).toFixed(2)}, due ${fmt(billDue(b))}`).join('\n'):'You have no bills saved yet. Add one in the Bills tab.';
- if(text.includes('routine'))return state.routines.length?state.routines.map(r=>`${r.name}: every ${r.interval} days, next ${fmt(routineDue(r))}`).join('\n'):'You have no routines saved yet. Add one in the Routines tab.';
+ if(text.includes('bill'))return state.bills.length?'Bills, Sir:\n'+state.bills.map(b=>`• ${b.name} — $${Number(b.amount).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})} · due ${fmt(billDue(b))}`).join('\n'):'You have no bills saved yet. Add one in the Bills tab.';
+ if(text.includes('routine'))return state.routines.length?'Routines, Sir:\n'+state.routines.map(r=>`• ${r.name} — every ${r.interval} days · next ${fmt(routineDue(r))}`).join('\n'):'You have no routines saved yet. Add one in the Routines tab.';
  if(/money|balance|spent|spending|expenses|income|earnings|saved|saving/.test(text)){
    const ym=isoDate(new Date()).slice(0,7);const month=state.money.filter(m=>m.date.startsWith(ym));
    const inc=month.filter(m=>m.type==='income').reduce((s,m)=>s+ +m.amount,0);
@@ -683,9 +683,9 @@ async function jarvisReply(q){
    const bal=inc-out;const rate=inc?Math.round(bal/inc*100):0;
    const cats={};month.filter(m=>m.type==='expense').forEach(m=>cats[m.category||'Other']=(cats[m.category||'Other']||0)+ +m.amount);
    const top=Object.entries(cats).sort((x,y)=>y[1]-x[1])[0];
-   return `This month, Sir: income $${inc.toFixed(2)}, expenses $${out.toFixed(2)}, balance $${bal.toFixed(2)}${inc?` — you kept ${rate}% of income`:''}.${top?` Biggest expense category: ${top[0]} at $${top[1].toFixed(2)}.`:''} ${month.length} entries logged.`;
+   const mf=n=>'$'+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});return [new Date().toLocaleDateString(undefined,{month:'long'})+' so far, Sir','Income: '+mf(inc),'Expenses: '+mf(out),'Balance: '+mf(bal)+(inc?' — you kept '+rate+'% of income':''),...(top?['Biggest expense: '+top[0]+' — '+mf(top[1])]:[]),month.length+' entries logged.'].join('\n');
  }
- return 'I can help with routines, bills, tasks, and your daily briefing. Try: “What is due today?” or “Add head bath every 3 days”. Full AI chat connects in the next step with your own API key.';
+ return 'I can help with money, routines, bills, tasks, shopping, notes, and your daily briefing, Sir. Try: “How is my money this month?” or “What is due today?”';
 }
 $('#chatForm').onsubmit=e=>{e.preventDefault();const v=$('#chatInput').value.trim();if(!v)return;addBubble(v,'user');$('#chatInput').value='';if(window.jarvisBrain&&state.setup.brainKey){window.jarvisBrain(v,false);return}if(window.jarvisAction&&/\b(remind|reminder|notify me|alert me|ping me|earnings|earned|income|salary|fuel|grocer|spent|paid|cost|bought|routine|bill)\b/i.test(v)&&/\d|one|two|three|four|five|six|seven|eight|nine|ten|hundred|remind|routine/i.test(v)){window.jarvisAction(v);addBubble('Done, Sir.');return}setCore('thinking','THINKING');const typing=document.createElement('div');typing.className='bubble jarvis';typing.textContent='J.A.R.V.I.S. is thinking…';$('#chatLog').appendChild(typing);setTimeout(async()=>{const r=await jarvisReply(v);typing.remove();addBubble(r);if(window.coreState==='thinking')setCore('idle','SYSTEMS ONLINE')},250)};
 $('#micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){addBubble('Voice input is not supported in this browser yet. Type your command instead.');return}const rec=new SR();rec.lang='en-US';setCore('listening','LISTENING');rec.onend=()=>setCore('idle','SYSTEMS ONLINE');rec.onerror=()=>setCore('idle','SYSTEMS ONLINE');rec.onresult=e=>{$('#chatInput').value=e.results[0][0].transcript;$('#chatForm').requestSubmit()};rec.start()};
@@ -841,10 +841,10 @@ function renderMoney(){
  const inc=month.filter(m=>m.type==='income').reduce((a,m)=>a+ +m.amount,0);
  const out=month.filter(m=>m.type==='expense').reduce((a,m)=>a+ +m.amount,0);
  const bal=inc-out,rate=inc?Math.round(bal/inc*100):0;
- const fmt=n=>'$'+n.toLocaleString(undefined,{maximumFractionDigits:2});
+ const fmt=n=>'$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
  $('#moneyIn').textContent=fmt(inc);$('#moneyOut').textContent=fmt(out);$('#moneyBal').textContent=fmt(bal);
  $('#moneySave').textContent=inc?('You kept '+rate+'% of income'):'Add your income to see savings rate';
- const cats={};month.filter(m=>m.type==='expense').forEach(m=>cats[m.category]=(cats[m.category]||0)+ +m.amount);
+ const cats={};month.filter(m=>m.type==='expense').forEach(m=>cats[m.category||'Other']=(cats[m.category||'Other']||0)+ +m.amount);
  const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
  const billsTotal=state.bills.reduce((a,b)=>{const rm=repeatMonths(b);return a+(rm?+b.amount/rm:0)},0);
  const adv=[];
@@ -859,8 +859,8 @@ function renderMoney(){
  $('#moneyAdvice').innerHTML=adv.map(a=>'<div class="item"><span>'+a+'</span></div>').join('')||'<p class="muted">No advice yet.</p>';
 window.toggleMoney=()=>{window._showAllMoney=!window._showAllMoney;renderMoney()};
  const mc=document.getElementById('moneyCount');if(mc)mc.textContent=state.money.length+' entries saved on this phone';
- const _ms=month.map((e,i)=>[e,i]).sort((x,y)=>y[0].date.localeCompare(x[0].date)||y[1]-x[1]).map(p=>p[0]);const _mv=window._showAllMoney?_ms:_ms.slice(0,10);
- $('#moneyList').innerHTML=(_mv.map(m=>{const d=+m.date.slice(8,10);const suf=d%10==1&&d!=11?'st':d%10==2&&d!=12?'nd':d%10==3&&d!=13?'rd':'th';return '<div class="item entry-row" onclick="this.classList.toggle(\'open\')"><span class="e-day">'+d+suf+'</span><span class="e-name">'+esc(m.name)+'</span><strong class="'+(m.type==='income'?'e-in':'e-out')+'">'+(m.type==='income'?'+':'−')+fmt(+m.amount)+'</strong><span class="e-actions"><button class="secondary" onclick="event.stopPropagation();editMoney(\''+m.id+'\')">Edit</button><button class="danger" onclick="event.stopPropagation();delMoney(\''+m.id+'\')">Delete</button></span></div>'}).join('')||'<p class="muted">No entries yet.</p>')+(_ms.length>10?'<button class="secondary" style="width:100%;margin-top:8px" onclick="toggleMoney()">'+(window._showAllMoney?'Show less':'Show all '+_ms.length+' entries')+'</button>':'');
+ const _ms=month.map((e,i)=>[e,i]).sort((x,y)=>y[0].date.localeCompare(x[0].date)||y[1]-x[1]).map(p=>p[0]);const _mv=window._showAllMoney?_ms:_ms.slice(0,5);
+ $('#moneyList').innerHTML=(_mv.map(m=>{const d=+m.date.slice(8,10);const suf=d%10==1&&d!=11?'st':d%10==2&&d!=12?'nd':d%10==3&&d!=13?'rd':'th';return '<div class="item entry-row" onclick="this.classList.toggle(\'open\')"><span class="e-day">'+d+suf+'</span><span class="e-name">'+esc(m.name)+'</span><strong class="'+(m.type==='income'?'e-in':'e-out')+'">'+(m.type==='income'?'+':'−')+fmt(+m.amount)+'</strong><span class="e-actions"><button class="secondary" onclick="event.stopPropagation();editMoney(\''+m.id+'\')">Edit</button><button class="danger" onclick="event.stopPropagation();delMoney(\''+m.id+'\')">Delete</button></span></div>'}).join('')||'<p class="muted">No entries yet.</p>')+(_ms.length>5?'<button class="secondary" style="width:100%;margin-top:8px" onclick="toggleMoney()">'+(window._showAllMoney?'Show less':'Show all '+_ms.length+' entries')+'</button>':'');
 }
 window.delMoney=id=>{if(!confirm('Delete this entry, Boss?'))return;state.money=state.money.filter(x=>x.id!==id);save();renderMoney();renderA()};
 $('#moneyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);state.money.push({id:crypto.randomUUID(),type:f.get('type'),name:f.get('name'),amount:Number(f.get('amount')),category:f.get('category'),date:f.get('date')});save();e.target.reset();renderMoney();renderA();toast()};
@@ -872,7 +872,7 @@ state.dates=state.dates||[];state.shopping=state.shopping||[];state.notes=state.
 function voiceScore(v){let s=0;if(/en[-_]GB/i.test(v.lang))s+=60;else if(/^en/i.test(v.lang))s+=20;if(/\bmale\b|daniel|george|arthur|brian|ryan|thomas/i.test(v.name))s+=30;if(/female|zira|samantha|aria|jenny|libby|sonia/i.test(v.name))s-=40;if(/google/i.test(v.name))s+=8;return s}
 function jarvisVoice(){try{const vs=speechSynthesis.getVoices();if(state.setup.voiceName){const chosen=vs.find(v=>v.name===state.setup.voiceName);if(chosen)return chosen}return vs.filter(v=>/^en/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a))[0]||vs[0]||null}catch(e){return null}}
 function populateVoicePicker(){try{const sel=document.getElementById('voiceSel');if(!sel||!('speechSynthesis' in window))return;const cur=state.setup.voiceName||'';const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));sel.innerHTML='<option value="">Automatic — British male</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');sel.value=vs.some(v=>v.name===cur)?cur:''}catch(e){}}
-function speakFluent(text,after){try{if(!('speechSynthesis' in window)){if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoEnd)setTimeout(()=>window.jarvisConvoEnd(),350);return}if(window.jarvisConvoAbortRec)window.jarvisConvoAbortRec();if(window.jarvisConvoActive&&window.jarvisConvoShow)window.jarvisConvoShow('JARVIS is speaking…');speechSynthesis.cancel();const token=(window.__speechToken=(window.__speechToken||0)+1);const clean=String(text).replace(/https?:\S+/g,'').replace(/J\.A\.R\.V\.I\.S\./gi,'Jarvis').replace(/\s*[—–]\s*/g,', ').replace(/\s+/g,' ').trim();const v=jarvisVoice();const parts=(clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[clean]).map(p=>p.trim()).filter(Boolean);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=0.95;u.pitch=0.88;if(i===parts.length-1){const done=()=>{if(window.__speechToken!==token)return;if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoEnd)setTimeout(()=>window.jarvisConvoEnd(),350)};u.onend=done;u.onerror=done}speechSynthesis.speak(u)})}catch(e){}}
+function speakFluent(text,after){try{if(!('speechSynthesis' in window)){if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoEnd)setTimeout(()=>window.jarvisConvoEnd(),350);return}if(window.jarvisConvoAbortRec)window.jarvisConvoAbortRec();if(window.jarvisConvoActive&&window.jarvisConvoShow)window.jarvisConvoShow('JARVIS is speaking…');speechSynthesis.cancel();const token=(window.__speechToken=(window.__speechToken||0)+1);const clean=String(text).replace(/https?:\S+/g,'').replace(/•\s*/g,'').replace(/\s*·\s*/g,', ').replace(/\n+/g,'. ').replace(/J\.A\.R\.V\.I\.S\./gi,'Jarvis').replace(/\s*[—–]\s*/g,', ').replace(/\s+/g,' ').trim();const v=jarvisVoice();const parts=(clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[clean]).map(p=>p.trim()).filter(Boolean);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=0.95;u.pitch=0.88;if(i===parts.length-1){const done=()=>{if(window.__speechToken!==token)return;if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoEnd)setTimeout(()=>window.jarvisConvoEnd(),350)};u.onend=done;u.onerror=done}speechSynthesis.speak(u)})}catch(e){}}
 if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>populateVoicePicker();populateVoicePicker()}
 function speak(text){if(state.setup.voice)speakFluent(text)}
 async function loadWeather(){
@@ -892,9 +892,9 @@ function renderA(){
  const total=state.study.reduce((a,x)=>a+ +x.minutes,0);
  $('#studyInfo').innerHTML=state.study.length?`Today: <strong>${mins} min</strong> · Total: <strong>${Math.floor(total/60)}h ${total%60}m</strong><div class="progress"><span style="width:${Math.min(100,Math.round(mins/60*100))}%"></span></div><span class="muted">${Math.min(100,Math.round(mins/60*100))}% of a 60-minute day</span>`:'Log your first study session, Sir.';
  const ym=today.slice(0,7);const cats={};
- state.money.filter(m=>m.type==='expense'&&m.date.startsWith(ym)).forEach(m=>cats[m.category]=(cats[m.category]||0)+ +m.amount);
+ state.money.filter(m=>m.type==='expense'&&m.date.startsWith(ym)).forEach(m=>cats[m.category||'Other']=(cats[m.category||'Other']||0)+ +m.amount);
  $('#budgetList').innerHTML=Object.entries(state.budgets).map(([c,lim])=>{const spent=cats[c]||0;const pct=Math.min(100,Math.round(spent/lim*100));
-  return '<div class="item"><span><strong>'+c+'</strong>: $'+spent+' / $'+lim+' ('+pct+'%)'+(spent>lim?' — OVER BUDGET, Boss':'')+'<div class="progress '+(spent>lim?'over':pct>=80?'warn':'')+'"><span style="width:'+pct+'%"></span></div></span><button class="danger" onclick="delBudget(\''+c+'\')">Remove</button></div>'}).join('')||'<p class="muted">No budgets set. JARVIS will warn you before you overspend.</p>';
+  const bf=n=>'$'+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});return '<div class="item"><span><strong>'+esc(c)+'</strong>: '+bf(spent)+' / '+bf(lim)+' ('+pct+'%)'+(spent>lim?' — OVER BUDGET, Boss':'')+'<div class="progress '+(spent>lim?'over':pct>=80?'warn':'')+'"><span style="width:'+pct+'%"></span></div></span><button class="danger" onclick="delBudget(\''+c+'\')">Remove</button></div>'}).join('')||'<p class="muted">No budgets set. JARVIS will warn you before you overspend.</p>';
  const vt=$('#voiceToggle');if(vt)vt.checked=!!state.setup.voice;
  const ac=$('#accentSel');if(ac&&state.setup.accent){ac.value=state.setup.accent;applyAccent(state.setup.accent)}
 }
@@ -970,7 +970,7 @@ window.snoozeTask=(n,u)=>{const t=(state.tasks||[]).find(x=>x.id===snoozeId);if(
  if(u==='h'){d.setHours(d.getHours()+n)}else if(u==='d'){d.setDate(d.getDate()+n)}else if(u==='m'){d.setMonth(d.getMonth()+n)}else{const v=document.getElementById('snoozeDate').value;if(!v)return;const[a,b,c]=v.split('-').map(Number);d.setFullYear(a,b-1,c)}
  t.date=isoDate(d);t.time=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
  if(state.notified)Object.keys(state.notified).forEach(k=>{if(k.startsWith('task:'+t.id))delete state.notified[k]});
- save();render();document.getElementById('snoozeBox').style.display='none';toast('Reminder set for '+t.date+' '+t.time)};
+ save();render();document.getElementById('snoozeBox').style.display='none';toast('Reminder set for '+fmt(t.date)+' at '+fmtTime12(t.time)+', Sir.')};
 function handleTaskHash(){const src=window.__taskActionHash||location.hash;window.__taskActionHash='';const m=src.match(/#task-(done|snooze)=(.+)/);if(!m)return;const id=decodeURIComponent(m[2]);
  if(m[1]==='done'){const t=(state.tasks||[]).find(x=>x.id===id);if(t){t.done=true;save();render();toast('Done, Boss.')}}
  else setTimeout(()=>openSnooze(id),400);history.replaceState({tab:'today'},'',location.pathname+'#today')}
@@ -987,7 +987,8 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  const cols=['money','tasks','bills','routines','shopping','notes','study'];
  let undoSnap=null;
  const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
- const money=n=>'$'+Number(n).toFixed(2);
+ const money=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+ const humanDate=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v||''))return v||'';const t=isoDate(new Date());const y=isoDate(new Date(Date.now()-864e5));if(v===t)return'today';if(v===y)return'yesterday';return parseLocalDate(v).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
  function snapshot(){undoSnap=JSON.stringify(cols.map(c=>state[c]||[]))}
  function refresh(){save();try{render()}catch(e){}try{renderMoney()}catch(e){}try{renderA()}catch(e){}}
  function find(list,match,extra){
@@ -1002,7 +1003,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  function pick(list,match,extra,label){
   const hits=find(list,match,extra);
   if(!hits.length)return{err:'I could not find that '+label+', Sir. Nothing was changed.'};
-  if(hits.length>1&&match&&!/last|latest|recent/.test(norm(match)))return{err:'I found '+hits.length+' matching '+label+'s, Sir: '+hits.slice(0,3).map(x=>(x.name||x.title||x.text)+' '+(x.amount?money(x.amount):'')+' '+(x.date||'')).join('; ')+'. Tell me which one and I will do it.'};
+  if(hits.length>1&&match&&!/last|latest|recent/.test(norm(match)))return{err:'I found '+hits.length+' matching '+label+'s, Sir:\n'+hits.slice(0,3).map(x=>'• '+(x.name||x.title||x.text)+(x.amount?' — '+money(x.amount):'')+(x.date?' · '+humanDate(x.date):'')).join('\n')+'\nTell me which one and I will do it.'};
   return{item:hits[hits.length-1]};
  }
  window.jarvisCrud=function(a){
@@ -1019,20 +1020,20 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    const date=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today;
    const name=a.what||a.name||(a.type==='income'?'Income':'Expense');
    const dup=(state.money||[]).find(x=>norm(x.name)===norm(name)&&Math.abs(Number(x.amount)-amount)<0.005&&x.date===date);
-   if(dup&&!a.force)return'That looks like a duplicate, Sir: '+name+' '+money(amount)+' on '+date+' is already there. Say add it anyway if it is separate.';
+   if(dup&&!a.force)return'That looks like a duplicate, Sir: '+name+' '+money(amount)+' on '+humanDate(date)+' is already there. Say add it anyway if it is separate.';
    state.money.push({id:crypto.randomUUID(),type:a.type==='income'?'income':'expense',name:name,amount:amount,category:a.category||(a.type==='income'?'Income':'Other'),date:date});
-   refresh();return'Added, Sir: '+name+', '+money(amount)+', '+(date===today?'today':date)+'.';
+   refresh();return'Added, Sir: '+name+', '+money(amount)+', '+humanDate(date)+'.';
   }
   if(a.type==='delete_money'||a.type==='edit_money'){
    const extra=x=>(!a.date||x.date===a.date)&&(!a.amount||Math.abs(Number(x.amount)-Number(a.amount))<0.01);
    const r=pick(state.money,a.match||a.what,extra,'entry');if(r.err)return r.err;
-   if(a.type==='delete_money'){state.money=state.money.filter(x=>x.id!==r.item.id);refresh();return'Deleted, Sir: '+r.item.name+' '+money(r.item.amount)+' from '+r.item.date+'. Say undo if that was wrong.'}
+   if(a.type==='delete_money'){state.money=state.money.filter(x=>x.id!==r.item.id);refresh();return'Deleted, Sir: '+r.item.name+' '+money(r.item.amount)+' from '+humanDate(r.item.date)+'. Say undo if that was wrong.'}
    const old=r.item.amount;
    if(a.newAmount>0)r.item.amount=Number(a.newAmount);
    if(/^\d{4}-\d{2}-\d{2}$/.test(a.newDate||''))r.item.date=a.newDate;
    if(a.newName)r.item.name=a.newName;
    if(a.category)r.item.category=a.category;
-   refresh();return'Updated, Sir: '+r.item.name+' is now '+money(r.item.amount)+' on '+r.item.date+(old!==r.item.amount?' (was '+money(old)+')':'')+'.';
+   refresh();return'Updated, Sir: '+r.item.name+' is now '+money(r.item.amount)+' on '+humanDate(r.item.date)+(old!==r.item.amount?' (was '+money(old)+')':'')+'.';
   }
   if(a.type==='query_money'){
    const m=norm(a.match||'');const general=!m||['expense','expenses','income','money','all','spending','earnings'].includes(m);
@@ -1042,20 +1043,35 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
     return typeOk&&nameOk&&(!a.from||x.date>=a.from)&&(!a.to||x.date<=a.to)});
    const exp=items.filter(x=>x.type!=='income').reduce((s,x)=>s+Number(x.amount),0);
    const inc=items.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount),0);
-   return items.length+' matching entries, Sir. Expenses '+money(exp)+(inc?', income '+money(inc):'')+'.'+(items.length?' Latest: '+items.slice(-3).map(x=>x.name+' '+money(x.amount)+' '+x.date).join('; ')+'.':'');
+   if(!items.length)return'No matching entries, Sir.';
+   const monthName=v=>parseLocalDate(v).toLocaleDateString(undefined,{month:'long'});
+   const expOnly=['expense','expenses','spending'].includes(m),incOnly=['income','earnings'].includes(m);
+   const title=expOnly?'Expenses, Sir':incOnly?'Income, Sir':!general?(a.match.charAt(0).toUpperCase()+a.match.slice(1))+', Sir':(a.from&&a.to&&a.from.slice(0,7)===a.to.slice(0,7)?monthName(a.from)+(a.to>=today?' so far':'')+', Sir':'Your money, Sir');
+   const lines=[title];
+   if(!expOnly&&(inc||general))lines.push('Income: '+money(inc));
+   if(!incOnly&&(exp||general))lines.push('Expenses: '+money(exp));
+   if(!expOnly&&!incOnly&&(general||(inc&&exp)))lines.push('Balance: '+money(inc-exp)+(inc?' — you kept '+Math.round((inc-exp)/inc*100)+'% of income':''));
+   if(general){const cats={};items.filter(x=>x.type!=='income').forEach(x=>cats[x.category||'Other']=(cats[x.category||'Other']||0)+Number(x.amount));const top=Object.entries(cats).sort((x,y)=>y[1]-x[1])[0];if(top)lines.push('Biggest expense: '+top[0]+' — '+money(top[1]))}
+   if(!general&&!(inc&&exp))lines.push('Total: '+money(inc+exp)+' · '+items.length+(items.length===1?' entry':' entries'));
+   lines.push('','Latest:');
+   items.map((x,i)=>[x,i]).sort((p,q)=>q[0].date.localeCompare(p[0].date)||q[1]-p[1]).slice(0,5).map(p=>p[0]).forEach(x=>lines.push('• '+x.name+' — '+money(x.amount)+' · '+humanDate(x.date)));
+   return lines.join('\n');
   }
   if(a.type==='query_due'){
    const days=a.days==null?0:Number(a.days);
    const r=(state.routines||[]).filter(x=>daysUntil(routineDue(x))<=days).map(x=>x.name);
-   const b=(state.bills||[]).filter(x=>daysUntil(billDue(x))<=Math.max(days,Number(x.warnDays??3))).map(x=>x.name+' '+money(x.amount)+' in '+daysUntil(billDue(x))+' day(s)');
+   const b=(state.bills||[]).filter(x=>daysUntil(billDue(x))<=Math.max(days,Number(x.warnDays??3))).map(x=>x.name+' — '+money(x.amount)+' · '+(daysUntil(billDue(x))<=0?'due today':daysUntil(billDue(x))===1?'due tomorrow':'due in '+daysUntil(billDue(x))+' days'));
    const t=(state.tasks||[]).filter(x=>!x.done&&daysUntil(x.date)<=days).map(x=>x.title);
    if(!r.length&&!b.length&&!t.length)return'All clear, Sir. Nothing due in that window.';
-   return'Due, Sir: '+[...r,...t].join(', ')+(b.length?'. Bills: '+b.join(', '):'')+'.';
+   const lines=['Due, Sir:'];
+   [...r,...t].forEach(x=>lines.push('• '+x));
+   if(b.length){lines.push('Bills:');b.forEach(x=>lines.push('• '+x))}
+   return lines.join('\n');
   }
   if(a.type==='reminder'||a.type==='add_task'){
    const date=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today;
    state.tasks.push({id:crypto.randomUUID(),title:a.title||a.name||'Reminder',date:date,time:a.time||'09:00',done:false});
-   refresh();try{checkAlerts()}catch(e){}return'Reminder set, Sir: '+(a.title||a.name)+', '+date+' at '+(a.time||'09:00')+'.';
+   refresh();try{checkAlerts()}catch(e){}return'Reminder set, Sir: '+(a.title||a.name)+', '+humanDate(date)+' at '+fmtTime12(a.time||'09:00')+'.';
   }
   if(['complete_task','delete_task','reschedule_task'].includes(a.type)){
    const r=pick(state.tasks,a.match||a.title,x=>!x.done,'task');if(r.err)return r.err;
@@ -1063,7 +1079,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    if(a.type==='delete_task'){state.tasks=state.tasks.filter(x=>x.id!==r.item.id);refresh();return'Deleted, Sir: '+r.item.title+'. Say undo if that was wrong.'}
    if(/^\d{4}-\d{2}-\d{2}$/.test(a.newDate||''))r.item.date=a.newDate;
    if(a.newTime)r.item.time=a.newTime;
-   refresh();return'Moved, Sir: '+r.item.title+' is now '+r.item.date+' at '+r.item.time+'.';
+   refresh();return'Moved, Sir: '+r.item.title+' is now '+humanDate(r.item.date)+' at '+fmtTime12(r.item.time)+'.';
   }
   if(a.type==='bill'||a.type==='add_bill'){
    const amount=Number(a.amount);if(!(amount>0))return'How much is the bill, Sir?';
@@ -1071,7 +1087,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    if(/^\d{4}-\d{2}-\d{2}$/.test(a.date||''))due=a.date;
    else{const now=new Date();let d=new Date(now.getFullYear(),now.getMonth(),Math.min(a.dueDay||now.getDate(),28));if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d=new Date(now.getFullYear(),now.getMonth()+1,Math.min(a.dueDay||now.getDate(),28));due=isoDate(d)}
    state.bills.push({id:crypto.randomUUID(),name:a.name||'Bill',amount:amount,nextDue:due,dueDay:Number(due.slice(8)),repeatMonths:a.repeatMonths||1,warnDays:3});
-   refresh();return'Bill added, Sir: '+(a.name||'Bill')+' '+money(amount)+' due '+due+'.';
+   refresh();return'Bill added, Sir: '+(a.name||'Bill')+' '+money(amount)+' due '+humanDate(due)+'.';
   }
   if(['pay_bill','delete_bill','edit_bill'].includes(a.type)){
    const r=pick(state.bills,a.match||a.name,null,'bill');if(r.err)return r.err;
@@ -1079,18 +1095,18 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    if(a.type==='delete_bill'){state.bills=state.bills.filter(x=>x.id!==r.item.id);refresh();return'Deleted, Sir: '+r.item.name+' bill. Say undo if that was wrong.'}
    if(a.newAmount>0)r.item.amount=Number(a.newAmount);
    if(/^\d{4}-\d{2}-\d{2}$/.test(a.newDate||'')){r.item.nextDue=a.newDate;r.item.dueDay=Number(a.newDate.slice(8))}
-   refresh();return'Updated, Sir: '+r.item.name+' bill is '+money(r.item.amount)+' due '+r.item.nextDue+'.';
+   refresh();return'Updated, Sir: '+r.item.name+' bill is '+money(r.item.amount)+' due '+humanDate(r.item.nextDue)+'.';
   }
   if(a.type==='routine'||a.type==='add_routine'){
    state.routines.push({id:crypto.randomUUID(),name:a.name||'Routine',interval:a.intervalDays||1,lastDone:today,notifyTime:'09:00'});
-   refresh();return'Routine added, Sir: '+(a.name||'Routine')+' every '+(a.intervalDays||1)+' days.';
+   refresh();return'Routine added, Sir: '+(a.name||'Routine')+' every '+(a.intervalDays||1)+((a.intervalDays||1)===1?' day.':' days.');
   }
   if(['done_routine','delete_routine','edit_routine'].includes(a.type)){
    const r=pick(state.routines,a.match||a.name,null,'routine');if(r.err)return r.err;
-   if(a.type==='done_routine'){r.item.lastDone=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today;if(r.item.alternate&&r.item.lastProduct)r.item.lastProduct=r.item.alternate.find(x=>x!==r.item.lastProduct)||r.item.lastProduct;refresh();return'Done, Sir: '+r.item.name+' marked done '+(r.item.lastDone===today?'today':r.item.lastDone)+'.'}
+   if(a.type==='done_routine'){r.item.lastDone=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today;if(r.item.alternate&&r.item.lastProduct)r.item.lastProduct=r.item.alternate.find(x=>x!==r.item.lastProduct)||r.item.lastProduct;refresh();return'Done, Sir: '+r.item.name+' marked done '+humanDate(r.item.lastDone)+'.'}
    if(a.type==='delete_routine'){state.routines=state.routines.filter(x=>x.id!==r.item.id);refresh();return'Deleted, Sir: '+r.item.name+' routine. Say undo if that was wrong.'}
    if(a.intervalDays>0)r.item.interval=a.intervalDays;
-   refresh();return'Updated, Sir: '+r.item.name+' every '+r.item.interval+' days.';
+   refresh();return'Updated, Sir: '+r.item.name+' every '+r.item.interval+(r.item.interval===1?' day.':' days.');
   }
   if(a.type==='add_shopping'){state.shopping.push({id:crypto.randomUUID(),name:a.name||a.item,qty:a.qty||'',done:false});refresh();return'Added to shopping, Sir: '+(a.name||a.item)+'.'}
   if(a.type==='done_shopping'||a.type==='delete_shopping'){
@@ -1161,7 +1177,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
      title=title.charAt(0).toUpperCase()+title.slice(1);
      state.tasks.push({id:crypto.randomUUID(),title:title,date:isoDate(date),time:time,done:false});
      try{checkAlerts()}catch(e){}
-     done('Reminder set, Boss: '+title+', '+date.toLocaleDateString(undefined,{month:'long',day:'numeric'})+' at '+time+'.');
+     done('Reminder set, Boss: '+title+', '+date.toLocaleDateString(undefined,{month:'long',day:'numeric'})+' at '+fmtTime12(time)+'.');
      return;
    }
    // Routine: "add routine head bath every 3 days"
@@ -1179,7 +1195,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
      let name=text.replace(/.*?\broutine\b/i,'').replace(/\bevery \d+ days?\b/i,'').trim()||'Routine';
      name=name.charAt(0).toUpperCase()+name.slice(1);
      state.routines.push({id:crypto.randomUUID(),name:name,interval:iv?Number(iv[1]):1,lastDone:isoDate(new Date()),notifyTime:'09:00'});
-     done('Routine added, Sir: '+name+', every '+(iv?iv[1]:1)+' days.');
+     done('Routine added, Sir: '+name+', every '+(iv?iv[1]:1)+((iv?iv[1]:1)==1?' day.':' days.'));
      return;
    }
    // Bill: "add bill rent 900 due on the 1st" / "electricity bill 120 every month"
@@ -1191,7 +1207,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
      if(daysUntil(due)<0)due=new Date(now.getFullYear(),now.getMonth()+1,Math.min(dayM?Number(dayM[1]):now.getDate(),28));
      const rep=/every 6 months|six months/.test(low)?6:/every year|yearly/.test(low)?12:1;
      state.bills.push({id:crypto.randomUUID(),name:name,amount:amount,nextDue:isoDate(due),dueDay:due.getDate(),repeatMonths:rep,warnDays:3});
-     done('Bill added, Boss: '+name+', '+amount+' dollars, due '+due.toLocaleDateString(undefined,{month:'long',day:'numeric'})+'.');
+     done('Bill added, Boss: '+name+', $'+Number(amount).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+', due '+due.toLocaleDateString(undefined,{month:'long',day:'numeric'})+'.');
      return;
    }
    // Money entry (expense / income) - fuel, groceries, food, anything with an amount
@@ -1211,7 +1227,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
      let t=text.trim();t=t.charAt(0).toUpperCase()+t.slice(1);
      state.tasks.push({id:crypto.randomUUID(),title:t,date:isoDate(new Date()),time:'09:00',done:false});
      done('Added as a task for today, Boss: '+t+'.');return}
-   const msg=window.jarvisCrud({type:income?'income':'expense',what:what,amount:amount,category:cat,date:dateWord});done(msg||('Added, Boss: '+what+', '+amount+' dollars.'));
+   const msg=window.jarvisCrud({type:income?'income':'expense',what:what,amount:amount,category:cat,date:dateWord});done(msg||('Added, Boss: '+what+', $'+Number(amount).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+'.'));
    return true;
  };
  // Conversation mode: long-press once, then JARVIS listens again after every reply.
@@ -1252,13 +1268,13 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
     const t=(parsed.transcript||'').trim();
     if(/^(stop|stop voice|that'?s all|goodbye|bye|never mind)[.!]?$/i.test(t)){convoEnd('Standing by, Sir.');return}
     convoShow('JARVIS is thinking…');
-    if(parsed.action&&window.jarvisCrud){const msg=window.jarvisCrud(parsed.action)||parsed.reply||'Done, Sir.';try{speakFluent(msg)}catch(e){}}
+    if(parsed.action&&window.jarvisCrud){let msg=window.jarvisCrud(parsed.action)||parsed.reply||'Done, Sir.';if(['query_money','query_due'].includes(parsed.action.type)&&window.jarvisPhraseAnswer){window.jarvisPhraseAnswer(msg,parsed.transcript||'').then(m=>{try{speakFluent(m)}catch(e){}})}else{try{speakFluent(msg)}catch(e){}}}
     else if(parsed.reply){try{speakFluent(parsed.reply)}catch(e){}}
     else if(t&&window.jarvisBrain)window.jarvisBrain(t,true);
    },err=>{
     if(!window.jarvisConvoActive)return;
     if(err==='no-speech'){convoEnd('Standing by, Sir.');return}
-    try{toast('Gemini ears failed ('+err+'), Sir — phone hearing.')}catch(e){}
+    try{toast('Gemini ears could not hear that, Sir — phone hearing instead.')}catch(e){}
     window.__earsFailed=true;convoListen();
    });
    return;
@@ -1310,13 +1326,13 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
 </script>
 
 <script>
-// JARVIS Brain v60: free Gemini, free-safe (words only, private data stays on phone)
+// JARVIS Brain: free Gemini. Words go to Gemini; query summaries (totals/latest names) go for natural phrasing, numbers locked+verified locally, full records stay on phone
 (function(){
  let replacing=false;
  const saveBtn=document.getElementById('brainSave'),rmBtn=document.getElementById('brainRemove'),keyIn=document.getElementById('brainKey'),formEl=document.getElementById('brainForm'),replaceBtn=document.getElementById('brainReplace'),cancelBtn=document.getElementById('brainCancel');
  const status=()=>{
   const el=document.getElementById('brainStatus');const connected=!!state.setup.brainKey;
-  if(el)el.textContent=!connected?'No brain connected yet. JARVIS uses built-in commands.':state.setup.brainVerified?'Brain connected and verified, Sir. JARVIS understands any phrasing. Free-safe mode on.':'Brain key saved, Sir. It will be verified on first use. Free-safe mode on.';
+  if(el)el.textContent=!connected?'No brain connected yet. JARVIS uses built-in commands.':state.setup.brainVerified?'Brain connected and verified, Sir. JARVIS understands any phrasing; money/due summaries are phrased by Gemini with numbers locked on this phone.':'Brain key saved, Sir. It will be verified on first use.';
   const showForm=!connected||replacing;
   if(formEl)formEl.style.display=showForm?'':'none';
   if(saveBtn)saveBtn.style.display=showForm?'':'none';
@@ -1326,8 +1342,8 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
  };
  if(replaceBtn)replaceBtn.onclick=()=>{replacing=true;status();if(keyIn)keyIn.focus()};
  if(cancelBtn)cancelBtn.onclick=()=>{replacing=false;if(keyIn)keyIn.value='';status()};
- async function callGemini(key,prompt,json,maxTokens){
-  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json',temperature:0.2}:{temperature:0.3,maxOutputTokens:maxTokens||8}})});
+ async function callGemini(key,prompt,json,maxTokens,temp){
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:json?{responseMimeType:'application/json',temperature:0.2}:{temperature:temp==null?0.3:temp,maxOutputTokens:maxTokens||8}})});
   if(!res.ok){const err=new Error('brain '+res.status);err.status=res.status;throw err}
   return res.json();
  }
@@ -1371,7 +1387,7 @@ or action one of:
 {"type":"add_note","text":"..."} {"type":"delete_note","match":"..."}
 {"type":"log_study","topic":"AWS","minutes":45,"date":"2026-12-19"}
 {"type":"query_due","days":1} {"type":"undo"}
-Rules: amount is a plain number of dollars including cents; "thirty seven dollars twenty eight" means 37.28, "one twenty five" means 125. Always include the date the user meant: yesterday, last Friday, December 14 all become YYYY-MM-DD; today only if no other date is implied. For delete/edit/complete/pay, match is the item name the user referred to. Any phrasing means the same: 'spent 30 at grocery store' is expense Groceries 30 today; 'filled tank 30' is expense Fuel 30. Correction phrases like 'mistakenly said 30, it is 35, update it' or 'no I meant 38' mean edit_money with amount=old amount, newAmount=corrected amount, match=item named or last mentioned type. If an action lacks an amount, action null and reply asks how much. Never invent amounts or dates not implied. Keep reply under 40 words.`;
+Rules: amount is a plain number of dollars including cents; "thirty seven dollars twenty eight" means 37.28, "one twenty five" means 125. Always include the date the user meant: yesterday, last Friday, December 14 all become YYYY-MM-DD; today only if no other date is implied. For delete/edit/complete/pay, match is the item name the user referred to. Any phrasing means the same: 'spent 30 at grocery store' is expense Groceries 30 today; 'filled tank 30' is expense Fuel 30. Correction phrases like 'mistakenly said 30, it is 35, update it' or 'no I meant 38' mean edit_money with amount=old amount, newAmount=corrected amount, match=item named or last mentioned type. If an action lacks an amount, action null and reply asks how much. Never invent amounts or dates not implied. Keep reply under 40 words, in short clean lines with human dates (Dec 19, today) and comma-formatted amounts; never raw ISO dates or semicolon lists.`;
   let data;
   try{data=await callGemini(key,prompt,true)}
   catch(e){if(e&&e.status===429&&!state.setup.brainVerified){state.setup.brainVerified=true;save();status()}throw e}
@@ -1428,6 +1444,35 @@ Rules: amount is a plain number of dollars including cents; "thirty seven dollar
   const d=await callGemini(key,prompt,false,1400);
   return d.candidates[0].content.parts.map(p=>p.text||'').join('').replace(/\*\*/g,'').trim()||null;
  };
+
+ // Natural phrasing with locked numbers: local answer is the fact sheet; Gemini only rewords.
+ function phraseNumbers(t){return (String(t).match(/-?\$?[\d,]+(?:\.\d+)?%?/g)||[]).map(x=>x.replace(/[$,%]/g,'')).filter(x=>x!==''&&x!=='-').map(Number).filter(x=>!isNaN(x))}
+ function phraseVerify(facts,reply){
+  if(!reply||reply.length<10||reply.length>900)return false;
+  const allowed=phraseNumbers(facts);
+  const nums=phraseNumbers(reply);
+  if(nums.some(n=>!allowed.some(a=>Math.abs(a-n)<0.005)))return false; // invented/altered number
+  const money=(String(facts).match(/\$[\d,]+(?:\.\d+)?/g)||[]).map(x=>Number(x.replace(/[$,]/g,'')));
+  if(money.some(m=>!nums.some(n=>Math.abs(n-m)<0.005)))return false; // key figure dropped
+  const names=String(facts).split('\n').filter(l=>l.trim().startsWith('•')).map(l=>l.replace('•','').split('—')[0].trim()).filter(Boolean);
+  const low=reply.toLowerCase();
+  if(names.some(n=>!low.includes(n.toLowerCase())))return false; // item dropped/renamed
+  if(/\d{4}-\d{2}-\d{2}/.test(reply))return false; // raw ISO date
+  return true;
+ }
+ window.__phraseVerify=phraseVerify;
+ window.jarvisPhraseAnswer=async function(facts,question){
+  const key=state.setup.brainKey;
+  if(!key||!navigator.onLine||!facts)return facts;
+  const addr=['Sir','Boss','Chief'][Math.floor(Math.random()*3)];
+  const tone=['warm and pleased','calm and matter-of-fact','lightly witty','brief and crisp','encouraging'][Math.floor(Math.random()*5)];
+  const prompt='You are J.A.R.V.I.S., a personal assistant. The user asked: "'+String(question||'')+'"\nBelow are exact facts computed on the phone. Phrase the answer naturally in your own words, '+tone+', addressing the user as '+addr+'. Vary the wording; do not use a fixed template. React to the context (healthy balance, heavy spending, busy day) in one short clause if it fits.\nSTRICT RULES: use ONLY the numbers, dates, names and amounts in the facts, copied exactly (comma amounts like $1,295.64, human dates like Dec 19 or today). Never invent, round, convert or drop a figure or item. No ISO dates, no semicolon lists, no markdown. Concise: short clean lines, bullets allowed for lists.\n\nFACTS:\n'+facts;
+  try{
+   const d=await Promise.race([callGemini(key,prompt,false,320,0.85),new Promise((_,rej)=>setTimeout(()=>rej(new Error('phrase timeout')),6000))]);
+   const reply=d.candidates[0].content.parts.map(x=>x.text||'').join('').replace(/\*\*/g,'').trim();
+   return phraseVerify(facts,reply)?reply:facts;
+  }catch(e){return facts}
+ };
  window.jarvisBrain=async function(text,spoken){
   const clock=window.jarvisClockReply&&window.jarvisClockReply(text);
   if(clock){if(spoken){try{speakFluent(clock)}catch(e){}}else addBubble(clock);return}
@@ -1436,8 +1481,8 @@ Rules: amount is a plain number of dollars including cents; "thirty seven dollar
   try{
    const r=await ask(text);
    state.setup.lastBrain='answered '+(r&&r.action?r.action.type:'chat')+' '+new Date().toLocaleTimeString();save();
-   if(r&&r.action&&/^(what|how|when|show|tell|list)\b/i.test(text)&&['reminder','add_task'].includes(r.action.type)){const msg=window.jarvisCrud({type:'query_money',match:'expenses'})||r.reply;if(spoken){try{speakFluent(msg)}catch(e){}}else addBubble(msg)}
-   else if(r&&r.action){const msg=execute(r.action)||r.reply||'Done, Sir.';if(spoken){try{speakFluent(msg)}catch(e){}}else addBubble(msg)}
+   if(r&&r.action&&/^(what|how|when|show|tell|list)\b/i.test(text)&&['reminder','add_task'].includes(r.action.type)){const msg=await window.jarvisPhraseAnswer(window.jarvisCrud({type:'query_money',match:'expenses'})||r.reply,text);if(spoken){try{speakFluent(msg)}catch(e){}}else addBubble(msg)}
+   else if(r&&r.action){let msg=execute(r.action)||r.reply||'Done, Sir.';if(['query_money','query_due'].includes(r.action.type))msg=await window.jarvisPhraseAnswer(msg,text);if(spoken){try{speakFluent(msg)}catch(e){}}else addBubble(msg)}
    else if(r&&r.reply){if(spoken){try{speakFluent(r.reply)}catch(e){}}else addBubble(r.reply)}
    else throw new Error('empty');
   }catch(e){
@@ -1446,7 +1491,7 @@ Rules: amount is a plain number of dollars including cents; "thirty seven dollar
    if(spoken){if(notice){try{speakFluent(e.status===429?'Brain limit reached today, Sir. Built-in commands still work.':'Brain key rejected, Sir. Built-in commands still work.',()=>window.jarvisAction(text))}catch(err){window.jarvisAction(text)}}else window.jarvisAction(text)}
    else{
     if(notice)addBubble(notice);
-    try{const r=await jarvisReply(text);if(!notice||!/^I can help with routines/.test(r))addBubble(r)}catch(err){if(!notice)addBubble('Brain unreachable, Sir. Built-in commands still work.')}
+    try{const r=await jarvisReply(text);if(!notice||!/^I can help with money/.test(r))addBubble(r)}catch(err){if(!notice)addBubble('Brain unreachable, Sir. Built-in commands still work.')}
    }
   }
   try{setCore('idle','SYSTEMS ONLINE')}catch(e){}
@@ -1497,7 +1542,7 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
  CATS.forEach(c=>{if(state.setup.interests[c.id]===undefined)state.setup.interests[c.id]=c.w});
  const weight=id=>Number(state.setup.interests[id]||0);
  const listEl=document.getElementById('newsList'),statusEl=document.getElementById('newsStatus');
- function ago(ts){const m=Math.max(1,Math.round((Date.now()-ts)/60000));return m<60?m+'m ago':Math.round(m/60)+'h ago'}
+ function ago(ts){const m=Math.max(1,Math.round((Date.now()-ts)/60000));return m<60?m+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' day ago'}
  function classify(title,fallback,trustFallback){
   const t=' '+title.toLowerCase()+' ';let best=fallback,bestScore=0;
   CATS.forEach(c=>{if(weight(c.id)<=0)return;let s=0;c.kw.forEach(k=>{const hit=k.includes(' ')?t.includes(k):new RegExp('\\b'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(t);if(hit)s++});if(s>bestScore){bestScore=s;best=c.id}});
@@ -1542,7 +1587,7 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
  function feedback(story,delta,silent){
   if(!story)return;const id=story.cat;
   state.setup.interests[id]=delta<0?Math.max(0.2,weight(id)+delta):Math.min(5,weight(id)+delta);save();renderInterests();
-  if(!silent)toast(delta>0?'Noted, Sir. More '+(CATS.find(c=>c.id===id)||{}).label+' in your feed.':'Noted, Sir. Less of that.');
+  if(!silent)toast(delta>0?'Noted, Sir. More '+((CATS.find(c=>c.id===id)||{}).label||'of that')+' in your feed.':'Noted, Sir. Less of that.');
  }
  async function fetchHN(cat,since){
   const q=encodeURIComponent(cat.hn);
@@ -1628,7 +1673,7 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
   progress();
   if(picked.length){
    state.newsBrief={at:Date.now(),stories:picked};save();render(picked);
-   if(statusEl)statusEl.textContent=`Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · ${picked.length} stories · learns from More/Less`;
+   if(statusEl)statusEl.textContent=`Updated ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})} · ${picked.length} ${picked.length===1?'story':'stories'} · learns from More/Less`;
   }else if(state.newsBrief&&state.newsBrief.stories&&state.newsBrief.stories.length){
    render(state.newsBrief.stories);
    if(statusEl)statusEl.textContent='Could not gather fresh news, Sir. Kept your last feed.';
