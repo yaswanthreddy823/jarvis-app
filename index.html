@@ -482,7 +482,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 75</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 76</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -1659,7 +1659,7 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
 
 <style id="v75-motion">
 :root{--spring:cubic-bezier(.34,1.56,.64,1)}
-#tabPill{position:absolute;border-radius:16px;background:linear-gradient(180deg,#36CFFF33,#36CFFF14);box-shadow:inset 0 2px 0 var(--cyan),0 0 16px #35d3ff33;transition:left .28s var(--spring),width .28s var(--spring),top .28s var(--spring),height .28s var(--spring);pointer-events:none;z-index:0}
+#tabPill{position:absolute;border-radius:99px;background:linear-gradient(180deg,#36CFFF33,#36CFFF14);box-shadow:inset 0 2px 0 var(--cyan),0 0 16px #35d3ff33;transition:left .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:0}
 nav button{position:relative;z-index:1}
 nav button.active{background:transparent!important;box-shadow:none!important}
 #checkDraw{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:999;opacity:0;transition:opacity .15s}
@@ -1678,7 +1678,7 @@ button.danger[data-hold]::after{content:"";position:absolute;inset:0;background:
 #newsList.fade-in{animation:fadeUp .28s var(--spring) both}
 .btn-progress{position:relative}
 .seg-bar{position:relative}
-#segPill{position:absolute;border-radius:12px;background:linear-gradient(180deg,#77D6FF,#36CFFF);box-shadow:0 0 14px #36CFFF44;transition:left .28s var(--spring),width .28s var(--spring),top .28s var(--spring),height .28s var(--spring);pointer-events:none;z-index:0}
+#segPill{position:absolute;border-radius:99px;background:linear-gradient(180deg,#77D6FF,#36CFFF);box-shadow:0 0 14px #36CFFF44;transition:left .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:0}
 .seg-bar button{position:relative;z-index:1}
 .seg-bar button.active{background:transparent!important}
 .collapse-form.open{animation:fadeUp .25s var(--spring) both}
@@ -1697,11 +1697,17 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 function decode(el){if(!el||RM||el.dataset.decoding)return;const real=el.dataset.realText||el.textContent.trim();if(!real)return;el.dataset.realText=real;el.setAttribute('aria-label',real);el.dataset.decoding=1;const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#<>/_';let frame=0;const total=Math.min(18,6+real.length);const iv=setInterval(()=>{frame++;const settled=Math.floor(real.length*frame/total);el.textContent=real.split('').map((c,i)=>i<settled||c===' '?c:chars[Math.random()*chars.length|0]).join('');if(frame>=total){clearInterval(iv);el.textContent=real;delete el.dataset.decoding}},16)}
 /* 3 tab pill */
 const nav=$('nav');let pill=null;
-function movePill(){if(!nav)return;if(!pill){pill=document.createElement('span');pill.id='tabPill';nav.prepend(pill)}const b=nav.querySelector('button.active');if(!b){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.left=b.offsetLeft+'px';pill.style.top=b.offsetTop+'px';pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px'}
-addEventListener('resize',movePill);
+function placePill(p,b,instant){if(!p||!b||!b.offsetWidth||!b.offsetHeight){if(p)p.style.opacity=0;return false}
+ const first=!p.dataset.placed;if(instant||first||RM)p.style.transition='none';
+ p.style.borderRadius=getComputedStyle(b).borderRadius;
+ p.style.left=b.offsetLeft+'px';p.style.top=b.offsetTop+'px';p.style.width=b.offsetWidth+'px';p.style.height=b.offsetHeight+'px';p.style.opacity=1;p.dataset.placed=1;
+ if(instant||first||RM)requestAnimationFrame(()=>{p.style.transition=''});return true}
+function movePill(instant){if(!nav)return;if(!pill){pill=document.createElement('span');pill.id='tabPill';nav.prepend(pill)}placePill(pill,nav.querySelector('button.active'),instant===true)}
+addEventListener('resize',()=>{movePill(true);if(window.__moveSeg)window.__moveSeg(true)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{movePill(true);if(window.__moveSeg)window.__moveSeg(true)});
 const origShow=window.showTab;
-if(origShow){window.showTab=function(tab,push){const r=origShow(tab,push);requestAnimationFrame(()=>{movePill();const sec=document.getElementById('tab-'+tab);decode(sec?sec.querySelector('.page-title'):$('#greeting'));if(tab==='today')decode($('#greeting'));if(sec&&!RM)[...sec.querySelectorAll('.card h2')].slice(0,6).forEach((h,i)=>setTimeout(()=>decode(h),i*45))});return r}}
-setTimeout(movePill,60);setTimeout(movePill,600);
+if(origShow){window.showTab=function(tab,push){const r=origShow(tab,push);requestAnimationFrame(()=>{movePill();if(tab==='tasks'&&window.__moveSeg)window.__moveSeg(true);const sec=document.getElementById('tab-'+tab);decode(sec?sec.querySelector('.page-title'):$('#greeting'));if(tab==='today')decode($('#greeting'));if(sec&&!RM)[...sec.querySelectorAll('.card h2')].slice(0,6).forEach((h,i)=>setTimeout(()=>decode(h),i*45))});return r}}
+requestAnimationFrame(()=>movePill(true));setTimeout(()=>movePill(true),600);
 /* 2 odometer */
 ['moneyIn','moneyOut','moneyBal','dueCount','billCount','nextDateDays'].forEach(id=>{const el=document.getElementById(id);if(!el)return;let prev=parseFloat(el.textContent.replace(/[^0-9.-]/g,''))||0,busy=false;
  new MutationObserver(()=>{if(busy)return;const txt=el.textContent;const target=parseFloat(txt.replace(/[^0-9.-]/g,''));if(isNaN(target)||target===prev){prev=isNaN(target)?prev:target;return}const from=prev;prev=target;el.setAttribute('aria-label',txt);if(RM)return;busy=true;const money=txt.includes('$'),pad=/^\d\d$/.test(txt.trim()),t0=performance.now();
@@ -1743,9 +1749,11 @@ const oSnooze=window.snoozeTask;if(oSnooze)window.snoozeTask=function(){const r=
 $$('form').forEach(f=>{if(f.id==='chatForm')return;f.addEventListener('submit',()=>setTimeout(showCheck,60))});
 /* seg pill glide like dock */
 const seg=$('.seg-bar');let segPill=null;
-function moveSeg(){if(!seg)return;if(!segPill){segPill=document.createElement('span');segPill.id='segPill';seg.prepend(segPill)}const b=seg.querySelector('button.active');if(!b){segPill.style.opacity=0;return}segPill.style.opacity=1;segPill.style.left=b.offsetLeft+'px';segPill.style.top=b.offsetTop+'px';segPill.style.width=b.offsetWidth+'px';segPill.style.height=b.offsetHeight+'px'}
-const oSeg=window.showSeg;if(oSeg)window.showSeg=function(n){const r=oSeg(n);requestAnimationFrame(moveSeg);return r};
-addEventListener('resize',moveSeg);setTimeout(moveSeg,80);setTimeout(moveSeg,700);
+function moveSeg(instant){if(!seg)return;if(!segPill){segPill=document.createElement('span');segPill.id='segPill';seg.prepend(segPill)}placePill(segPill,seg.querySelector('button.active'),instant===true)}
+window.__moveSeg=moveSeg;
+const oSeg=window.showSeg;if(oSeg)window.showSeg=function(n){const r=oSeg(n);requestAnimationFrame(()=>moveSeg(false));return r};
+if('IntersectionObserver' in window&&seg)new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)requestAnimationFrame(()=>moveSeg(true))})}).observe(seg);
+requestAnimationFrame(()=>moveSeg(true));setTimeout(()=>moveSeg(true),700);
 /* edit buttons: row flash, same everywhere */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||RM)return;const oc=b.getAttribute('onclick')||'';
  if(/editItem\(|editMoney\(|editNote\(/.test(oc)||['setupEdit','brainReplace'].includes(b.id)){const row=b.closest('.item')||b.closest('.card');if(row)row.animate([{boxShadow:'0 0 0 #36CFFF00'},{boxShadow:'0 0 22px #36CFFF66'},{boxShadow:'0 0 0 #36CFFF00'}],{duration:280,easing:'ease-out'})}
