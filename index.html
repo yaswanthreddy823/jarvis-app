@@ -482,7 +482,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 71</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 72</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -872,7 +872,7 @@ state.dates=state.dates||[];state.shopping=state.shopping||[];state.notes=state.
 function voiceScore(v){let s=0;if(/en[-_]GB/i.test(v.lang))s+=60;else if(/^en/i.test(v.lang))s+=20;if(/\bmale\b|daniel|george|arthur|brian|ryan|thomas/i.test(v.name))s+=30;if(/female|zira|samantha|aria|jenny|libby|sonia/i.test(v.name))s-=40;if(/google/i.test(v.name))s+=8;return s}
 function jarvisVoice(){try{const vs=speechSynthesis.getVoices();if(state.setup.voiceName){const chosen=vs.find(v=>v.name===state.setup.voiceName);if(chosen)return chosen}return vs.filter(v=>/^en/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a))[0]||vs[0]||null}catch(e){return null}}
 function populateVoicePicker(){try{const sel=document.getElementById('voiceSel');if(!sel||!('speechSynthesis' in window))return;const cur=state.setup.voiceName||'';const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a));sel.innerHTML='<option value="">Automatic — British male</option>'+vs.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('');sel.value=vs.some(v=>v.name===cur)?cur:''}catch(e){}}
-function speakFluent(text,after){try{if(!('speechSynthesis' in window)){if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoContinue)setTimeout(window.jarvisConvoContinue,350);return}if(window.jarvisConvoAbortRec)window.jarvisConvoAbortRec();if(window.jarvisConvoActive&&window.jarvisConvoShow)window.jarvisConvoShow('JARVIS is speaking…');speechSynthesis.cancel();const token=(window.__speechToken=(window.__speechToken||0)+1);const clean=String(text).replace(/https?:\S+/g,'').replace(/J\.A\.R\.V\.I\.S\./gi,'Jarvis').replace(/\s*[—–]\s*/g,', ').replace(/\s+/g,' ').trim();const v=jarvisVoice();const parts=(clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[clean]).map(p=>p.trim()).filter(Boolean);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=0.95;u.pitch=0.88;if(i===parts.length-1){const done=()=>{if(window.__speechToken!==token)return;if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoContinue)setTimeout(window.jarvisConvoContinue,350)};u.onend=done;u.onerror=done}speechSynthesis.speak(u)})}catch(e){}}
+function speakFluent(text,after){try{if(!('speechSynthesis' in window)){if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoEnd)setTimeout(()=>window.jarvisConvoEnd(),350);return}if(window.jarvisConvoAbortRec)window.jarvisConvoAbortRec();if(window.jarvisConvoActive&&window.jarvisConvoShow)window.jarvisConvoShow('JARVIS is speaking…');speechSynthesis.cancel();const token=(window.__speechToken=(window.__speechToken||0)+1);const clean=String(text).replace(/https?:\S+/g,'').replace(/J\.A\.R\.V\.I\.S\./gi,'Jarvis').replace(/\s*[—–]\s*/g,', ').replace(/\s+/g,' ').trim();const v=jarvisVoice();const parts=(clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[clean]).map(p=>p.trim()).filter(Boolean);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=0.95;u.pitch=0.88;if(i===parts.length-1){const done=()=>{if(window.__speechToken!==token)return;if(after)setTimeout(after,50);else if(window.jarvisConvoActive&&window.jarvisConvoEnd)setTimeout(()=>window.jarvisConvoEnd(),350)};u.onend=done;u.onerror=done}speechSynthesis.speak(u)})}catch(e){}}
 if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=()=>populateVoicePicker();populateVoicePicker()}
 function speak(text){if(state.setup.voice)speakFluent(text)}
 async function loadWeather(){
@@ -1035,10 +1035,22 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
    refresh();return'Updated, Sir: '+r.item.name+' is now '+money(r.item.amount)+' on '+r.item.date+(old!==r.item.amount?' (was '+money(old)+')':'')+'.';
   }
   if(a.type==='query_money'){
-   let items=(state.money||[]).filter(x=>(!a.match||norm(x.name).includes(norm(a.match))||norm(x.category).includes(norm(a.match)))&&(!a.from||x.date>=a.from)&&(!a.to||x.date<=a.to));
+   const m=norm(a.match||'');const general=!m||['expense','expenses','income','money','all','spending','earnings'].includes(m);
+   let items=(state.money||[]).filter(x=>{
+    const typeOk=m==='expense'||m==='expenses'||m==='spending'?x.type!=='income':m==='income'||m==='earnings'?x.type==='income':true;
+    const nameOk=general||norm(x.name).includes(m)||norm(x.category).includes(m);
+    return typeOk&&nameOk&&(!a.from||x.date>=a.from)&&(!a.to||x.date<=a.to)});
    const exp=items.filter(x=>x.type!=='income').reduce((s,x)=>s+Number(x.amount),0);
    const inc=items.filter(x=>x.type==='income').reduce((s,x)=>s+Number(x.amount),0);
-   return items.length+' matching entries, Sir. Expenses '+money(exp)+(inc?', income '+money(inc):'')+'. Latest: '+items.slice(-3).map(x=>x.name+' '+money(x.amount)+' '+x.date).join('; ')+'.';
+   return items.length+' matching entries, Sir. Expenses '+money(exp)+(inc?', income '+money(inc):'')+'.'+(items.length?' Latest: '+items.slice(-3).map(x=>x.name+' '+money(x.amount)+' '+x.date).join('; ')+'.':'');
+  }
+  if(a.type==='query_due'){
+   const days=a.days==null?0:Number(a.days);
+   const r=(state.routines||[]).filter(x=>daysUntil(routineDue(x))<=days).map(x=>x.name);
+   const b=(state.bills||[]).filter(x=>daysUntil(billDue(x))<=Math.max(days,Number(x.warnDays??3))).map(x=>x.name+' '+money(x.amount)+' in '+daysUntil(billDue(x))+' day(s)');
+   const t=(state.tasks||[]).filter(x=>!x.done&&daysUntil(x.date)<=days).map(x=>x.title);
+   if(!r.length&&!b.length&&!t.length)return'All clear, Sir. Nothing due in that window.';
+   return'Due, Sir: '+[...r,...t].join(', ')+(b.length?'. Bills: '+b.join(', '):'')+'.';
   }
   if(a.type==='reminder'||a.type==='add_task'){
    const date=/^\d{4}-\d{2}-\d{2}$/.test(a.date||'')?a.date:today;
@@ -1233,26 +1245,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
   if(navigator.vibrate)navigator.vibrate(40);
   try{setCore('listening','LISTENING')}catch(e){}
   convoShow('● Listening — tap orb to stop');
-  if(window.jarvisGeminiListen&&typeof state!=='undefined'&&state.setup&&state.setup.brainKey){
-   let done=false;
-   window.jarvisGeminiListen(parsed=>{
-    if(done||!window.jarvisConvoActive)return;done=true;convoClearTimers();
-    const t=(parsed.transcript||'').trim();
-    if(/^(stop|stop voice|stop listening|that'?s all|that is all|goodbye|bye|end conversation|never mind)[.!]?$/i.test(t)){convoEnd('Standing by, Sir.');return}
-    convoShow('JARVIS is thinking…');
-    if(parsed.action&&window.jarvisCrud){const msg=window.jarvisCrud(parsed.action)||parsed.reply||'Done, Sir.';try{speakFluent(msg)}catch(e){}}
-    else if(parsed.reply){try{speakFluent(parsed.reply)}catch(e){}}
-    else if(t&&window.jarvisBrain)window.jarvisBrain(t,true);
-   },err=>{
-    if(done||!window.jarvisConvoActive)return;
-    if(err==='no-speech'){convoEnd('Standing by, Sir.');return}
-    // fall through to phone recogniser below by restarting without ears
-    window.__earsFailed=true;convoListen();
-   });
-   if(!window.__earsFailed)return;
-   window.__earsFailed=false;
-  }
-  const rec=new SR();convoRec=rec;rec.lang='en-IN';rec.interimResults=false;rec.maxAlternatives=3;
+  const rec=new SR();convoRec=rec;rec.lang='en-US';rec.interimResults=false;
   let heard=false;
   convoTimer=setTimeout(()=>{if(window.jarvisConvoActive&&!heard)convoEnd('Standing by, Sir.')},8000);
   rec.onerror=e=>{
@@ -1275,7 +1268,7 @@ document.querySelectorAll('form.collapse-form').forEach(f=>f.addEventListener('s
   };
   try{rec.start()}catch(e){convoEnd('Sorry Sir, I could not open the microphone. Standing by.')}
  }
- window.jarvisConvoContinue=function(){if(window.jarvisConvoActive)convoListen()};
+ window.jarvisConvoContinue=function(){if(window.jarvisConvoActive)convoEnd()};window.jarvisConvoEnd=function(msg){convoEnd(msg)};
  window.voiceEntry=function(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){toast('Voice input is not supported in this browser yet, Sir.');return}
@@ -1358,8 +1351,8 @@ or action one of:
 {"type":"add_shopping","name":"Milk","qty":"2"} {"type":"done_shopping","match":"milk"} {"type":"delete_shopping","match":"milk"}
 {"type":"add_note","text":"..."} {"type":"delete_note","match":"..."}
 {"type":"log_study","topic":"AWS","minutes":45,"date":"2026-12-19"}
-{"type":"undo"}
-Rules: amount is a plain number of dollars including cents; "thirty seven dollars twenty eight" means 37.28, "one twenty five" means 125. Always include the date the user meant: yesterday, last Friday, December 14 all become YYYY-MM-DD; today only if no other date is implied. For delete/edit/complete/pay, match is the item name the user referred to. Correction phrases like "no I meant 38" mean edit_money on the last mentioned entry. If an action lacks an amount, action null and reply asks how much. Never invent amounts or dates not implied. Keep reply under 40 words.`;
+{"type":"query_due","days":1} {"type":"undo"}
+Rules: amount is a plain number of dollars including cents; "thirty seven dollars twenty eight" means 37.28, "one twenty five" means 125. Always include the date the user meant: yesterday, last Friday, December 14 all become YYYY-MM-DD; today only if no other date is implied. For delete/edit/complete/pay, match is the item name the user referred to. Any phrasing means the same: 'spent 30 at grocery store' is expense Groceries 30 today; 'filled tank 30' is expense Fuel 30. Correction phrases like 'mistakenly said 30, it is 35, update it' or 'no I meant 38' mean edit_money with amount=old amount, newAmount=corrected amount, match=item named or last mentioned type. If an action lacks an amount, action null and reply asks how much. Never invent amounts or dates not implied. Keep reply under 40 words.`;
   let data;
   try{data=await callGemini(key,prompt,true)}
   catch(e){if(e&&e.status===429&&!state.setup.brainVerified){state.setup.brainVerified=true;save();status()}throw e}
@@ -1367,46 +1360,6 @@ Rules: amount is a plain number of dollars including cents; "thirty seven dollar
   const txt=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
   return JSON.parse(txt);
  }
- window.jarvisGeminiListen=function(onText,onFail){
-  const key=state.setup.brainKey;
-  if(!key||!navigator.mediaDevices||!window.MediaRecorder){onFail();return}
-  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
-   const chunks=[];let rec;
-   try{rec=new MediaRecorder(stream)}catch(e){stream.getTracks().forEach(t=>t.stop());onFail();return}
-   const ctx=new (window.AudioContext||window.webkitAudioContext)();
-   const src=ctx.createMediaStreamSource(stream);const an=ctx.createAnalyser();an.fftSize=512;src.connect(an);
-   const buf=new Uint8Array(an.frequencyBinCount);
-   let spoke=false,silenceStart=0;const started=Date.now();
-   const iv=setInterval(()=>{
-    an.getByteTimeDomainData(buf);
-    let sum=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;sum+=v*v}
-    const rms=Math.sqrt(sum/buf.length);
-    if(rms>0.03){spoke=true;silenceStart=0}
-    else if(spoke&&!silenceStart)silenceStart=Date.now();
-    if((spoke&&silenceStart&&Date.now()-silenceStart>900)||Date.now()-started>15000||(!spoke&&Date.now()-started>8000)){
-     clearInterval(iv);try{rec.stop()}catch(e){}
-    }
-   },100);
-   rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-   rec.onstop=async()=>{
-    stream.getTracks().forEach(t=>t.stop());try{ctx.close()}catch(e){}
-    if(!spoke||!chunks.length){onFail('no-speech');return}
-    try{
-     const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});
-     const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(blob)});
-     const now=new Date();const today=now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-     const prompt='You are J.A.R.V.I.S. Today is '+today+'. Listen to the audio. The speaker has an Indian English accent. Transcribe exactly what he said, then decide the action. Return ONLY JSON: {"transcript":"...","reply":"short spoken reply","action":null} where action is one of the same shapes as: {"type":"income","amount":140,"what":"Income","date":"YYYY-MM-DD"} {"type":"expense","amount":37.28,"what":"Fuel","category":"Transport","date":"YYYY-MM-DD"} {"type":"delete_money","match":"fuel","date":"YYYY-MM-DD"} {"type":"edit_money","match":"fuel","newAmount":38} {"type":"reminder","title":"...","date":"YYYY-MM-DD","time":"09:00"} {"type":"complete_task","match":"..."} {"type":"pay_bill","match":"rent"} {"type":"done_routine","match":"head bath"} {"type":"add_shopping","name":"Milk"} {"type":"undo"}. Amounts include cents; "one forty" in money context means 140. Dates the user meant become YYYY-MM-DD. Never invent amounts. If unsure of amount or income-vs-expense, action null and reply asks one short clarifying question.';
-     const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inlineData:{mimeType:blob.type,data:b64}}]}],generationConfig:{responseMimeType:'application/json',temperature:0.1}})});
-     if(!res.ok)throw new Error('ears '+res.status);
-     const d=await res.json();
-     const txt=d.candidates[0].content.parts.map(x=>x.text||'').join('');
-     const parsed=JSON.parse(txt.replace(/```json|```/g,'').trim());
-     onText(parsed);
-    }catch(e){onFail('error')}
-   };
-   rec.start();
-  }).catch(()=>onFail('mic'));
- };
  function execute(a){return window.jarvisCrud?window.jarvisCrud(a):null}
  window.jarvisBrainSummarize=async function(items){
   const key=state.setup.brainKey;if(!key)return null;
