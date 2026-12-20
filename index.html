@@ -482,7 +482,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 73</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 74</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -1654,6 +1654,78 @@ document.querySelectorAll('#tab-money .card').forEach(card=>{
  else render([]);
  if(!state.newsBrief||Date.now()-state.newsBrief.at>3600000){setTimeout(()=>{if(navigator.onLine)refresh().catch(()=>{})},1500)}
  setInterval(()=>{if(document.visibilityState==='visible'&&navigator.onLine&&(!state.newsBrief||Date.now()-state.newsBrief.at>3600000))refresh().catch(()=>{})},15*60000);
+})();
+</script>
+
+<style id="v74-motion">
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+#tabPill{position:absolute;border-radius:16px;background:linear-gradient(180deg,#36CFFF33,#36CFFF14);box-shadow:inset 0 2px 0 var(--cyan),0 0 16px #35d3ff33;transition:left .28s var(--spring),width .28s var(--spring),top .28s var(--spring),height .28s var(--spring);pointer-events:none;z-index:0}
+nav button{position:relative;z-index:1}
+nav button.active{background:transparent!important;box-shadow:none!important}
+#checkDraw{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:999;opacity:0;transition:opacity .15s}
+#checkDraw.show{opacity:1}
+#checkDraw svg{width:96px;height:96px;filter:drop-shadow(0 0 18px #36CFFF88)}
+#checkDraw circle{fill:none;stroke:#36CFFF;stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151}
+#checkDraw path{fill:none;stroke:#2EE66B;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48}
+#checkDraw.show circle{animation:drawC .28s var(--spring) forwards}
+#checkDraw.show path{animation:drawC .2s .12s var(--spring) forwards}
+@keyframes drawC{to{stroke-dashoffset:0}}
+.row-collapse{overflow:hidden!important;transition:height .26s var(--spring),opacity .22s,margin .26s,padding .26s!important;opacity:0}
+button.danger[data-hold]{position:relative;overflow:hidden}
+button.danger[data-hold]::after{content:"";position:absolute;inset:0;background:#ff4d5a55;transform-origin:left;transform:scaleX(var(--hold,0));pointer-events:none}
+.skel{height:14px;border-radius:7px;margin:10px 0;background:linear-gradient(90deg,#102337,#1b3a57,#102337);background-size:200% 100%;animation:skel 1.1s linear infinite}
+@keyframes skel{to{background-position:-200% 0}}
+#newsList.fade-in{animation:fadeUp .28s var(--spring) both}
+.btn-progress{position:relative}
+@media(prefers-reduced-motion:reduce){#tabPill,.row-collapse{transition:none!important}#checkDraw.show circle,#checkDraw.show path,.skel,#newsList.fade-in{animation:none!important;stroke-dashoffset:0}}
+</style>
+<div id="checkDraw" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg></div>
+<script>
+(function(){
+"use strict";
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* 1 text decode */
+function decode(el){if(!el||RM||el.dataset.decoding)return;const real=el.dataset.realText||el.textContent.trim();if(!real)return;el.dataset.realText=real;el.setAttribute('aria-label',real);el.dataset.decoding=1;const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#<>/_';let frame=0;const total=Math.min(18,6+real.length);const iv=setInterval(()=>{frame++;const settled=Math.floor(real.length*frame/total);el.textContent=real.split('').map((c,i)=>i<settled||c===' '?c:chars[Math.random()*chars.length|0]).join('');if(frame>=total){clearInterval(iv);el.textContent=real;delete el.dataset.decoding}},16)}
+/* 3 tab pill */
+const nav=$('nav');let pill=null;
+function movePill(){if(!nav)return;if(!pill){pill=document.createElement('span');pill.id='tabPill';nav.prepend(pill)}const b=nav.querySelector('button.active');if(!b){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.left=b.offsetLeft+'px';pill.style.top=b.offsetTop+'px';pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px'}
+addEventListener('resize',movePill);
+const origShow=window.showTab;
+if(origShow){window.showTab=function(tab,push){const r=origShow(tab,push);requestAnimationFrame(()=>{movePill();const sec=document.getElementById('tab-'+tab);decode(sec?sec.querySelector('.page-title'):$('#greeting'));if(tab==='today')decode($('#greeting'))});return r}}
+setTimeout(movePill,60);setTimeout(movePill,600);
+/* 2 odometer */
+['moneyIn','moneyOut','moneyBal','dueCount','billCount'].forEach(id=>{const el=document.getElementById(id);if(!el)return;let prev=parseFloat(el.textContent.replace(/[^0-9.-]/g,''))||0,busy=false;
+ new MutationObserver(()=>{if(busy)return;const txt=el.textContent;const target=parseFloat(txt.replace(/[^0-9.-]/g,''));if(isNaN(target)||target===prev){prev=isNaN(target)?prev:target;return}const from=prev;prev=target;el.setAttribute('aria-label',txt);if(RM)return;busy=true;const money=txt.includes('$'),pad=/^\d\d$/.test(txt.trim()),t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/280),e=1-Math.pow(1-k,3),v=from+(target-from)*e;el.textContent=money?'$'+v.toLocaleString(undefined,{maximumFractionDigits:2}):pad?String(Math.round(v)).padStart(2,'0'):String(Math.round(v));if(k<1)requestAnimationFrame(step);else{el.textContent=txt;busy=false}};requestAnimationFrame(step)}).observe(el,{childList:true,characterData:true,subtree:true})});
+/* 4 checkmark draw */
+function showCheck(){const c=$('#checkDraw');if(!c)return;c.classList.remove('show');void c.offsetWidth;c.classList.add('show');setTimeout(()=>c.classList.remove('show'),RM?300:650)}
+['doneRoutine','doneTask','paidBill'].forEach(fn=>{const o=window[fn];if(o)window[fn]=function(){const r=o.apply(this,arguments);showCheck();return r}});
+/* 5+6 hold-to-confirm delete with collapse; keyboard click (detail 0) still works */
+let holdTimer=null,holdBtn=null,allowBtn=null;setInterval(()=>$$('button.danger').forEach(b=>{if(/removeItem\(/.test(b.getAttribute('onclick')||'')){b.dataset.hold=1;b.title='Hold to delete'}}),800);
+function isDelete(b){return b&&b.classList.contains('danger')&&/removeItem\(/.test(b.getAttribute('onclick')||'')}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!isDelete(b))return;b.dataset.hold=1;b.title='Hold to delete';const t0=performance.now();holdBtn=b;
+ const tick=()=>{if(holdBtn!==b)return;const k=Math.min(1,(performance.now()-t0)/600);b.style.setProperty('--hold',k);if(k<1)holdTimer=requestAnimationFrame(tick);else{allowBtn=b;b.click()}};holdTimer=requestAnimationFrame(tick)},true);
+['pointerup','pointercancel','pointerleave'].forEach(ev=>document.addEventListener(ev,()=>{if(holdBtn&&allowBtn!==holdBtn){cancelAnimationFrame(holdTimer);holdBtn.style.setProperty('--hold',0);holdBtn=null}},true));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!isDelete(b))return;
+ if(e.detail>0&&allowBtn!==b){e.preventDefault();e.stopPropagation();if(!RM)b.animate([{transform:'translateX(0)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:180});return}
+ allowBtn=null;holdBtn=null;
+ const m=(b.getAttribute('onclick')||'').match(/removeItem\('([^']+)','([^']+)'\)/);if(!m)return;
+ e.preventDefault();e.stopPropagation();
+ const row=b.closest('.item')||b.parentElement;
+ const finish=()=>{const oc=window.confirm;window.confirm=()=>true;try{window.removeItem(m[1],m[2])}finally{window.confirm=oc}};
+ if(RM||!row){finish();return}
+ row.style.height=row.offsetHeight+'px';requestAnimationFrame(()=>{row.classList.add('row-collapse');row.style.height='0px';row.style.margin='0';row.style.paddingTop='0';row.style.paddingBottom='0'});setTimeout(finish,270)},true);
+/* 7 skeleton handoff + 8 button progress (refresh) */
+const origRefresh=window.jarvisNewsRefresh;
+if(origRefresh){window.jarvisNewsRefresh=async function(){const list=$('#newsList'),btn=$('#newsRefresh');
+  if(list&&!list.children.length)list.innerHTML='<div class="skel" style="width:92%"></div><div class="skel" style="width:78%"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:64%"></div>';
+  else if(list)list.style.opacity=.55;
+  try{return await origRefresh.apply(this,arguments)}finally{if(list){list.style.opacity='';list.classList.remove('fade-in');void list.offsetWidth;list.classList.add('fade-in')}
+   if(btn&&!btn.disabled){const old=btn.textContent;btn.textContent='✓ Refreshed';setTimeout(()=>{if(btn.textContent==='✓ Refreshed')btn.textContent=old},900)}}}}
+/* 8 connect brain progress->checkmark */
+const bs=$('#brainSave');
+if(bs){bs.addEventListener('click',()=>{bs.classList.add('btn-progress');const iv=setInterval(()=>{if(!bs.disabled){clearInterval(iv);bs.classList.remove('btn-progress');const st=$('#brainStatus');if(st&&/verified|limit is reached/.test(st.textContent)){bs.textContent='✓ Connected';setTimeout(()=>bs.textContent='Connect brain',1200)}}},150);setTimeout(()=>clearInterval(iv),15000)})}
 })();
 </script>
 </body>
