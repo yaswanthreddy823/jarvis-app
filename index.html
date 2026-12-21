@@ -483,7 +483,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 90</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 91</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -4708,22 +4708,23 @@ const V87=(()=>{
 .money-seg{grid-template-columns:repeat(2,minmax(0,1fr))!important;position:relative}
 #moneySegPill{position:absolute;border-radius:99px;background:linear-gradient(180deg,#77D6FF,#36CFFF);box-shadow:0 0 14px #36CFFF44;transition:left .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:0}
 .money-seg button{position:relative;z-index:1}
-.cf-hero{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
-.cf-gauge{position:relative;width:132px;height:132px;flex:none;cursor:pointer;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
-.cf-gauge svg{width:132px;height:132px;display:block;filter:drop-shadow(0 0 10px #36CFFF33)}
+.cf-hero{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.cf-gauge{position:relative;width:140px;height:140px;flex:none;cursor:pointer;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.cf-gauge svg{width:140px;height:140px;display:block;filter:drop-shadow(0 0 10px #36CFFF33)}
 .cf-arc{fill:none;stroke-linecap:round;transition:stroke-dashoffset .85s cubic-bezier(.22,1,.36,1)}
 .cf-track-ring{fill:none;stroke:#36CFFF1f}
 .cf-ticks{fill:none;stroke:#36CFFF55;stroke-width:2;stroke-dasharray:2 6.36}
-.cf-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 14px}
-.cf-center .cf-when{font-size:9px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
-.cf-center .cf-bal{font-size:clamp(14px,4.4vw,19px);font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 0 14px #36CFFF66}
-.cf-center .cf-rate{font-size:10px;color:var(--muted);line-height:1.3}
+.cf-center{position:absolute;left:21%;top:21%;width:58%;height:58%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:2px;gap:1px;border-radius:50%;background:radial-gradient(closest-side,rgba(3,16,30,.92) 58%,rgba(3,16,30,.72) 80%,rgba(3,16,30,0) 100%)}
+.cf-center .cf-when{font-size:8.5px;font-weight:700;letter-spacing:.16em;text-indent:.16em;line-height:1.3;color:#bfe9ff;text-transform:uppercase;white-space:nowrap}
+.cf-center .cf-when span{display:block}
+.cf-center .cf-bal{font-size:clamp(12px,3.7vw,16px);letter-spacing:-.02em;line-height:1.15;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 0 14px #36CFFF66}
+.cf-center .cf-rate{font-size:9px;color:#c7e6f5;line-height:1.3;max-width:78px}
 .cf-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
 .cf-side .cf-lab{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
 .cf-dot{width:8px;height:8px;border-radius:2px;flex:none}
 .cf-dot.in{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
 .cf-dot.out{background:var(--warning);box-shadow:0 0 8px var(--warning)}
-.cf-side .cf-amt{font-size:clamp(17px,5.4vw,24px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cf-side .cf-amt{font-size:clamp(16px,5.2vw,22px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cf-amt.in{color:var(--ice);text-shadow:0 0 12px #36CFFF55}
 .cf-amt.out{color:var(--warning);text-shadow:0 0 12px #FFB54744}
 .cf-rows{margin-top:10px;display:flex;flex-direction:column;gap:2px}
@@ -4748,7 +4749,7 @@ const V87=(()=>{
 .cf-cat .cf-camt{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
 .cf-cat .cf-track{grid-column:1/-1;height:6px}
 .cf-empty{margin:10px 2px 0}
-@media(max-width:360px){.cf-gauge,.cf-gauge svg{width:116px;height:116px}.cf-hero{gap:10px}.cf-row{grid-template-columns:48px minmax(0,1fr) auto;gap:6px}}
+@media(max-width:360px){.cf-gauge,.cf-gauge svg{width:122px;height:122px}.cf-hero{gap:10px}.cf-row{grid-template-columns:48px minmax(0,1fr) auto;gap:6px}}
 @media(prefers-reduced-motion:reduce){#moneySegPill,.cf-arc,.cf-fill{transition:none!important}}
 </style>
 <script>
@@ -4844,6 +4845,8 @@ function animateIn(){
 }
 function renderCash(){
  var series=m86Series(state.money||[],mode,anchorDate());
+ var firstData=-1;for(var fi=0;fi<series.length;fi++){if(series[fi].n){firstData=fi;break}}
+ series=firstData<0?series.slice(-1):series.slice(firstData);
  lastSeries=series;
  if(sel<0||sel>=series.length)sel=series.length-1;
  var cur=series[series.length-1];
@@ -4853,6 +4856,8 @@ function renderCash(){
  var fIn=gMax>0?cur.inc/gMax:0,fOut=gMax>0?cur.out/gMax:0;
  var C1=2*Math.PI*60,C2=2*Math.PI*47;
  var when=mode==='week'?'This week':parseLocalDate(cur.start).toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ var whenHTML=mode==='week'?esc(when):'<span>'+esc(parseLocalDate(cur.start).toLocaleDateString(undefined,{month:'long'}))+'</span><span>'+esc(parseLocalDate(cur.start).toLocaleDateString(undefined,{year:'numeric'}))+'</span>';
+ var balLen=moneyFmt(cur.bal).length,balStyle=balLen>12?' style="font-size:11px"':balLen>10?' style="font-size:13px"':'';
  var rateLine=cur.inc>0?(cur.bal>=0?'kept '+cur.rate+'% of income':'over income by '+moneyFmt(-cur.bal)):(cur.out>0?'no income logged':'balance');
  var html='';
  html+='<div class="cf-hero"><button type="button" class="cf-gauge" id="cfGauge" aria-label="'+esc(when+': income '+moneyFmt(cur.inc)+', expenses '+moneyFmt(cur.out)+', balance '+moneyFmt(cur.bal))+'. Tap for exact figures.">'
@@ -4860,7 +4865,7 @@ function renderCash(){
   +'<circle class="cf-track-ring" cx="70" cy="70" r="60" stroke-width="9"/><circle class="cf-track-ring" cx="70" cy="70" r="47" stroke-width="9"/>'
   +'<circle class="cf-arc" data-c="'+C1.toFixed(1)+'" data-off="'+(C1*(1-fIn)).toFixed(1)+'" cx="70" cy="70" r="60" stroke="var(--cyan)" stroke-width="9" stroke-dasharray="'+C1.toFixed(1)+'" stroke-dashoffset="'+C1.toFixed(1)+'" transform="rotate(-90 70 70)" style="filter:drop-shadow(0 0 6px #36CFFF99)"/>'
   +'<circle class="cf-arc" data-c="'+C2.toFixed(1)+'" data-off="'+(C2*(1-fOut)).toFixed(1)+'" cx="70" cy="70" r="47" stroke="var(--warning)" stroke-width="9" stroke-dasharray="'+C2.toFixed(1)+'" stroke-dashoffset="'+C2.toFixed(1)+'" transform="rotate(-90 70 70)" style="filter:drop-shadow(0 0 6px #FFB54788)"/></svg>'
-  +'<span class="cf-center"><span class="cf-when">'+esc(when)+'</span><span class="cf-bal" id="cfBal">'+moneyFmt(cur.bal)+'</span><span class="cf-rate">'+esc(rateLine)+'</span></span></button>'
+  +'<span class="cf-center"><span class="cf-when">'+whenHTML+'</span><span class="cf-bal" id="cfBal"'+balStyle+'>'+moneyFmt(cur.bal)+'</span><span class="cf-rate">'+esc(rateLine)+'</span></span></button>'
   +'<div class="cf-side"><div><div class="cf-lab"><span class="cf-dot in"></span>Income</div><div class="cf-amt in" id="cfIn">'+moneyFmt(cur.inc)+'</div></div>'
   +'<div><div class="cf-lab"><span class="cf-dot out"></span>Expenses</div><div class="cf-amt out" id="cfOut">'+moneyFmt(cur.out)+'</div></div></div></div>';
  if(!any)html+='<p class="muted cf-empty">No entries in the last '+(mode==='week'?'8 weeks':'6 months')+' yet, Sir. Add income or an expense and the rings will light up.</p>';
