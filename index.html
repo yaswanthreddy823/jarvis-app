@@ -483,7 +483,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 95</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 96</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -4803,6 +4803,7 @@ function m86Categories(entries,period){
 
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var mode='month',sel=-1,expanded=-1,lastSeries=null,prevVals={}; /* v94: sel=shown period, expanded=open panel */
+var lastAnim=false,moneyShown=false,closeTimer=null,closeAnim=null; /* v96 animation state */
 var body=document.getElementById('cashBody');
 if(!body)return;
 var segEl=document.getElementById('moneySeg'),pill=null;
@@ -4846,7 +4847,58 @@ function animateIn(){
   arcs.forEach(function(a){a.style.strokeDashoffset=a.dataset.off});
  })});
 }
-function renderCash(){
+/* v96: pick/toggle renders transition gauge+bars from their previous values
+   to the new ones — never reset-to-empty replay. */
+function settleIn(prevArcs,prevFills){
+ var fills=body.querySelectorAll('.cf-fill'),arcs=body.querySelectorAll('.cf-arc');
+ if(RM){fills.forEach(function(f){f.style.width=f.dataset.w});arcs.forEach(function(a){a.style.strokeDashoffset=a.dataset.off});return}
+ arcs.forEach(function(a,i){a.style.transition='none';a.style.strokeDashoffset=(prevArcs[i]!=null?prevArcs[i]:a.dataset.off)});
+ fills.forEach(function(f,i){f.style.transition='none';f.style.width=(prevFills[i]!=null?prevFills[i]:f.dataset.w)});
+ void body.offsetHeight;
+ arcs.forEach(function(a){a.style.transition=''});
+ fills.forEach(function(f){f.style.transition=''});
+ requestAnimationFrame(function(){
+  arcs.forEach(function(a){a.style.strokeDashoffset=a.dataset.off});
+  fills.forEach(function(f){f.style.width=f.dataset.w});
+ });
+}
+/* v96: smooth height expand/collapse (WAAPI; Android Chrome safe).
+   Falls back to instant when reduced-motion or WAAPI unavailable. */
+function animateHeight(el,from,to,done){
+ var finish=function(){if(el){el.style.height='';el.style.overflow=''}if(done)done()};
+ if(!el||RM||!el.animate||from===to){finish();return null}
+ el.style.overflow='hidden';el.style.height=from+'px';
+ var inner=el.querySelector?el.querySelector('.cf94-panel'):null;
+ if(inner&&inner.animate)inner.animate([{opacity:from===0?0:1},{opacity:to===0?0:1}],{duration:300,easing:'ease',delay:from===0?60:0,fill:'backwards'});
+ var frames=[{height:from+'px'},{height:to+'px'}];
+ if(el.classList&&el.classList.contains('cf94-sub')){frames[0].marginBottom=(from===0?'0px':'4px');frames[1].marginBottom=(to===0?'0px':'4px')}
+ var a=el.animate(frames,{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
+ var doneOnce=false,cancelled=false;
+ var guard=setTimeout(function(){if(!doneOnce&&!cancelled){doneOnce=true;finish()}},380);
+ a.onfinish=function(){if(!doneOnce&&!cancelled){doneOnce=true;clearTimeout(guard);finish()}};
+ return{cancel:function(){cancelled=true;clearTimeout(guard);try{a.cancel()}catch(e){}}};
+}
+function panelWrap(){return body.querySelector('.cf94-wrap')}
+function cancelClose(){
+ if(closeTimer){clearTimeout(closeTimer);closeTimer=null}
+ if(closeAnim){try{closeAnim.cancel()}catch(e){}closeAnim=null}
+}
+/* Close the open panel smoothly, then run next(). Instant if none/RM. */
+function closePanelThen(next){
+ var w=panelWrap();
+ if(expanded<0||!w||RM||!w.animate){next();return}
+ cancelClose();
+ var h=w.offsetHeight||w.scrollHeight||0,called=false;
+ var go=function(){if(called)return;called=true;closeTimer=null;closeAnim=null;next()};
+ closeAnim=animateHeight(w,h,0,go);
+ closeTimer=setTimeout(go,400);
+}
+function renderCash(animate,opts){
+ opts=opts||{};lastAnim=!!animate;
+ var prevArcs=[],prevFills=[];
+ body.querySelectorAll('.cf-arc').forEach(function(a){prevArcs.push(a.style.strokeDashoffset||a.getAttribute('stroke-dashoffset'))});
+ body.querySelectorAll('.cf-fill').forEach(function(f){prevFills.push(f.style.width||null)});
+ var scroller=document.getElementById('scrollWrap'),keepScroll=scroller?scroller.scrollTop:null;
  var series=m86Series(state.money||[],mode,anchorDate());
  var firstData=-1;for(var fi=0;fi<series.length;fi++){if(series[fi].n){firstData=fi;break}}
  series=firstData<0?series.slice(-1):series.slice(firstData);
@@ -4902,15 +4954,25 @@ function renderCash(){
  odo(document.getElementById('cfIn'),'in'+mode,cur.inc);
  odo(document.getElementById('cfOut'),'out'+mode,cur.out);
  var g=document.getElementById('cfGauge');
- if(g)g.onclick=function(){sel=series.length-1;expanded=-1;renderCash()}; /* v94: gauge tap = back to current */
+ if(g)g.onclick=function(){closePanelThen(function(){sel=lastSeries.length-1;expanded=-1;renderCash(false)})}; /* v94: gauge tap = back to current */
  body.querySelectorAll('.cf-row').forEach(function(r){r.onclick=function(){window.money86Pick(+r.dataset.cf)}});
- animateIn();
+ if(animate)animateIn();else settleIn(prevArcs,prevFills);
+ /* v96: freshly opened panel/sub starts at height 0 and expands smoothly;
+    initial height is set before scroll restore so nothing jumps. */
+ if(opts.panelOpen){var w=panelWrap();if(w)animateHeight(w,0,w.scrollHeight||0)}
+ if(opts.subOpen){body.querySelectorAll('[data-cfsub]').forEach(function(el){
+   if(el.dataset.cfsub===opts.subOpen)animateHeight(el,0,el.scrollHeight||0)})}
+ if(scroller&&keepScroll!=null&&scroller.scrollTop!==keepScroll)scroller.scrollTop=keepScroll;
  placePill(true);
 }
 window.money86Pick=function(i){
  if(!lastSeries||i<0||i>=lastSeries.length)return;
- if(expanded===i){expanded=-1}else{sel=i;expanded=i} /* v94: tap toggles expansion, gauge follows */
- renderCash();
+ cancelClose();
+ if(expanded===i){ /* fold smoothly, gauge stays on this period */
+  closePanelThen(function(){expanded=-1;renderCash(false)});return}
+ if(expanded>=0){ /* switch: fold old, then select + unfold new */
+  closePanelThen(function(){sel=i;expanded=i;renderCash(false,{panelOpen:true})});return}
+ sel=i;expanded=i;renderCash(false,{panelOpen:true});
 };
 function placePill(instant){
  if(!segEl)return;
@@ -4928,29 +4990,29 @@ function placePill(instant){
 window.money86SetMode=function(m){
  if(m!==mode){mode=m;sel=-1;expanded=-1}
  if(segEl)segEl.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.mseg===mode)});
- renderCash();
+ cancelClose();renderCash(true);
  requestAnimationFrame(function(){placePill(false)});
 };
 /* keep data fresh with every Money render (add/edit/delete/month pager) */
 var origRenderMoney=window.renderMoney;
-if(origRenderMoney)window.renderMoney=function(){var r=origRenderMoney.apply(this,arguments);try{renderCash()}catch(e){}return r};
+if(origRenderMoney)window.renderMoney=function(){var r=origRenderMoney.apply(this,arguments);try{renderCash(false)}catch(e){}return r};
 /* showSeg toggles .active on every .seg-bar button by data-seg; restore ours */
 var origSeg=window.showSeg;
 if(origSeg)window.showSeg=function(n){var r=origSeg(n);if(segEl)segEl.querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.mseg===mode)});return r};
 /* draw-in + pill placement when the Money page actually becomes visible */
 var origShow=window.showTab;
-if(origShow)window.showTab=function(tab,push){var r=origShow(tab,push);if(tab==='money')requestAnimationFrame(function(){placePill(true);animateIn()});return r};
+if(origShow)window.showTab=function(tab,push){var r=origShow(tab,push);if(tab==='money')requestAnimationFrame(function(){placePill(true);if(!moneyShown){moneyShown=true;animateIn()}});return r};
 addEventListener('resize',function(){placePill(true)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){placePill(true)});
 if('IntersectionObserver' in window&&segEl)new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)requestAnimationFrame(function(){placePill(true)})})}).observe(segEl);
-window.__money86={series:m86Series,categories:m86Categories,weekStart:m86WeekStart,render:renderCash,pick:function(i){window.money86Pick(i)},state:function(){return{mode:mode,sel:sel,expanded:expanded,series:lastSeries}}};
-renderCash();
+window.__money86={series:m86Series,categories:m86Categories,weekStart:m86WeekStart,render:renderCash,pick:function(i){window.money86Pick(i)},animateHeight:animateHeight,state:function(){return{mode:mode,sel:sel,expanded:expanded,animate:lastAnim,series:lastSeries}}};
+renderCash(true);
 })();
 </script>
 <!-- ===== v94 START: Cash Flow expansion visualisation (rollback: delete this whole block) ===== -->
 <style id="v94-cashflow">
-.cf94-panel{margin:2px 0 8px;padding:12px 10px 10px;border:1px solid #36CFFF44;border-radius:14px;background:linear-gradient(180deg,#36CFFF0d,#36CFFF03);box-shadow:inset 0 0 24px #36CFFF14;animation:cf94in .45s cubic-bezier(.22,1,.36,1)}
-@keyframes cf94in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cf94-wrap{overflow:hidden}
+.cf94-panel{margin:2px 0 8px;padding:12px 10px 10px;border:1px solid #36CFFF44;border-radius:14px;background:linear-gradient(180deg,#36CFFF0d,#36CFFF03);box-shadow:inset 0 0 24px #36CFFF14}
 .cf94-top{display:flex;gap:12px;align-items:center}
 .cf94-rings{position:relative;width:128px;height:128px;flex:none}
 .cf94-rings svg{width:128px;height:128px;display:block;filter:drop-shadow(0 0 9px #36CFFF33)}
@@ -4973,7 +5035,7 @@ renderCash();
 .cf94-row .am{font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cf94-row .am small{display:block;text-align:right;color:var(--muted);font-weight:400;font-size:10.5px}
 .cf94-row.hot{border-color:#36CFFF66!important;background:#36CFFF12!important;box-shadow:0 0 12px #36CFFF22!important}
-.cf94-sub{margin:0 0 4px 24px;border-left:1px solid #FFB54744;padding-left:10px}
+.cf94-sub{overflow:hidden;margin:0 0 4px 24px;border-left:1px solid #FFB54744;padding-left:10px}
 .cf94-sub.in{border-left-color:#36CFFF44}
 .cf94-sub div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:3px 0;font-size:12px;color:var(--muted)}
 .cf94-sub span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4981,7 +5043,7 @@ renderCash();
 .cf94-net{margin-top:12px;padding-top:9px;border-top:1px solid #36CFFF33;font-size:13px;font-variant-numeric:tabular-nums}
 .cf94-empty{margin:4px 2px;font-size:13px;color:var(--muted)}
 @media(max-width:360px){.cf94-rings,.cf94-rings svg{width:112px;height:112px}.cf94-top{gap:9px}}
-@media(prefers-reduced-motion:reduce){.cf94-panel{animation:none}.cf94-seg{transition:none}}
+@media(prefers-reduced-motion:reduce){.cf94-seg{transition:none}}
 </style>
 <script>
 /* ===== Version 94: Cash Flow period expansion (local data only) =====
@@ -5029,10 +5091,10 @@ function pct(part,total){return total>0?Math.round(part/total*100):0}
 window.cf94Expansion=function(p,entries,mode){
  var d=contributors(entries,p);
  if(!d.income.length&&!d.categories.length)
-  return '<div class="cf94-panel"><p class="cf94-empty">No entries in this '+(mode==='week'?'week':'month')+' yet, Sir.</p></div>';
+  return '<div class="cf94-wrap" data-cf94wrap="'+esc(p.start)+'"><div class="cf94-panel"><p class="cf94-empty">No entries in this '+(mode==='week'?'week':'month')+' yet, Sir.</p></div></div>';
  var bal=(d.incTotal-d.outTotal)/100;
  var net=d.incTotal>0?(bal>=0?'kept '+Math.round(bal/(d.incTotal/100)*100)+'% of income':'over income by '+moneyFmt(-bal)):'no income logged';
- var html='<div class="cf94-panel" data-cf94="'+esc(p.start)+'">';
+ var html='<div class="cf94-wrap" data-cf94wrap="'+esc(p.start)+'"><div class="cf94-panel" data-cf94="'+esc(p.start)+'">';
  html+='<div class="cf94-top"><div class="cf94-rings"><svg viewBox="0 0 128 128" role="img" aria-label="Income and expense contributors">'
   +'<circle cx="64" cy="64" r="54" fill="none" stroke="#36CFFF14" stroke-width="10"/>'
   +'<circle cx="64" cy="64" r="40" fill="none" stroke="#FFB54714" stroke-width="10"/>'
@@ -5049,7 +5111,7 @@ window.cf94Expansion=function(p,entries,mode){
    html+='<button type="button" class="cf94-row" data-cfrow="in-'+i+'" data-cfsrc="'+esc(key)+'" aria-expanded="'+open+'"><span class="sw" style="background:'+IN[i%IN.length]+';box-shadow:0 0 7px '+IN[i%IN.length]+'"></span>'
     +'<span class="nm">'+esc(g.name)+'<small>'+g.entries.length+(g.entries.length===1?' entry':' entries')+' · tap to '+(open?'fold':'unfold')+'</small></span>'
     +'<span class="am">'+moneyFmt(g.cents/100)+'<small>'+pct(g.cents,d.incTotal)+'% of income</small></span></button>';
-   if(open)html+='<div class="cf94-sub in">'+g.entries.map(function(e){
+   if(open)html+='<div class="cf94-sub in" data-cfsub="src:'+esc(key)+'">'+g.entries.map(function(e){
      return '<div><span>'+esc(e.name)+' · '+dayLabel(e.date)+'</span><span>'+moneyFmt(e.cents/100)+'</span></div>';
    }).join('')+'</div>';
   });
@@ -5061,16 +5123,28 @@ window.cf94Expansion=function(p,entries,mode){
    html+='<button type="button" class="cf94-row" data-cfrow="out-'+i+'" data-cfcat="'+esc(key)+'" aria-expanded="'+open+'"><span class="sw" style="background:'+OUT[i%OUT.length]+';box-shadow:0 0 7px '+OUT[i%OUT.length]+'"></span>'
     +'<span class="nm">'+esc(c.name)+'<small>'+c.entries.length+(c.entries.length===1?' entry':' entries')+' · tap to '+(open?'fold':'unfold')+'</small></span>'
     +'<span class="am">'+moneyFmt(c.cents/100)+'<small>'+pct(c.cents,d.outTotal)+'% of expenses</small></span></button>';
-   if(open)html+='<div class="cf94-sub">'+c.entries.map(function(e){
+   if(open)html+='<div class="cf94-sub" data-cfsub="cat:'+esc(key)+'">'+c.entries.map(function(e){
      return '<div><span>'+esc(e.name)+' · '+dayLabel(e.date)+'</span><span>'+moneyFmt(e.cents/100)+'</span></div>';
    }).join('')+'</div>';
   });
  }
- html+='<div class="cf94-net">Net <b>'+moneyFmt(bal)+'</b> · '+esc(net)+'</div></div>';
+ html+='<div class="cf94-net">Net <b>'+moneyFmt(bal)+'</b> · '+esc(net)+'</div></div></div>';
  return html;
 };
-function toggleSrc(key){openSrc[key]=!openSrc[key];if(window.__money86)window.__money86.render()}
-function toggleCat(key){openCats[key]=!openCats[key];if(window.__money86)window.__money86.render()}
+function findSub(id){var found=null;document.querySelectorAll('[data-cfsub]').forEach(function(el){if(el.dataset.cfsub===id)found=el});return found}
+function toggleGroup(map,key,prefix){
+ var id=prefix+':'+key;
+ if(map[key]){ /* fold smoothly first, then re-render without it */
+  var el=findSub(id),h=el?(el.offsetHeight||el.scrollHeight||0):0;
+  if(el&&window.__money86&&window.__money86.animateHeight&&h>0){
+   var done=false,go=function(){if(done)return;done=true;map[key]=false;window.__money86.render(false)};
+   window.__money86.animateHeight(el,h,0,go);setTimeout(go,400);return}
+  map[key]=false;if(window.__money86)window.__money86.render(false);return}
+ map[key]=true;
+ if(window.__money86)window.__money86.render(false,{subOpen:id});
+}
+function toggleSrc(key){toggleGroup(openSrc,key,'src')}
+function toggleCat(key){toggleGroup(openCats,key,'cat')}
 document.addEventListener('click',function(ev){
  var seg=ev.target.closest?ev.target.closest('[data-cfseg]'):null;
  var row=ev.target.closest?ev.target.closest('[data-cfrow]'):null;
