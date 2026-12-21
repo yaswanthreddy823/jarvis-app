@@ -1,4 +1,4 @@
-const CACHE = 'jarvis-v78';
+const CACHE = 'jarvis-v90';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
@@ -26,25 +26,37 @@ self.addEventListener('fetch', event => {
   );
 });
 
-// Ready for Web Push: when a push server is connected, notifications
-// arrive here even when the app is closed.
-self.addEventListener('push', event => {
-  let data = { title: 'JARVIS', body: 'You have an update.' };
-  try { data = { ...data, ...event.data.json() }; } catch (e) {}
-  event.waitUntil(
-    self.registration.showNotification(data.title, {
-      body: data.body,
-      icon: 'icon.svg',
-      badge: 'icon.svg'
-    })
-  );
-});
-
+// No push server (declined): notifications are created by the open app only,
+// so nothing here can wake JARVIS while it is closed. This handler only
+// routes a tap/action on an already-delivered notification.
 self.addEventListener('notificationclick', event => {
   event.notification.close();
-  const id = event.notification.data && event.notification.data.taskId;
+  const data = event.notification.data || {};
+  const kind = data.kind || (data.taskId ? 'task' : '');
+  const id = data.id || data.taskId || '';
+  const action = event.action === 'done' ? 'done'
+    : event.action === 'later' ? 'snooze' : '';
   let url = './';
-  if (id && event.action === 'done') url = './#task-done=' + encodeURIComponent(id);
-  if (id && event.action === 'later') url = './#task-snooze=' + encodeURIComponent(id);
-  event.waitUntil(clients.openWindow(url));
+  if (action && id) {
+    url = './#notif-' + action + '=' + kind + ':' + encodeURIComponent(id);
+  }
+  event.waitUntil((async () => {
+    const wins = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    // Prefer a window already showing JARVIS: focus it and hand the action
+    // over by message instead of opening a duplicate window.
+    for (const win of wins) {
+      try {
+        const u = new URL(win.url);
+        if (u.origin === self.location.origin) {
+          if (action && id) {
+            win.postMessage({ type: 'jarvis-notif-action', action, kind, id });
+          }
+          return win.focus();
+        }
+      } catch (e) { /* fall through to openWindow */ }
+    }
+    // Cold open: the action rides in the URL hash, which the app reads on
+    // load even though the tap arrived before it finished loading.
+    return clients.openWindow(url);
+  })());
 });
