@@ -483,7 +483,7 @@ input[type="date"],input[type="time"]{background-image:url("data:image/svg+xml,%
 </style>
 </head>
 <body>
-<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 94</p></header>
+<button id="gearBtn" aria-label="Settings" title="Settings"><svg viewBox="0 0 48 48" class="gear-svg" aria-hidden="true"><g fill="none" stroke="#7fe7ff" stroke-width="2"><line x1="39.0" y1="24.0" x2="43.0" y2="24.0"/><line x1="37.0" y1="31.5" x2="40.5" y2="33.5"/><line x1="31.5" y1="37.0" x2="33.5" y2="40.5"/><line x1="24.0" y1="39.0" x2="24.0" y2="43.0"/><line x1="16.5" y1="37.0" x2="14.5" y2="40.5"/><line x1="11.0" y1="31.5" x2="7.5" y2="33.5"/><line x1="9.0" y1="24.0" x2="5.0" y2="24.0"/><line x1="11.0" y1="16.5" x2="7.5" y2="14.5"/><line x1="16.5" y1="11.0" x2="14.5" y2="7.5"/><line x1="24.0" y1="9.0" x2="24.0" y2="5.0"/><line x1="31.5" y1="11.0" x2="33.5" y2="7.5"/><line x1="37.0" y1="16.5" x2="40.5" y2="14.5"/><circle cx="24" cy="24" r="12" stroke-dasharray="10 5"/><circle cx="24" cy="24" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="#ffb020"/></svg></button><div id="scrollWrap"><header><div class="core-wrap"><canvas id="coreCanvas" width="640" height="420" aria-label="JARVIS AI core"></canvas><div class="core-title">J.A.R.V.I.S.</div><div class="core-sub" id="coreStatus" style="display:none"></div></div><p class="sub" id="greeting">Good day. I am ready when you are.</p><p class="sub"><span id="todayDate"></span> · Version 95</p></header>
 <main>
 <section id="tab-today" class="active">
   <div class="home-grid">
@@ -4974,6 +4974,7 @@ renderCash();
 .cf94-row .am small{display:block;text-align:right;color:var(--muted);font-weight:400;font-size:10.5px}
 .cf94-row.hot{border-color:#36CFFF66!important;background:#36CFFF12!important;box-shadow:0 0 12px #36CFFF22!important}
 .cf94-sub{margin:0 0 4px 24px;border-left:1px solid #FFB54744;padding-left:10px}
+.cf94-sub.in{border-left-color:#36CFFF44}
 .cf94-sub div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:3px 0;font-size:12px;color:var(--muted)}
 .cf94-sub span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cf94-sub span:last-child{font-variant-numeric:tabular-nums;color:var(--text)}
@@ -4990,25 +4991,28 @@ renderCash();
 'use strict';
 var IN=['#36CFFF','#7FE7FF','#1E9BD8','#A5F0FF','#0E7FB8','#C9F6FF'];
 var OUT=['#FFB547','#FFCF87','#E8890C','#FFE1B0','#C96A00','#FFF0D6'];
-var active=null,openCats={};
+var active=null,openCats={},openSrc={};
 function cents(a){var v=Number(a);return isFinite(v)?Math.round(v*100):null}
 function validDate(s){if(typeof s!=='string')return false;var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(!m)return false;var d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]}
+function srcKey(name){return name.trim().replace(/\s+/g,' ').toLowerCase()}
 function contributors(entries,period){
- var inc=[],catMap={},incTotal=0,outTotal=0;
+ var incMap={},catMap={},incTotal=0,outTotal=0,incCount=0;
  (entries||[]).forEach(function(en){
   if(!en||(en.type!=='income'&&en.type!=='expense')||!validDate(en.date))return;
   var iso=en.date.slice(0,10);if(iso<period.start||iso>=period.end)return;
   var c=cents(en.amount);if(c===null)return;
-  var name=(typeof en.name==='string'&&en.name.trim())?en.name.trim():(en.type==='income'?'Income':'Expense');
-  if(en.type==='income'){inc.push({name:name,date:iso,cents:c});incTotal+=c}
+  var name=(typeof en.name==='string'&&en.name.trim())?en.name.trim().replace(/\s+/g,' '):(en.type==='income'?'Income':'Expense');
+  if(en.type==='income'){var sk=srcKey(name);
+   if(!incMap[sk])incMap[sk]={name:name,cents:0,entries:[]};
+   incMap[sk].cents+=c;incMap[sk].entries.push({name:name,date:iso,cents:c});incTotal+=c;incCount++}
   else{var cat=(typeof en.category==='string'&&en.category.trim())?en.category.trim():'Other';
    if(!catMap[cat])catMap[cat]={name:cat,cents:0,entries:[]};
    catMap[cat].cents+=c;catMap[cat].entries.push({name:name,date:iso,cents:c});outTotal+=c}
  });
- inc.sort(function(a,b){return b.cents-a.cents||a.date.localeCompare(b.date)});
+ var inc=Object.keys(incMap).map(function(k){return incMap[k]}).sort(function(a,b){return b.cents-a.cents||a.name.localeCompare(b.name)});
  var cats=Object.keys(catMap).map(function(k){return catMap[k]}).sort(function(a,b){return b.cents-a.cents||a.name.localeCompare(b.name)});
- cats.forEach(function(c){c.entries.sort(function(a,b){return b.cents-a.cents||a.date.localeCompare(b.date)})});
- return{income:inc,categories:cats,incTotal:incTotal,outTotal:outTotal};
+ inc.concat(cats).forEach(function(c){c.entries.sort(function(a,b){return b.cents-a.cents||a.date.localeCompare(b.date)})});
+ return{income:inc,categories:cats,incTotal:incTotal,outTotal:outTotal,incCount:incCount};
 }
 function segments(items,total,r,width,colors,prefix){
  if(!total||!items.length)return '';
@@ -5035,15 +5039,19 @@ window.cf94Expansion=function(p,entries,mode){
   +segments(d.income,d.incTotal,54,10,IN,'in-')
   +segments(d.categories,d.outTotal,40,10,OUT,'out-')
   +'</svg><span class="cf94-centre"><span class="l">Balance</span><span class="n">'+moneyFmt(bal)+'</span></span></div>'
-  +'<div class="cf94-legend"><div>Outer ring · Income<br><b>'+moneyFmt(d.incTotal/100)+'</b> from '+d.income.length+(d.income.length===1?' entry':' entries')+'</div>'
+  +'<div class="cf94-legend"><div>Outer ring · Income<br><b>'+moneyFmt(d.incTotal/100)+'</b> from '+d.incCount+(d.incCount===1?' entry':' entries')+' · '+d.income.length+(d.income.length===1?' source':' sources')+'</div>'
   +'<div class="out">Inner ring · Expenses<br><b>'+moneyFmt(d.outTotal/100)+'</b> across '+d.categories.length+(d.categories.length===1?' category':' categories')+'</div>'
   +'<div>Tap a segment or row to trace it.</div></div></div>';
  if(d.income.length){
   html+='<div class="cf94-h in">Income contributors</div>';
-  d.income.forEach(function(it,i){
-   html+='<button type="button" class="cf94-row" data-cfrow="in-'+i+'"><span class="sw" style="background:'+IN[i%IN.length]+';box-shadow:0 0 7px '+IN[i%IN.length]+'"></span>'
-    +'<span class="nm">'+esc(it.name)+'<small>'+dayLabel(it.date)+'</small></span>'
-    +'<span class="am">'+moneyFmt(it.cents/100)+'<small>'+pct(it.cents,d.incTotal)+'% of income</small></span></button>';
+  d.income.forEach(function(g,i){
+   var key=p.start+'|'+srcKey(g.name),open=!!openSrc[key];
+   html+='<button type="button" class="cf94-row" data-cfrow="in-'+i+'" data-cfsrc="'+esc(key)+'" aria-expanded="'+open+'"><span class="sw" style="background:'+IN[i%IN.length]+';box-shadow:0 0 7px '+IN[i%IN.length]+'"></span>'
+    +'<span class="nm">'+esc(g.name)+'<small>'+g.entries.length+(g.entries.length===1?' entry':' entries')+' · tap to '+(open?'fold':'unfold')+'</small></span>'
+    +'<span class="am">'+moneyFmt(g.cents/100)+'<small>'+pct(g.cents,d.incTotal)+'% of income</small></span></button>';
+   if(open)html+='<div class="cf94-sub in">'+g.entries.map(function(e){
+     return '<div><span>'+esc(e.name)+' · '+dayLabel(e.date)+'</span><span>'+moneyFmt(e.cents/100)+'</span></div>';
+   }).join('')+'</div>';
   });
  }
  if(d.categories.length){
@@ -5061,13 +5069,15 @@ window.cf94Expansion=function(p,entries,mode){
  html+='<div class="cf94-net">Net <b>'+moneyFmt(bal)+'</b> · '+esc(net)+'</div></div>';
  return html;
 };
+function toggleSrc(key){openSrc[key]=!openSrc[key];if(window.__money86)window.__money86.render()}
+function toggleCat(key){openCats[key]=!openCats[key];if(window.__money86)window.__money86.render()}
 document.addEventListener('click',function(ev){
  var seg=ev.target.closest?ev.target.closest('[data-cfseg]'):null;
  var row=ev.target.closest?ev.target.closest('[data-cfrow]'):null;
  if(!seg&&!row)return;
  var key=seg?seg.dataset.cfseg:row.dataset.cfrow;
- if(row&&row.dataset.cfcat){openCats[row.dataset.cfcat]=!openCats[row.dataset.cfcat];
-   if(window.__money86)window.__money86.render();return}
+ if(row&&row.dataset.cfsrc){toggleSrc(row.dataset.cfsrc);return}
+ if(row&&row.dataset.cfcat){toggleCat(row.dataset.cfcat);return}
  active=(active===key)?null:key;
  document.querySelectorAll('[data-cfseg]').forEach(function(el){
   el.classList.toggle('hot',el.dataset.cfseg===active);
@@ -5075,7 +5085,7 @@ document.addEventListener('click',function(ev){
  document.querySelectorAll('[data-cfrow]').forEach(function(el){
   el.classList.toggle('hot',el.dataset.cfrow===active)});
 });
-window.__cf94={contributors:contributors,segments:segments};
+window.__cf94={contributors:contributors,segments:segments,toggleSrc:toggleSrc,toggleCat:toggleCat,state:function(){return{openSrc:Object.assign({},openSrc),openCats:Object.assign({},openCats),active:active}}};
 if(window.__money86)window.__money86.render();
 })();
 /* ===== v94 END ===== */
